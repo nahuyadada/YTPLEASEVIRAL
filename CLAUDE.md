@@ -179,6 +179,7 @@ custom programmatic visuals**.
 
 ## Project files
 
+- `branding/new-channel/` — the second channel's dual-theme spec + 3 reference images.
 - `notes/niche_research_and_strategy.md` — full strategy (source of truth if it
   conflicts with this file). Also covers adjacent niches we are *not* doing
   right now (science paradoxes, geopolitics/chokepoint maps).
@@ -196,6 +197,61 @@ custom programmatic visuals**.
 (MonkeyExplains has 4 hits). The clearest **tiny-channel** breakouts are in the
 agent/SaaS lane: *Why AI Agents Make You Less Productive* (15x, 1.5K subs),
 *SaaS is dead* (7.3x, 1.1K subs), *AI agent ontology* (5.3x, 3.8K subs).
+
+## New channel: dual-theme long-form (all-ages explainers)
+
+A **second, separate channel** with its own look. Full spec and references:
+`branding/new-channel/STYLE_GUIDE.md` (source of truth),
+`character-sheet.jpg`, `story-mode-ref.jpg`, `blueprint-mode-ref.jpg` in the same folder.
+**Scope:** applies to every video for this channel, kept in `videos/nc-<nn>-<slug>/`.
+Stack Economics videos (`videos/01–06…`) keep the dark editorial look above.
+
+- **Audience and pillars:** all-ages and smart-curious, never childish (must not read as
+  "Made for Kids"). The three pillars are Human Body Glitches, Everyday Hidden Mechanics,
+  and Weird History & "What If" Survival. Core thread: *show the human moment first, then
+  peel away the surface to show the mechanism.*
+- **Format:** 1920×1080, 30 fps, **8:30–10:30**, ~1,400–1,600 spoken words.
+- **Two worlds; alternate every scene:**
+  - **World A, Story Mode** (hooks, everyday setups, reactions, breather and scorecard cards):
+    - Background: cream paper `#F5F0E6`, plus 4 % grain and a dot grid (1.4 px dots, 40 px spacing, 8 % dark ink).
+    - Ink: charcoal `#181A1F`.
+    - Background props in muted tan `#E2D9C8` and slate `#94A3B8` only.
+    - Foot shadow: `rgba(24,26,31,.14)`.
+  - **World B, X-Ray Blueprint** (whenever we go *inside* the body, machine or physics):
+    - Background: navy `#0F172A` with a thin 40 px grid in `#1E293B`.
+    - Linework: off-white `#F1F5F9`, 2–3 px strokes, rounded caps and joins.
+    - Outer skin or casing fades to a 25 % wireframe; only the active parts light up, in accent colours.
+  - **Transition A → B** is a camera zoom *into* the subject. It is never a hard cut.
+- **Accents carry meaning only:**
+  - hero hoodie `#E05A3A`
+  - danger / pain `#EF4444`
+  - safe / intact `#10B981`
+  - energy / trigger / motion `#F59E0B`
+  - water / cool / oxygen `#38BDF8`
+- **Host "YOU":**
+  - **Look:** white-head stickman with a white `#FFFFFF` head and a 4–5 px `#181A1F` outline. No nose, ears or hair.
+  - **Face:** dot eyes, floating brows and a mouth line.
+  - **Clothes and limbs:** a flat **burnt-orange hoodie `#E05A3A`** with two white drawstrings and no tie. Charcoal stick limbs with rounded caps and dark oval shoes.
+  - **Faces:** `neutral`, `curious`, `shocked`, `sweating` (blue `#38BDF8` drops), `confident`, `dizzy` (spiral eyes).
+  - **Rig:** same joint rig as `tools/hf/stickman.py` (shoulders, elbows, hips, knees, lean).
+  - **Role:** always the viewer's crash-test dummy.
+  - **In World B** the host's outline and limb ink flips to `#F1F5F9` so it stays visible on navy (our rule; the spec only shows him on paper).
+- **UI grammar:**
+  - **HUD** (when relevant): a step/era pill top-left (`STEP 1 / 4`). Top-right holds a tabular stopwatch `00:04.20` and/or a status pill (`STATUS: INTACT`).
+  - **Headlines:** heavy Inter 800–900. Punchline words go in **rounded colour pills** (`REACTS IN 0.2s`), not walls of text.
+  - **World B callouts:** thin white leader lines to 2–3 short uppercase numbered labels (`1. PRESSURE`). Add flow particles on Bezier paths and **NORMAL vs. YOU** bars (clip-path reveal, never scaleX).
+  - **World B telemetry:** a small bordered live corner box (sine wave, heart rate, gauge) synced to the action.
+  - **Breather cards:** 1.5–2.5 s warm-paper cards between chapters (e.g. `YOU LASTED: 2 MINUTES`).
+- **Motion and audio:**
+  - Everything sits inside the GSAP camera wrapper. **No static hold longer than 2 s.**
+  - Tight SFX on every click, pop, swoosh, heartbeat, pill-pop and timer tick.
+- **Carried over from Stack Economics:**
+  - Inter and tabular figures.
+  - Word-level cues from `vo_words.json`, with punchline holds of 0.3–0.4 s.
+  - The Cartesia make_vo → build pipeline.
+  - The SFX library.
+  - Sourced facts: real numbers get a small on-screen source, and dramatised scenarios say "Illustrative".
+- **Banned:** generic 3D renders, photoreal stock footage, neon purple AI gradients, messy sketch lines.
 
 ## Installed skills (`.claude/skills/`)
 
