@@ -88,14 +88,23 @@ implementation: `tools/hf/` (stickman rig, camera, textures, SFX) and
    - **Depth & texture:** a parallax dot grid (moves slower than the camera),
      a stepped film grain, a soft vignette, and elevated foreground cards with
      a soft drop shadow.
-3. **Signature stickman host** (`tools/hf/stickman.py`): a white-line SVG
-   figure in ink `#ECE8DF` on the charcoal ground, rigged at shoulders, elbows,
-   hips, knees and body lean, animated by GSAP joint rotations.
-   - Faces: `neutral`, `confident`, `confused`, `sweating` (with falling
+3. **Official host: the Editorial stickman** (locked 2026-12-01; `tools/hf/stickman.py`,
+   `style="editorial"`, the default). Approved look: `videos/04-host-styles/host-style-1-editorial.mp4`.
+   - **Look:** thick rounded strokes in `#F4F4F5`, an oversized round head,
+     expressive eyebrows and dot eyes, and a small **red tie `#EF4444`**. The tie is
+     drawn **in front of the arms**.
+   - **Grounding:** a soft dark shadow ellipse sits under the feet.
+   - **Rig:** shoulders, elbows, hips and knees, plus body lean, all driven by GSAP
+     joint rotations.
+   - **Faces:** `neutral`, `confident`, `confused`, `sweating` (with falling
      drops), `shocked`.
-   - Props in hand: `$` bill, laptop, GPU.
-   - Red and green are used only for meaning (a red spike makes him panic; a
-     green bill is money).
+   - **Props:** `$` bill, laptop, GPU.
+   - **Company characters:** the same figure with a colour-coded tie, `tie="nvidia"`
+     etc. (green Nvidia, blue Microsoft, white OpenAI, orange Amazon, coral
+     Anthropic…, see `TIE`). Always add a text label under them too.
+   - **Money flows:** curved paths drawn with `flow_svg()` (`tools/hf/v2.py`), with
+     an arrowhead at the end and one mid-path, so the direction is always readable.
+   - The other styles (`line`, `sketchy`, `pill`) stay in the rig for one-off gags only.
 4. **Audio polish:**
    - **SFX synced to `vo_words.json` cues**, from the bundled Pixabay library
      (commercial use OK, no attribution needed):

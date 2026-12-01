@@ -189,3 +189,20 @@ def root_doc(total, hosts, audio_html):
   </body>
 </html>
 """
+
+
+# ------------------------------------------------------------------ money-flow paths with arrowheads
+def flow_svg(sid, paths, w=3840, h=1080):
+    """paths: [(id, d, colour, label_or_None)]. Curved paths get an arrowhead at the end and one
+    mid-path (marker-mid needs a vertex there: write d as two curve segments). Draw them with
+    tl.fromTo(path, {strokeDashoffset: 1}, {strokeDashoffset: 0}) using pathLength="1"."""
+    cols = sorted({c for _, _, c, _ in paths})
+    defs = "".join(
+        f'<marker id="{sid}-ah-{c.strip("#")}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" '
+        f'orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c}"/></marker>' for c in cols)
+    body = "".join(
+        f'<path id="{pid}" d="{d}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round" pathLength="1" '
+        f'stroke-dasharray="1" stroke-dashoffset="1" marker-mid="url(#{sid}-ah-{c.strip("#")})" '
+        f'marker-end="url(#{sid}-ah-{c.strip("#")})"/>' for pid, d, c, _ in paths)
+    return (f'<svg class="flows" viewBox="0 0 {w} {h}" style="position:absolute;left:0;top:0;width:{w}px;height:{h}px;'
+            f'overflow:visible" data-layout-allow-overflow><defs>{defs}</defs>{body}</svg>')

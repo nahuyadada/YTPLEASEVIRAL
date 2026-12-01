@@ -59,8 +59,14 @@ STYLES = {   # name -> (stroke colour, stroke width, head radius, boil?)
 }
 
 
-def stickman_svg(pid, x, y, scale=1.0, label=None, style="line"):
-    """A stickman at page position (x, y) = top-left of its 240x380 box, times scale."""
+TIE = {"host": "#ef4444", "nvidia": "#76b900", "microsoft": "#2f7de1", "openai": "#f4f4f5",
+       "amazon": "#ff9900", "google": "#4285f4", "anthropic": "#d97757", "oracle": "#c74634",
+       "meta": "#0866ff", "amd": "#ed1c24", "coreweave": "#7b61ff"}
+
+
+def stickman_svg(pid, x, y, scale=1.0, label=None, style="editorial", tie="host"):
+    """A stickman at page position (x, y) = top-left of its 240x380 box, times scale.
+    style: editorial (official host) | line | sketchy | pill. tie: a TIE key or any hex colour."""
     if style == "pill":
         return pill_svg(pid, x, y, scale, label)
     col, sw, hr, boil = STYLES[style]
@@ -69,10 +75,12 @@ def stickman_svg(pid, x, y, scale=1.0, label=None, style="line"):
     hc = 96 - hr                                   # head centre sits on the neck (y 96)
     fs = hr / 34                                   # faces are drawn for r 34 at (120, 62)
     face_tf = f'translate(120 {hc}) scale({fs:.3f}) translate(-120 -62)'
-    tie = ""
-    if style == "editorial":
-        tie = (f'<path d="M113 98 H127 L123 109 H117 Z" fill="#ef4444"/>'
-               f'<path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#ef4444"/>')
+    tie_html = ""
+    if style == "editorial" and tie:
+        tc = TIE.get(tie, tie)
+        tie_html = (f'<g id="{pid}-tie"><path d="M113 98 H127 L123 109 H117 Z" fill="{tc}"/>'
+                    f'<path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="{tc}"/></g>')
+    shadow = '<ellipse cx="120" cy="360" rx="62" ry="11" fill="#000" opacity="0.45"/>'
     defs, filt = "", ""
     if boil:
         defs = (f'<defs><filter id="{pid}-boil" x="-15%" y="-15%" width="130%" height="130%">'
@@ -84,13 +92,14 @@ def stickman_svg(pid, x, y, scale=1.0, label=None, style="line"):
         lab = (f'<div class="sm-label" id="{pid}-label" style="left:{x}px;top:{round(y + h + 6, 1)}px;'
                f'width:{w}px">{label}</div>')
     return f"""<svg class="sm" id="{pid}-svg" viewBox="0 0 240 380" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px" data-layout-allow-overflow>
-  {defs}<g{filt}><g id="{pid}">
+  {defs}{shadow}<g{filt}><g id="{pid}">
     <g id="{pid}-lA"><path d="M120 228 V292" {ln}/><g id="{pid}-kA"><path d="M120 292 V356" {ln}/></g></g>
     <g id="{pid}-lB"><path d="M120 228 V292" {ln}/><g id="{pid}-kB"><path d="M120 292 V356" {ln}/></g></g>
     <g id="{pid}-torso">
-      <path d="M120 96 V228" {ln}/>{tie}
+      <path d="M120 96 V228" {ln}/>
       <g id="{pid}-aA"><path d="M120 122 V178" {ln}/><g id="{pid}-eA"><path d="M120 178 V232" {ln}/></g></g>
       <g id="{pid}-aB"><path d="M120 122 V178" {ln}/><g id="{pid}-eB"><path d="M120 178 V232" {ln}/>{_props(pid)}</g></g>
+      {tie_html}
       <g id="{pid}-head"><circle cx="120" cy="{hc}" r="{hr}" fill="{GROUND}" stroke="{col}" stroke-width="{sw}"/><g transform="{face_tf}">{_faces(pid, col)}</g></g>
     </g>
   </g></g>
@@ -181,6 +190,7 @@ def pill_svg(pid, x, y, scale=1.0, label=None, col="#f4f4f5"):
                f'width:{w}px">{label}</div>')
     ha, hb = PILL_REST["hA"], PILL_REST["hB"]
     return f"""<svg class="sm" id="{pid}-svg" viewBox="0 0 240 380" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="362" rx="62" ry="11" fill="#000" opacity="0.45"/>
   <g id="{pid}">
     <ellipse cx="100" cy="352" rx="20" ry="10" fill="{col}"/><ellipse cx="140" cy="352" rx="20" ry="10" fill="{col}"/>
     <rect x="84" y="124" width="72" height="196" rx="36" fill="{GROUND}" {st}/>
