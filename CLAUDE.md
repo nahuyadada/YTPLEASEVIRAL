@@ -60,6 +60,56 @@ keep its tokens and motion rules unchanged:
   last word lands before the scene exits or cuts.
 - Illustrative numbers must say "Illustrative" on screen; real ones get a source.
 
+## v2 rules — documentary motion graphics (from Video #2 on)
+
+These extend the template above; where they conflict, v2 wins. Reference
+implementation: `tools/hf/` (stickman rig, camera, textures, SFX) and
+`videos/03-v2-look-test/`.
+
+1. **Length & pacing:** target **8:30–9:30** = **~1,400–1,450 spoken words** at
+   Daniel's 0.93× speed. That comfortably clears YouTube's 8-minute mid-roll mark.
+2. **Documentary motion, not a slide deck:**
+   - **Camera:** every scene lives inside a GSAP camera wrapper. Use slow
+     push-ins, sideways pans between beats (one continuous world, not a cut to
+     black) and subtle 3D perspective tilts on cards.
+   - **Real-world anchors:**
+     - Company logos/badges (Nvidia, Microsoft, OpenAI, Amazon, Anthropic…)
+       come from **official press kits / brand pages**, unaltered.
+     - "SEC filing / press release" cards quote **real text, verbatim**, with
+       the document name, date and link on screen. A translucent red or yellow
+       highlighter sweeps the key line. Never invent or paraphrase inside a
+       quote card.
+     - Animated stock/capex curves and custom SVG icons (GPUs, server racks,
+       cash stacks).
+   - **Constant micro-motion:** no 3–6 s static holds. Something moves every
+     2–3 s: green dollar packets travelling along curved Bezier paths, gentle
+     camera drift, or progressive callout highlights. Glowing money packets are
+     allowed (an extension of the node-glow rule); everything else stays glow-free.
+   - **Depth & texture:** a parallax dot grid (moves slower than the camera),
+     a stepped film grain, a soft vignette, and elevated foreground cards with
+     a soft drop shadow.
+3. **Signature stickman host** (`tools/hf/stickman.py`): a white-line SVG
+   figure in ink `#ECE8DF` on the charcoal ground, rigged at shoulders, elbows,
+   hips, knees and body lean, animated by GSAP joint rotations.
+   - Faces: `neutral`, `confident`, `confused`, `sweating` (with falling
+     drops), `shocked`.
+   - Props in hand: `$` bill, laptop, GPU.
+   - Red and green are used only for meaning (a red spike makes him panic; a
+     green bill is money).
+4. **Audio polish:**
+   - **SFX synced to `vo_words.json` cues**, from the bundled Pixabay library
+     (commercial use OK, no attribution needed):
+     - soft click on reveals
+     - quiet low thud on red failures/overruns
+     - short whoosh on camera pans (rotate takes)
+     - pop when a money packet lands
+
+     SFX sit at volume ~0.2–0.35, under Daniel. Never use synthesised tones.
+   - **Optional background music** at the final mux:
+     `python tools/mux.py in.mp4 out.mp4 --bg-music track.mp3`. The track is
+     mixed ~18 dB below Daniel's measured loudness (`amix normalize=0`), with a
+     2 s fade-in and 4 s fade-out. You supply the music track.
+
 ## Voiceover — Cartesia (fixed narrator)
 
 - **Narrator voice ID: `47c38ca4-5f35-497b-b1a3-415245fb35e1`** ("Daniel",
