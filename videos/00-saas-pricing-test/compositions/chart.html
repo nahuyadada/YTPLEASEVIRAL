@@ -1,0 +1,188 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #ece8df;
+    }
+    #chart-hA,
+    #chart-hB {
+      position: absolute;
+      left: 200px;
+      top: 150px;
+      width: 1560px;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    #chart-hA .w,
+    #chart-hB .w {
+      display: inline-block;
+    }
+    .green {
+      color: #4cc38a;
+    }
+    #chart-svg {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: visible;
+    }
+    #chart-svg text {
+      font-family: "Inter", sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    .lbl {
+      font-size: 28px;
+      fill: #77777b;
+    }
+    #chart-hB .w,
+    #chart-axis-labels,
+    #chart-red-end,
+    #chart-green-end,
+    #chart-cross-lbl {
+      opacity: 0;
+    }
+    .grid {
+      stroke: #2a2b2e;
+      stroke-width: 2;
+    }
+  </style>
+  <div id="root" data-composition-id="chart" data-width="1920" data-height="1080">
+    <h1 id="chart-hA">
+      <span class="w">So</span> <span class="w">pricing</span> <span class="w">moves</span>
+      <span class="w">to</span> <span class="w green">results.</span>
+    </h1>
+    <h1 id="chart-hB">
+      <span class="w">Charge</span> <span class="w">for</span> <span class="w">the</span>
+      <span class="w green">work,</span> <span class="w">not</span> <span class="w">the</span>
+      <span class="w">worker.</span>
+    </h1>
+
+    <svg id="chart-svg" viewBox="0 0 1920 1080" data-layout-allow-overflow>
+      <!-- Axes: plot x 260..1640 (0..100% of work), y 850..330 ($0..$5,000) -->
+      <g id="chart-axes">
+        <path class="grid" d="M260 330 H1640" pathLength="1" />
+        <path class="grid" d="M260 590 H1640" pathLength="1" />
+        <path d="M260 850 H1640" stroke="#77777b" stroke-width="3" pathLength="1" />
+      </g>
+      <g id="chart-axis-labels">
+        <text class="lbl" x="236" y="340" text-anchor="end">$5k</text>
+        <text class="lbl" x="236" y="600" text-anchor="end">$2.5k</text>
+        <text class="lbl" x="236" y="860" text-anchor="end">$0</text>
+        <text class="lbl" x="260" y="892" text-anchor="middle">0%</text>
+        <text class="lbl" x="950" y="892" text-anchor="middle">50%</text>
+        <text class="lbl" x="1640" y="892" text-anchor="middle">100%</text>
+        <text class="lbl" x="260" y="940">Share of the work done by AI →</text>
+        <text class="lbl" x="1720" y="940" text-anchor="end">
+          Illustrative: 100 seats at $50, or $1 per AI-resolved ticket
+        </text>
+      </g>
+
+      <!-- Per-seat revenue = 5000·(1−s), drawn to s = 0.8 -->
+      <path
+        id="chart-red"
+        d="M260 330 L1364 746"
+        stroke="#e5484d"
+        stroke-width="7"
+        stroke-linecap="round"
+        fill="none"
+        pathLength="1"
+      />
+      <!-- Per-result revenue = 5000·s, drawn to s = 0.8 -->
+      <path
+        id="chart-green"
+        d="M260 850 L1364 434"
+        stroke="#4cc38a"
+        stroke-width="7"
+        stroke-linecap="round"
+        fill="none"
+        pathLength="1"
+      />
+
+      <g id="chart-red-end">
+        <circle cx="1364" cy="746" r="11" fill="#e5484d" />
+        <text x="1396" y="740" font-size="32" font-weight="700" fill="#e5484d">Per seat</text>
+        <text x="1396" y="786" font-size="40" font-weight="900" fill="#e5484d">$1,000/mo</text>
+      </g>
+      <g id="chart-green-end">
+        <circle cx="1364" cy="434" r="11" fill="#4cc38a" />
+        <text x="1396" y="428" font-size="32" font-weight="700" fill="#4cc38a">Per result</text>
+        <text x="1396" y="474" font-size="40" font-weight="900" fill="#4cc38a">$4,000/mo</text>
+      </g>
+
+      <circle id="chart-cross" cx="950" cy="590" r="13" fill="#ece8df" />
+      <g id="chart-cross-lbl">
+        <path d="M950 568 V522" stroke="#ece8df" stroke-width="2" />
+        <text x="950" y="506" text-anchor="middle" font-size="32" font-weight="700" fill="#ece8df">
+          Crossover
+        </text>
+      </g>
+    </svg>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const blurIn = (els, at, gap) =>
+        tl.fromTo(
+          els,
+          { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap },
+          at,
+        );
+
+      blurIn("#chart-hA .w", 0.1, 0.07);
+
+      // Axes draw left to right, then their labels
+      tl.fromTo(
+        "#chart-axes path",
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut", stagger: 0.08 },
+        0.5,
+      );
+      tl.fromTo("#chart-axis-labels", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.8);
+
+      // Per-seat line falls
+      tl.fromTo(
+        "#chart-red",
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" },
+        1.3,
+      );
+      blurIn("#chart-red-end", 3.0, 0);
+
+      // Per-result line rises
+      tl.fromTo(
+        "#chart-green",
+        { strokeDasharray: 1, strokeDashoffset: 1 },
+        { strokeDashoffset: 0, duration: 1.8, ease: "power2.inOut" },
+        3.3,
+      );
+      blurIn("#chart-green-end", 5.0, 0);
+
+      // Crossover
+      tl.fromTo(
+        "#chart-cross",
+        { scale: 0, transformOrigin: "50% 50%" },
+        { scale: 1, duration: 0.5, ease: "expo.out" },
+        5.4,
+      );
+      blurIn("#chart-cross-lbl", 5.6, 0);
+
+      // Final line replaces the headline and holds
+      tl.fromTo(
+        "#chart-hA .w",
+        { opacity: 1, filter: "blur(0px)" },
+        { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power3.in", stagger: 0.03, immediateRender: false },
+        6.6,
+      );
+      blurIn("#chart-hB .w", 6.85, 0.07);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["chart"] = tl;
+    })();
+  </script>
+</template>

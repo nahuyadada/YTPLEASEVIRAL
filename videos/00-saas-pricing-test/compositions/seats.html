@@ -1,0 +1,227 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #ece8df;
+    }
+    #root .abs { position: absolute; left: 200px; width: 740px; }
+    #root .w { display: inline-block; }
+    #seats-hA, #seats-hB {
+      top: 150px;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    #seats-eq {
+      top: 432px;
+      font-size: 44px;
+      font-weight: 400;
+      color: #77777b;
+      font-variant-numeric: tabular-nums;
+    }
+    #seats-delta { color: #e5484d; font-weight: 700; margin-left: 24px; }
+    #seats-num {
+      top: 490px;
+      font-size: 170px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    #seats-per { top: 680px; font-size: 40px; color: #77777b; }
+    #seats-take { top: 790px; font-size: 44px; font-weight: 700; }
+    #seats-src { top: 944px; font-size: 28px; color: #77777b; }
+    .red { color: #e5484d; }
+    /* Hidden until their beat; the timeline reveals them. */
+    #seats-hB .w, #seats-take .w, #seats-eq, #seats-num, #seats-per, #seats-src, #seats-delta { opacity: 0; }
+    #seats-grid {
+      position: absolute;
+      left: 1000px;
+      top: 150px;
+      width: 780px;
+      height: 780px;
+      display: grid;
+      grid-template-columns: repeat(10, 78px);
+      grid-template-rows: repeat(10, 78px);
+      place-items: center;
+    }
+    .seat { position: relative; width: 48px; height: 58px; color: #ece8df; }
+    .seat .ghost, .seat .fill { position: absolute; inset: 0; }
+    .seat .h, .seat .b { position: absolute; left: 50%; display: block; }
+    .seat .h { top: 0; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; }
+    .seat .b { top: 29px; width: 46px; height: 29px; margin-left: -23px; border-radius: 23px 23px 6px 6px; }
+    .seat .fill .h, .seat .fill .b { background: currentColor; }
+    .seat .ghost .h, .seat .ghost .b { border: 2px dashed rgba(236, 232, 223, 0.3); }
+  </style>
+  <div id="root" data-composition-id="seats" data-width="1920" data-height="1080">
+    <h1 id="seats-hA" class="abs">
+      <span class="w">Software</span> <span class="w">charges</span> <span class="w">per</span> <span class="w">seat.</span>
+    </h1>
+    <h1 id="seats-hB" class="abs">
+      <span class="w">Then</span> <span class="w">AI</span> <span class="w">does</span> <span class="w">the</span> <span class="w">work</span> <span class="w">of</span> <span class="w red">80.</span>
+    </h1>
+    <div id="seats-eq" class="abs"><span id="seats-n">100</span> seats × $50<span id="seats-delta">−80%</span></div>
+    <div id="seats-num" class="abs">$5,000</div>
+    <div id="seats-per" class="abs">revenue per month</div>
+    <div id="seats-take" class="abs">
+      <span class="w">Same</span> <span class="w">work.</span> <span class="w red">80%</span> <span class="w red">less</span> <span class="w red">revenue.</span>
+    </div>
+    <div id="seats-src" class="abs">Illustrative numbers</div>
+    <div id="seats-grid">
+      <div class="seat" id="seat-0"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-1"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-2"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-3"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-4"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-5"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-6"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-7"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-8"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-9"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-10"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-11"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-12"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-13"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-14"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-15"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-16"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-17"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-18"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-19"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-20"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-21"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-22"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-23"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-24"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-25"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-26"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-27"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-28"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-29"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-30"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-31"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-32"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-33"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-34"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-35"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-36"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-37"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-38"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-39"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-40"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-41"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-42"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-43"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-44"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-45"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-46"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-47"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-48"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-49"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-50"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-51"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-52"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-53"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-54"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-55"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-56"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-57"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-58"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-59"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-60"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-61"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-62"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-63"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-64"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-65"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-66"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-67"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-68"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-69"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-70"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-71"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-72"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-73"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-74"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-75"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-76"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-77"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-78"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-79"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-80"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-81"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-82"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-83"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-84"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-85"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-86"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-87"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-88"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-89"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-90"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-91"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-92"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-93"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-94"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-95"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-96"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-97"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-98"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+      <div class="seat" id="seat-99"><div class="ghost"><i class="h"></i><i class="b"></i></div><div class="fill"><i class="h"></i><i class="b"></i></div></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const q = (s) => document.querySelectorAll("#root[data-composition-id='seats'] " + s);
+      const fmt = (v) => "$" + Math.round(v).toLocaleString("en-US");
+      const blurIn = (els, at, gap) =>
+        tl.fromTo(els, { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap }, at);
+      const blurOut = (els, at, gap) =>
+        tl.fromTo(els, { opacity: 1, filter: "blur(0px)" },
+          { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power3.in", stagger: gap, immediateRender: false }, at);
+
+      // Beat 1: per-seat world
+      // Headline is on screen from frame 0 (thumbnail); the grid fills in under it.
+      tl.fromTo(".seat", { opacity: 0, scale: 0.6 },
+        { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out", stagger: 0.012 }, 0.3);
+      blurIn("#seats-eq", 1.8, 0);
+      blurIn(["#seats-num", "#seats-per"], 2.0, 0.1);
+      blurIn("#seats-src", 2.4, 0);
+      const money = { v: 0 }, seatsN = { v: 100 };
+      const numEl = document.getElementById("seats-num");
+      const nEl = document.getElementById("seats-n");
+      tl.fromTo(money, { v: 0 }, { v: 5000, duration: 1.4, ease: "power2.out",
+        onUpdate: () => (numEl.textContent = fmt(money.v)) }, 2.0);
+
+      // Beat 2: AI does the work of 80
+      blurOut("#seats-hA .w", 4.0, 0.03);
+      blurIn("#seats-hB .w", 4.25, 0.07);
+      for (let row = 9; row >= 2; row--) {
+        const at = 4.7 + (9 - row) * 0.16;
+        const ids = [];
+        for (let c = 0; c < 10; c++) ids.push("#seat-" + (row * 10 + c));
+        tl.fromTo(ids, { color: "#ece8df" }, { color: "#e5484d", duration: 0.15, ease: "none", stagger: 0.015 }, at);
+        tl.fromTo(ids.map((s) => s + " .fill"), { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power3.in", stagger: 0.015 }, at + 0.2);
+      }
+      tl.fromTo(seatsN, { v: 100 }, { v: 20, duration: 1.6, ease: "power2.inOut",
+        onUpdate: () => (nEl.textContent = Math.round(seatsN.v)) }, 4.8);
+      tl.fromTo(money, { v: 5000 }, { v: 1000, duration: 1.6, ease: "power2.inOut", immediateRender: false,
+        onUpdate: () => (numEl.textContent = fmt(money.v)) }, 4.8);
+      tl.fromTo("#seats-num", { color: "#ece8df" }, { color: "#e5484d", duration: 0.6, ease: "power2.inOut" }, 4.8);
+      blurIn("#seats-delta", 6.45, 0);
+      blurIn("#seats-take .w", 7.0, 0.08);
+
+      // Exit
+      tl.to(["#seats-hB", "#seats-eq", "#seats-num", "#seats-per", "#seats-take", "#seats-src", "#seats-grid"],
+        { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 9.72);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["seats"] = tl;
+    })();
+  </script>
+</template>

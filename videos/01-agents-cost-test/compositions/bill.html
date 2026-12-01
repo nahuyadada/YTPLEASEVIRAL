@@ -1,0 +1,141 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Inter", sans-serif;
+      color: #ece8df;
+    }
+    #root .w { display: inline-block; }
+    #bill-hA,
+    #bill-hB {
+      position: absolute;
+      left: 200px;
+      top: 150px;
+      width: 1560px;
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .red { color: #e5484d; }
+    .lbl { position: absolute; left: 200px; font-size: 36px; color: #77777b; }
+    #bill-l1 { top: 356px; }
+    #bill-l2 { top: 576px; }
+    .bar {
+      position: absolute;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      padding-left: 22px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #111214;
+    }
+    #bill-b1 { left: 200px; top: 410px; width: 429px; background: #ece8df; }
+    #bill-s1 { left: 200px; top: 630px; width: 429px; background: #ece8df; }
+    #bill-s2 { left: 637px; top: 630px; width: 429px; background: #e5484d; }
+    #bill-s3 { left: 1074px; top: 630px; width: 429px; background: #e5484d; }
+    .val {
+      position: absolute;
+      font-size: 56px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    #bill-v1 { left: 659px; top: 427px; }
+    #bill-v2 { left: 1533px; top: 647px; color: #e5484d; }
+    #bill-x { position: absolute; left: 1533px; top: 738px; font-size: 32px; font-weight: 700; color: #e5484d; }
+    #bill-src { position: absolute; left: 200px; top: 944px; font-size: 28px; color: #77777b; }
+    /* Hidden until their beat. */
+    #bill-hB .w, #bill-l1, #bill-l2, #bill-v1, #bill-v2, #bill-x, #bill-src { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="bill" data-width="1920" data-height="1080">
+    <h1 id="bill-hA">
+      <span class="w">The</span> <span class="w">demo</span> <span class="w">shows</span>
+      <span class="w">one</span> <span class="w">pass.</span>
+    </h1>
+    <h1 id="bill-hB">
+      <span class="w">Agents</span> <span class="w">bill</span> <span class="w">per</span>
+      <span class="w red">attempt,</span> <span class="w">not</span> <span class="w">per</span>
+      <span class="w">answer.</span>
+    </h1>
+
+    <div class="lbl" id="bill-l1">Quoted: one clean pass</div>
+    <div class="bar" id="bill-b1">pass</div>
+    <div class="val" id="bill-v1">$0.20</div>
+
+    <div class="lbl" id="bill-l2">Actual: one pass + two retries</div>
+    <div class="bar" id="bill-s1">pass 1</div>
+    <div class="bar" id="bill-s2">retry</div>
+    <div class="bar" id="bill-s3">retry</div>
+    <div class="val" id="bill-v2">$0.20</div>
+    <div id="bill-x">3× the quote</div>
+
+    <div id="bill-src">Illustrative: $0.20 per pass (5 model calls)</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const blurIn = (els, at, gap) =>
+        tl.fromTo(
+          els,
+          { opacity: 0, filter: "blur(6px)" },
+          { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 },
+          at,
+        );
+      const grow = (sel, at) =>
+        tl.fromTo(
+          sel,
+          { scaleX: 0, transformOrigin: "0% 50%" },
+          { scaleX: 1, duration: 0.55, ease: "expo.out" },
+          at,
+        );
+
+      blurIn("#bill-hA .w", 0.1, 0.07);
+
+      blurIn("#bill-l1", 0.5);
+      grow("#bill-b1", 0.7);
+      blurIn("#bill-v1", 1.2);
+
+      blurIn("#bill-l2", 1.9);
+      blurIn("#bill-src", 2.0);
+      blurIn("#bill-v2", 2.1);
+      const v = document.getElementById("bill-v2");
+      const m = { c: 0.2 };
+      const steps = [
+        [2.1, 0.2, 0.2],
+        [2.75, 0.2, 0.4],
+        [3.4, 0.4, 0.6],
+      ];
+      ["#bill-s1", "#bill-s2", "#bill-s3"].forEach((s, i) => {
+        grow(s, steps[i][0]);
+        if (i > 0)
+          tl.fromTo(
+            m,
+            { c: steps[i][1] },
+            {
+              c: steps[i][2],
+              duration: 0.5,
+              ease: "power2.out",
+              immediateRender: false,
+              onUpdate: () => (v.textContent = "$" + m.c.toFixed(2)),
+            },
+            steps[i][0],
+          );
+      });
+      blurIn("#bill-x", 4.2);
+
+      tl.fromTo(
+        "#bill-hA .w",
+        { opacity: 1, filter: "blur(0px)" },
+        { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power3.in", stagger: 0.03, immediateRender: false },
+        5.2,
+      );
+      blurIn("#bill-hB .w", 5.45, 0.07);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["bill"] = tl;
+    })();
+  </script>
+</template>
