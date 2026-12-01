@@ -1,0 +1,143 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #ece8df; }
+.sc { position: absolute; inset: 0; }
+.w { display: inline-block; }
+.h { position: absolute; left: 200px; top: 150px; width: 1520px; font-size: 76px; font-weight: 900;
+     line-height: 1.05; letter-spacing: -0.02em; }
+.abs { position: absolute; }
+.lbl { position: absolute; font-size: 32px; color: #77777b; white-space: nowrap; }
+.lbl b { color: #ece8df; font-weight: 700; }
+.src { position: absolute; left: 200px; top: 944px; width: 1520px; font-size: 28px; color: #77777b; }
+.red { color: #e5484d; } .green { color: #4cc38a; } .grey { color: #77777b; } .ink { color: #ece8df; }
+.hero { position: absolute; font-size: 170px; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums; }
+.val { position: absolute; font-size: 56px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums;
+       white-space: nowrap; }
+.node { position: absolute; height: 76px; display: flex; align-items: center; justify-content: center;
+        font-size: 32px; font-weight: 700; background: #1a1b1e; border: 3px solid #3a3b3f; border-radius: 10px;
+        box-shadow: 0 0 0 0 rgba(236, 232, 223, 0); white-space: nowrap; }
+.node small { font-weight: 400; color: #77777b; font-size: 28px; margin-left: 12px; }
+.bar { position: absolute; height: 110px; border-radius: 14px; clip-path: inset(0 100% 0 0 round 14px); }
+.seg { position: absolute; top: 0; height: 110px; display: flex; align-items: center; padding-left: 24px;
+       font-size: 30px; font-weight: 700; color: #111214; white-space: nowrap; overflow: hidden; }
+.dash { position: absolute; width: 0; border-left: 3px dashed rgba(236, 232, 223, 0.45);
+        clip-path: inset(0 0 100% 0); }
+.panel { position: absolute; background: #1a1b1e; border: 3px solid #3a3b3f; border-radius: 10px; }
+.hide { opacity: 0; }
+
+    .st { position: absolute; width: 24px; background: #4a4b50; border-radius: 3px 3px 0 0; }
+    .st .cap { position: absolute; left: 0; top: 0; width: 24px; background: #ece8df; border-radius: 3px 3px 0 0; }
+    .stat { position: absolute; font-size: 40px; font-weight: 700; }
+    .chip { position: absolute; height: 110px; padding: 0 32px; display: flex; align-items: center; gap: 20px;
+            font-size: 36px; font-weight: 700; }
+    .chip .v { font-size: 56px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="sc" id="s3">
+
+      <h1 class="h hide" id="s3-hA">Every step re-reads everything.</h1>
+      <h1 class="h hide" id="s3-hB">Input is most of the bill.</h1>
+      <div id="s3-pre">
+        <div class="lbl hide" id="s3-mem" style="left:200px;top:262px"><b>no memory between calls</b> · so every step re-sends:</div>
+        <div class="node hide" id="s3-k1" style="left:200px;top:310px;width:300px">Instructions</div>
+        <div class="node hide" id="s3-k2" style="left:540px;top:310px;width:300px">Tool results</div>
+        <div class="node hide" id="s3-k3" style="left:880px;top:310px;width:380px">Everything so far</div>
+      </div>
+      <div id="s3-pA">
+        <div class="st hide" id="s3-b0" style="left:200.0px;top:819.3px;height:40.7px"><div class="cap" style="height:40.7px"></div></div><div class="st hide" id="s3-b1" style="left:230.4px;top:811.1px;height:48.9px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b2" style="left:260.8px;top:803.0px;height:57.0px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b3" style="left:291.2px;top:794.8px;height:65.2px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b4" style="left:321.6px;top:786.7px;height:73.3px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b5" style="left:352.0px;top:778.5px;height:81.5px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b6" style="left:382.4px;top:770.4px;height:89.6px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b7" style="left:412.8px;top:762.2px;height:97.8px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b8" style="left:443.2px;top:754.1px;height:105.9px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b9" style="left:473.6px;top:745.9px;height:114.1px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b10" style="left:504.0px;top:737.8px;height:122.2px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b11" style="left:534.4px;top:729.6px;height:130.4px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b12" style="left:564.8px;top:721.5px;height:138.5px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b13" style="left:595.2px;top:713.3px;height:146.7px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b14" style="left:625.6px;top:705.2px;height:154.8px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b15" style="left:656.0px;top:697.0px;height:163.0px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b16" style="left:686.4px;top:688.9px;height:171.1px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b17" style="left:716.8px;top:680.7px;height:179.3px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b18" style="left:747.2px;top:672.6px;height:187.4px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b19" style="left:777.6px;top:664.4px;height:195.6px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b20" style="left:808.0px;top:656.3px;height:203.7px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b21" style="left:838.4px;top:648.1px;height:211.9px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b22" style="left:868.8px;top:640.0px;height:220.0px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b23" style="left:899.2px;top:631.9px;height:228.1px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b24" style="left:929.6px;top:623.7px;height:236.3px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b25" style="left:960.0px;top:615.6px;height:244.4px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b26" style="left:990.4px;top:607.4px;height:252.6px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b27" style="left:1020.8px;top:599.3px;height:260.7px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b28" style="left:1051.2px;top:591.1px;height:268.9px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b29" style="left:1081.6px;top:583.0px;height:277.0px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b30" style="left:1112.0px;top:574.8px;height:285.2px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b31" style="left:1142.4px;top:566.7px;height:293.3px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b32" style="left:1172.8px;top:558.5px;height:301.5px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b33" style="left:1203.2px;top:550.4px;height:309.6px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b34" style="left:1233.6px;top:542.2px;height:317.8px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b35" style="left:1264.0px;top:534.1px;height:325.9px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b36" style="left:1294.4px;top:525.9px;height:334.1px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b37" style="left:1324.8px;top:517.8px;height:342.2px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b38" style="left:1355.2px;top:509.6px;height:350.4px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b39" style="left:1385.6px;top:501.5px;height:358.5px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b40" style="left:1416.0px;top:493.3px;height:366.7px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b41" style="left:1446.4px;top:485.2px;height:374.8px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b42" style="left:1476.8px;top:477.0px;height:383.0px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b43" style="left:1507.2px;top:468.9px;height:391.1px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b44" style="left:1537.6px;top:460.7px;height:399.3px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b45" style="left:1568.0px;top:452.6px;height:407.4px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b46" style="left:1598.4px;top:444.4px;height:415.6px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b47" style="left:1628.8px;top:436.3px;height:423.7px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b48" style="left:1659.2px;top:428.1px;height:431.9px"><div class="cap" style="height:8.1px"></div></div><div class="st hide" id="s3-b49" style="left:1689.6px;top:420.0px;height:440.0px"><div class="cap" style="height:8.1px"></div></div>
+        <div class="lbl hide" id="s3-l1" style="left:200px;top:872px"><b>step 1</b> · the task · 10k tokens</div>
+        <div class="lbl hide" id="s3-l50" style="left:1300px;top:372px;width:420px;text-align:right"><b>step 50</b> · reads all 49 before it · 108k</div>
+        <div class="lbl hide" id="s3-l2k" style="left:900px;top:570px">+2k new tokens every step</div>
+        <div class="stat hide" id="s3-st1" style="left:200px;top:262px">≈ 50 tool calls per task</div>
+        <div class="stat hide" id="s3-st2" style="left:200px;top:318px">reads ≈ 100 tokens for every 1 it writes</div>
+        <div class="lbl hide" id="s3-tc" style="left:1100px;top:262px">Total read, one task</div>
+        <div class="val hide" id="s3-tot" style="left:1100px;top:302px">0</div>
+        <div class="src hide" id="s3-srcA">Manus, “Context Engineering for AI Agents”, July 2025 · Our calculation: 10k start, +2k per step</div>
+      </div>
+      <div id="s3-pD">
+        <div class="chip panel hide" id="s3-c1" style="left:200px;top:320px"><span>Output</span><span class="v red">$10</span><span class="grey" style="font-weight:400">per million tokens</span></div>
+        <div class="chip panel hide" id="s3-c2" style="left:960px;top:320px"><span>Input</span><span class="v">$2</span><span class="grey" style="font-weight:400">per million tokens</span></div>
+        <div class="lbl hide" id="s3-bl" style="left:200px;top:560px">This task’s bill, uncached: <b>2.95M tokens in · 30k out</b></div>
+        <div class="bar" id="s3-bar" style="left:200px;top:602px;width:1300px">
+          <div class="seg" style="left:0;width:1233px;background:#ece8df">Input  $5.90</div>
+          <div class="seg" style="left:1237px;width:63px;background:#e5484d;padding:0"></div>
+        </div>
+        <div class="val red hide" id="s3-ov" style="left:1530px;top:629px">$0.30</div>
+        <div class="lbl hide" id="s3-ol" style="left:1530px;top:700px">output</div>
+        <div class="src hide" id="s3-srcD">Claude Sonnet 5.5 list price, Dec 2026 · Our calculation: output = input ÷ 100 (Manus, 2025)</div>
+      </div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const T = {"mem": 3.88, "instr": 9.315, "tres": 10.52, "every": 11.925, "s50b": 36.198, "step1": 13.712, "step50": 15.325, "f49": 17.64, "tools": 24.52, "hundred": 28.44, "tenk": 30.92, "twok": 33.32, "h108": 38.92, "addup": 40.999, "million": 45.4, "wrong": 47.64, "outp": 50.301, "five": 55.64, "most": 60.794};
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a", EDGE = "#3a3b3f";
+const NOGLOW = "0 0 0 0 rgba(236, 232, 223, 0)";
+const GLOW = { [INK]: "0 0 28px 2px rgba(236, 232, 223, 0.22)", [RED]: "0 0 28px 2px rgba(229, 72, 77, 0.30)",
+               [GREEN]: "0 0 28px 2px rgba(76, 195, 138, 0.30)" };
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t, gap) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", stagger: gap || 0, immediateRender: false }, t);
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.3, ease: "power2.inOut", immediateRender: false }, t);
+// Words of a line appear as the narrator says them
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+// Reveal left to right (never scaleX: labels stay crisp)
+const wipe = (sel, t, d) => tl.fromTo(sel, { clipPath: "inset(0 100% 0 0 round 14px)" },
+  { clipPath: "inset(0 0% 0 0 round 14px)", duration: d || 0.6, ease: "expo.out" }, t);
+const drop = (sel, t, d) => tl.fromTo(sel, { clipPath: "inset(0 0 100% 0)" },
+  { clipPath: "inset(0 0 0% 0)", duration: d || 0.4, ease: "power2.inOut" }, t);
+// A value animated through several states; paint(v) draws it
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Bar of full width W (px) revealed to w px; optional label riding the edge
+function grower(barSel, W, labelSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labelSel ? document.querySelector(labelSel) : null;
+  return val(0, (w) => {
+    b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); }
+  });
+}
+const light = (sel, t, color, from) => { const f = from || EDGE;
+  tl.fromTo(sel, { borderColor: f, boxShadow: f === EDGE ? NOGLOW : GLOW[f] },
+    { borderColor: color, boxShadow: GLOW[color], duration: 0.12, ease: "none", immediateRender: false }, t); };
+const unlight = (sel, t, from) => tl.fromTo(sel, { borderColor: from, boxShadow: GLOW[from] },
+  { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.45, ease: "power2.out", immediateRender: false }, t);
+const flash = (sel, t) => { light(sel, t, INK); unlight(sel, t + 0.3, INK); };
+const tint = (sel, t, from, to, d) => tl.fromTo(sel, { color: from }, { color: to, duration: d || 0.3, ease: "power2.inOut", immediateRender: false }, t);
+const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
+const usd2 = (v) => "$" + v.toFixed(2);
+
+      inn("#s3-hA", 0.15, 0);
+
+      inn("#s3-mem", T.mem); inn("#s3-k1", T.instr); flash("#s3-k1", T.instr + 0.1);
+      inn("#s3-k2", T.tres); flash("#s3-k2", T.tres + 0.1); inn("#s3-k3", T.every); flash("#s3-k3", T.every + 0.1);
+      out("#s3-pre", T.tools - 0.4);
+      inn(["#s3-b0", "#s3-l1"], T.step1);
+      inn(["#s3-b49", "#s3-l50"], T.step50);
+      inn(Array.from({ length: 48 }, (_, i) => "#s3-b" + (i + 1)), T.f49, 0.025);
+      inn("#s3-st1", T.tools); inn("#s3-st2", T.hundred); inn("#s3-srcA", T.tools + 0.3);
+      inn("#s3-l2k", T.twok); tint("#s3-l50", T.s50b, GREY, INK);
+      const tot = document.getElementById("s3-tot");
+      inn(["#s3-tc", "#s3-tot"], T.addup);
+      val(0, (v) => tot.textContent = (v / 1e6).toFixed(2) + "M tokens").to(T.addup, 2.95e6, Math.max(1.0, T.million - T.addup), "power2.out");
+      out(["#s3-pA", "#s3-hA"], T.wrong); inn("#s3-hB", T.wrong + 0.3);
+      inn("#s3-c1", T.outp); inn("#s3-c2", T.five); inn("#s3-srcD", T.outp + 0.3);
+      inn("#s3-bl", T.most - 0.4); wipe("#s3-bar", T.most, 0.9); inn(["#s3-ov", "#s3-ol"], T.most + 0.8);
+    
+      tl.to("#s3", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 66.88);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

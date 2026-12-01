@@ -1,4 +1,4 @@
-# Stack Economics — Video #1 script (DRAFT v1, awaiting approval)
+# Stack Economics — Video #1 script (APPROVED 2026-12-01)
 
 **Title (working):** AI Agents Cost More Than They Save (Here's the Math)
 **Narrator:** Cartesia "Daniel" (`47c38ca4-…`) · **Target:** 8:30–9:00
@@ -151,7 +151,7 @@ An agent can't always tell when it's wrong, so a person has to check the output.
 Give that reviewer just two minutes per attempt, at the same sixty-four dollars an hour.
 Across thirty-three thousand attempts, that's another seventy-one thousand dollars a month.
 Now the total is about two hundred and ten thousand dollars, to save one hundred and sixty-one.
-At five minutes per review, the cost almost doubles.
+At five minutes per review, the total hits three hundred and sixteen thousand — almost double what you saved.
 And there's more.
 You need a test suite, called evals, to know whether the agent still works after every change.
 You need monitoring, and someone on call when it breaks.

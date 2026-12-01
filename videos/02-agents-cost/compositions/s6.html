@@ -1,0 +1,113 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #ece8df; }
+.sc { position: absolute; inset: 0; }
+.w { display: inline-block; }
+.h { position: absolute; left: 200px; top: 150px; width: 1520px; font-size: 76px; font-weight: 900;
+     line-height: 1.05; letter-spacing: -0.02em; }
+.abs { position: absolute; }
+.lbl { position: absolute; font-size: 32px; color: #77777b; white-space: nowrap; }
+.lbl b { color: #ece8df; font-weight: 700; }
+.src { position: absolute; left: 200px; top: 944px; width: 1520px; font-size: 28px; color: #77777b; }
+.red { color: #e5484d; } .green { color: #4cc38a; } .grey { color: #77777b; } .ink { color: #ece8df; }
+.hero { position: absolute; font-size: 170px; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums; }
+.val { position: absolute; font-size: 56px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums;
+       white-space: nowrap; }
+.node { position: absolute; height: 76px; display: flex; align-items: center; justify-content: center;
+        font-size: 32px; font-weight: 700; background: #1a1b1e; border: 3px solid #3a3b3f; border-radius: 10px;
+        box-shadow: 0 0 0 0 rgba(236, 232, 223, 0); white-space: nowrap; }
+.node small { font-weight: 400; color: #77777b; font-size: 28px; margin-left: 12px; }
+.bar { position: absolute; height: 110px; border-radius: 14px; clip-path: inset(0 100% 0 0 round 14px); }
+.seg { position: absolute; top: 0; height: 110px; display: flex; align-items: center; padding-left: 24px;
+       font-size: 30px; font-weight: 700; color: #111214; white-space: nowrap; overflow: hidden; }
+.dash { position: absolute; width: 0; border-left: 3px dashed rgba(236, 232, 223, 0.45);
+        clip-path: inset(0 0 100% 0); }
+.panel { position: absolute; background: #1a1b1e; border: 3px solid #3a3b3f; border-radius: 10px; }
+.hide { opacity: 0; }
+#s6-hB { top: 150px; }</style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div class="sc" id="s6">
+
+      <h1 class="h hide" id="s6-hA">Cost per success, not per try.</h1>
+      <h1 class="h" id="s6-hB" style="width:1520px"><span class="w hide">The</span> <span class="w hide">demo</span> <span class="w hide">shows</span> <span class="w hide">one</span> <span class="w hide">pass.</span> <span class="w hide">Your</span> <span class="w hide">bill</span> <span class="w hide">shows</span> <span class="w hide">every</span> <span class="w hide red">attempt.</span></h1>
+      <div class="lbl hide" id="s6-l1" style="left:200px;top:340px"><b>One attempt</b></div>
+      <div class="bar" id="s6-b1" style="left:200px;top:382px;width:380px">
+        <div class="seg" style="left:0;width:380px;background:#ece8df;border-radius:14px">attempt</div></div>
+      <div class="val hide" id="s6-v1" style="left:610px;top:409px">$4.20</div>
+      <div class="dash" id="s6-d" style="left:578px;top:362px;height:400px"></div>
+      <div class="lbl hide" id="s6-l2" style="left:200px;top:570px"><b>Attempts per finished task</b> · at 30.3% success ≈ 3.3</div>
+      <div class="bar" id="s6-b2" style="left:200px;top:612px;width:1254px">
+        <div class="seg" style="left:0;width:376px;background:#ece8df">attempt 1</div>
+        <div class="seg" style="left:380px;width:376px;background:#e5484d">retry</div>
+        <div class="seg" style="left:760px;width:376px;background:#e5484d">retry</div>
+        <div class="seg" style="left:1140px;width:114px;background:#e5484d"></div></div>
+      <div class="val red hide" id="s6-v2" style="left:230px;top:639px">$0.00</div>
+      <div class="src hide" id="s6-src">TheAgentCompany (Xu et al., CMU, 2025): $4.20 per task, 30.3% success · Our calculation: $4.20 ÷ 0.303</div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const T = {"failed": 2.6, "three": 9.48, "success": 11.32, "thirteen": 15.08, "demo": 18.52, "say": [18.359, 18.52, 18.84, 19.16, 19.4, 20.056, 20.28, 20.52, 20.92, 21.24]};
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a", EDGE = "#3a3b3f";
+const NOGLOW = "0 0 0 0 rgba(236, 232, 223, 0)";
+const GLOW = { [INK]: "0 0 28px 2px rgba(236, 232, 223, 0.22)", [RED]: "0 0 28px 2px rgba(229, 72, 77, 0.30)",
+               [GREEN]: "0 0 28px 2px rgba(76, 195, 138, 0.30)" };
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t, gap) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", stagger: gap || 0, immediateRender: false }, t);
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.3, ease: "power2.inOut", immediateRender: false }, t);
+// Words of a line appear as the narrator says them
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+// Reveal left to right (never scaleX: labels stay crisp)
+const wipe = (sel, t, d) => tl.fromTo(sel, { clipPath: "inset(0 100% 0 0 round 14px)" },
+  { clipPath: "inset(0 0% 0 0 round 14px)", duration: d || 0.6, ease: "expo.out" }, t);
+const drop = (sel, t, d) => tl.fromTo(sel, { clipPath: "inset(0 0 100% 0)" },
+  { clipPath: "inset(0 0 0% 0)", duration: d || 0.4, ease: "power2.inOut" }, t);
+// A value animated through several states; paint(v) draws it
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Bar of full width W (px) revealed to w px; optional label riding the edge
+function grower(barSel, W, labelSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labelSel ? document.querySelector(labelSel) : null;
+  return val(0, (w) => {
+    b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); }
+  });
+}
+const light = (sel, t, color, from) => { const f = from || EDGE;
+  tl.fromTo(sel, { borderColor: f, boxShadow: f === EDGE ? NOGLOW : GLOW[f] },
+    { borderColor: color, boxShadow: GLOW[color], duration: 0.12, ease: "none", immediateRender: false }, t); };
+const unlight = (sel, t, from) => tl.fromTo(sel, { borderColor: from, boxShadow: GLOW[from] },
+  { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.45, ease: "power2.out", immediateRender: false }, t);
+const flash = (sel, t) => { light(sel, t, INK); unlight(sel, t + 0.3, INK); };
+const tint = (sel, t, from, to, d) => tl.fromTo(sel, { color: from }, { color: to, duration: d || 0.3, ease: "power2.inOut", immediateRender: false }, t);
+const usd = (v) => "$" + Math.round(v).toLocaleString("en-US");
+const usd2 = (v) => "$" + v.toFixed(2);
+
+      inn("#s6-hA", 0.15, 0);
+
+      inn("#s6-l1", T.failed - 0.3); wipe("#s6-b1", T.failed); inn("#s6-v1", T.failed + 0.4); drop("#s6-d", T.failed + 0.6);
+      inn("#s6-src", T.failed + 0.5);
+      inn(["#s6-l2", "#s6-v2"], T.three - 0.2);
+      const g = grower("#s6-b2", 1254, "#s6-v2", usd2, 13.86 / 1254);
+      g.to(T.three, 1140, Math.max(1.2, T.success - T.three), "power2.inOut");
+      g.to(T.thirteen, 1254, 0.8, "power2.out");
+      out("#s6-hA", T.demo - 0.5); say("#s6-hB .w", T.say);
+    
+      tl.to("#s6", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 22.64);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

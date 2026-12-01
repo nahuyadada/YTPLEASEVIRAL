@@ -16,7 +16,7 @@ NARRATOR_VOICE_ID = "47c38ca4-5f35-497b-b1a3-415245fb35e1"  # channel narrator (
 SAMPLE_RATE = 44100
 
 
-def synthesize(transcript: str, voice_id: str = NARRATOR_VOICE_ID):
+def synthesize(transcript: str, voice_id: str = NARRATOR_VOICE_ID, speed: float = 1.0):
     body = {
         "model_id": MODEL_ID,
         "transcript": transcript,
@@ -25,6 +25,8 @@ def synthesize(transcript: str, voice_id: str = NARRATOR_VOICE_ID):
         "output_format": {"container": "raw", "encoding": "pcm_s16le", "sample_rate": SAMPLE_RATE},
         "add_timestamps": True,
     }
+    if speed != 1.0:
+        body["generation_config"] = {"speed": speed}   # Cartesia allows 0.6–1.5
     req = urllib.request.Request(
         API,
         data=json.dumps(body).encode(),

@@ -77,6 +77,11 @@ keep its tokens and motion rules unchanged:
      scene between `/* CUES */` markers, plus scene/root durations into
      `index.html`. The voice is the clock: animation follows the words.
   4. HyperFrames `check`, `snapshot`, then `render`.
+- **Full-length videos** (`videos/02-agents-cost/` is the reference):
+  `SCRIPT.md` beats (`## N · Title — m:ss`) → `python make_vo.py` (one Cartesia call
+  per beat, 1.5 s pauses between beats, speed 0.93) → `python build.py` (one scene
+  per beat, every cue = a spoken word; shared helpers in `build_lib.py`) → check →
+  snapshot every scene → render. Re-running `make_vo.py` + `build.py` re-syncs all.
 
 ## Strategy (from `notes/niche_research_and_strategy.md`)
 
