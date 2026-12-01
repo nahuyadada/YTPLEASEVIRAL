@@ -56,6 +56,8 @@ keep its tokens and motion rules unchanged:
   A dashed reference line marks the baseline being compared against.
 - Headline swaps: the old line fully blurs out **before** the new one starts.
 - Words appear as the narrator says them (word-level cues).
+- Punchline lines (e.g. "You see one.") hold an extra **0.3–0.4 s** after the
+  last word lands before the scene exits or cuts.
 - Illustrative numbers must say "Illustrative" on screen; real ones get a source.
 
 ## Voiceover — Cartesia (fixed narrator)
