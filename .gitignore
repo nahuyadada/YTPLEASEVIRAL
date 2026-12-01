@@ -12,3 +12,6 @@ node_modules/
 !.env.example
 work-*/
 .*.hf-transaction-*/
+
+# Uncompressed render masters (too large for GitHub; final mixes are committed)
+*-nomusic.mp4
