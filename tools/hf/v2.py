@@ -201,8 +201,109 @@ def flow_svg(sid, paths, w=3840, h=1080):
         f'<marker id="{sid}-ah-{c.strip("#")}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" '
         f'orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c}"/></marker>' for c in cols)
     body = "".join(
-        f'<path id="{pid}" d="{d}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="round" pathLength="1" '
+        f'<path id="{pid}" d="{d}" fill="none" stroke="{c}" stroke-width="4" stroke-linecap="butt" pathLength="1" '
         f'stroke-dasharray="1" stroke-dashoffset="1" marker-mid="url(#{sid}-ah-{c.strip("#")})" '
         f'marker-end="url(#{sid}-ah-{c.strip("#")})"/>' for pid, d, c, _ in paths)
     return (f'<svg class="flows" viewBox="0 0 {w} {h}" style="position:absolute;left:0;top:0;width:{w}px;height:{h}px;'
             f'overflow:visible" data-layout-allow-overflow><defs>{defs}</defs>{body}</svg>')
+
+
+# ------------------------------------------------------------------ documentary components
+DOC_CSS = """
+.doc { position: absolute; background: #ece8df; color: #111214; border-radius: 10px; padding: 30px 38px 34px;
+       box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35); font-size: 32px; line-height: 1.45; }
+.doc .src { font-size: 28px; color: #5c5c60; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.01em; }
+.doc .src span { font-weight: 400; }
+.doc p { margin: 0 0 10px; }
+.hl { background-image: linear-gradient(rgba(250, 204, 21, 0.62), rgba(250, 204, 21, 0.62)); background-repeat: no-repeat;
+      background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; color: inherit; }
+.hl.r { background-image: linear-gradient(rgba(229, 72, 77, 0.45), rgba(229, 72, 77, 0.45)); }
+.badge { position: absolute; height: 64px; padding: 0 26px; border-radius: 32px; background: #1a1b1e; border: 3px solid #3a3b3f;
+         display: flex; align-items: center; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.badge i { width: 14px; height: 14px; border-radius: 50%; margin-right: 12px; display: inline-block; }
+.big { position: absolute; font-size: 170px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.val { position: absolute; font-size: 52px; font-weight: 900; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: absolute; height: 110px; border-radius: 14px; clip-path: inset(0 100% 0 0 round 14px); }
+.seg { position: absolute; top: 0; height: 110px; display: flex; align-items: center; padding-left: 22px; font-size: 30px;
+       font-weight: 700; color: #111214; white-space: nowrap; overflow: hidden; }
+.dash { position: absolute; width: 0; border-left: 3px dashed rgba(236, 232, 223, 0.45); }
+.node { position: absolute; display: flex; align-items: center; justify-content: center; background: #1a1b1e;
+        border: 3px solid #3a3b3f; border-radius: 10px; font-size: 32px; font-weight: 700; text-align: center; }
+.cap { position: absolute; font-size: 44px; font-weight: 800; line-height: 1.2; }
+.w { display: inline-block; }
+"""
+
+DOC_JS = r"""
+const EDGE = "#3a3b3f", NOGLOW = "0 0 0 0 rgba(0,0,0,0)";
+const GLOWS = { [INK]: "0 0 28px 2px rgba(236,232,223,0.22)", [RED]: "0 0 28px 2px rgba(229,72,77,0.32)", [GREEN]: "0 0 28px 2px rgba(76,195,138,0.32)" };
+const hl = (sel, t, d) => tl.fromTo(sel, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: d || 0.7, ease: "power2.inOut" }, t);
+const glow = (sel, t, c) => tl.fromTo(sel, { borderColor: EDGE, boxShadow: NOGLOW }, { borderColor: c, boxShadow: GLOWS[c], duration: 0.2, ease: "none", immediateRender: false }, t);
+const unglow = (sel, t, c) => tl.fromTo(sel, { borderColor: c, boxShadow: GLOWS[c] }, { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.4, ease: "power2.inOut", immediateRender: false }, t);
+const tint = (sel, t, a, b, d) => tl.fromTo(sel, { color: a }, { color: b, duration: d || 0.3, immediateRender: false }, t);
+// Horizontal bar of full width W revealed to w px; a value label rides the edge
+function grow(barSel, W, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (w) => { b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); } });
+}
+// Vertical bar (bottom anchored, full height H) revealed to h px; label rides the top
+function growUp(barSel, H, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (h) => { b.style.clipPath = "inset(" + Math.max(0, H - h).toFixed(1) + "px 0 0 0 round 12px)";
+    if (l) { l.style.transform = "translateY(" + (-h).toFixed(1) + "px)"; if (fmt) l.textContent = fmt(h * perPx); } });
+}
+const counter = (el, fmt) => { const e = document.querySelector(el); return val(0, (v) => e.textContent = fmt(v)); };
+// A packet riding an SVG path (world coordinates), with trailing dots
+function pathPacket(pid, pathSel, w, h) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength();
+  return packet(pid, (u) => { const q = p.getPointAtLength(Math.max(0, Math.min(1, u)) * L); return [q.x, q.y]; }, w, h);
+}
+// Draw a flow path on; it (and its arrowheads) stay invisible until it starts drawing
+const draw = (sel, t, d) => {
+  tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+  tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.8, ease: "power2.inOut" }, t);
+};
+"""
+
+
+def doc_card(cid, x, y, w, src, date, paras, hide=True):
+    """A paper filing / press-release card. paras: list of strings; mark spans with
+    [[text|id]] (yellow) or [[text|id|r]] (red). Returns HTML."""
+    import re as _re
+
+    def mk(m):
+        txt, mid = m.group(1), m.group(2)
+        red = " r" if m.group(3) else ""
+        return f'<mark class="hl{red}" id="{mid}">{txt}</mark>'
+    body = "".join(f"<p>{_re.sub(r'\[\[(.+?)\|([\w-]+)(?:\|(r))?\]\]', mk, p)}</p>" for p in paras)
+    return (f'<div class="doc{" hide" if hide else ""}" id="{cid}" style="left:{x}px;top:{y}px;width:{w}px">'
+            f'<div class="src">{src} <span>· {date}</span></div>{body}</div>')
+
+
+def badge(bid, x, y, name, color, hide=True):
+    return (f'<div class="badge{" hide" if hide else ""}" id="{bid}" style="left:{x}px;top:{y}px;border-color:{color}">'
+            f'<i style="background:{color}"></i>{name}</div>')
+
+
+def words_html(text, cls="w hide", color_idx=None):
+    color_idx = color_idx or {}
+    return " ".join(f'<span class="{cls}{(" " + color_idx[i]) if i in color_idx else ""}">{w}</span>'
+                    for i, w in enumerate(text.split()))
+
+
+def cam_plan(stations, dur, drift=0.03, pan=1.0):
+    """stations: [(t, k)] - camera arrives at station k (world x = 1920*k) at time t (pan starts t).
+    Between pans the camera drifts in slowly (micro-motion). Scene exit is a whip to the right."""
+    js = ['const cam = camera(SID, { x: -380, y: 0, s: 1 });', 'cam.to(0, { x: 0 }, 0.55, "power3.out");']
+    pts = [(0.55, 0)] + [(t, k) for t, k in stations]
+    for i, (t, k) in enumerate(pts):
+        if i > 0:
+            js.append(f'cam.to({t:.3f}, {{ x: {1920 * k}, s: 1 }}, {pan}, "power2.inOut");')
+            t = t + pan
+        nxt = pts[i + 1][0] if i + 1 < len(pts) else dur - 0.5
+        if nxt - t > 0.6:
+            js.append(f'cam.to({t:.3f}, {{ s: {1 + drift} }}, {nxt - t:.3f}, "sine.inOut");')
+    js.append(f'cam.to({dur - 0.5:.3f}, {{ x: {1920 * pts[-1][1] + 420}, s: {1 + drift} }}, 0.5, "power2.in");')
+    return "\n".join(js)
