@@ -141,6 +141,13 @@
       "skillPath": "skills/isometric-animation/SKILL.md",
       "computedHash": "4414e29457c5fb508b722520419b31a2beefc476674a97457b4adc4c4d6ab8c7"
     },
+    "last30days": {
+      "source": "mvanhorn/last30days-skill",
+      "commit": "4002ad73c21dbf31463ef8753d3d80bbb8310472",
+      "sourceType": "github",
+      "skillPath": "skills/last30days/SKILL.md",
+      "computedHash": "585568e6fa1cf30973353f1cba29b1cb724df84d351f7a123fb2369d514b9d05"
+    },
     "media-use": {
       "source": "heygen-com/hyperframes",
       "commit": "54cdf397dfc8193637815e9e8e959d30bdc572e3",
