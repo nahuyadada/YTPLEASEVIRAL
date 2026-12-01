@@ -1,0 +1,332 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #181A1F; overflow: hidden; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.paper { background: #F5F0E6; }
+.bp { background: #0F172A; color: #F1F5F9; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 1700px; }
+.paper .grid { background-image: radial-gradient(circle, rgba(24,26,31,0.08) 1.4px, transparent 1.6px); background-size: 40px 40px; }
+.bp .grid { background-image: linear-gradient(#1E293B 1px, transparent 1px), linear-gradient(90deg, #1E293B 1px, transparent 1px);
+            background-size: 40px 40px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.prop { position: absolute; background: #E2D9C8; }
+.sm { position: absolute; overflow: visible; }
+.sm-label { position: absolute; text-align: center; font-size: 32px; font-weight: 800; }
+.hd { position: absolute; font-size: 120px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.pillh { position: absolute; font-size: 84px; font-weight: 900; line-height: 1; padding: 14px 36px 16px; border-radius: 60px;
+          white-space: nowrap; letter-spacing: -0.01em; }
+.hud { position: absolute; z-index: 5; color: #181A1F; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hpill { font-size: 34px; padding: 10px 26px; border: 3.5px solid currentColor; border-radius: 40px; }
+.watch { font-size: 64px; font-weight: 900; display: flex; align-items: center; gap: 16px; }
+.watch svg { width: 58px; height: 58px; }
+.status { font-size: 30px; padding: 8px 22px; border-radius: 30px; color: #FFFFFF; }
+.tagi { position: absolute; z-index: 5; font-size: 28px; color: #64748B; font-weight: 600; }
+.callout { position: absolute; font-size: 40px; font-weight: 600; letter-spacing: 0.04em; color: #F1F5F9; white-space: nowrap; }
+.tele { position: absolute; border: 2px solid #334155; border-radius: 6px; background: rgba(15,23,42,0.88); overflow: hidden; }
+.tele .tl { position: absolute; left: 16px; top: 10px; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: #F1F5F9; }
+.cmp { position: absolute; font-size: 30px; font-weight: 700; letter-spacing: 0.04em; color: #F1F5F9; white-space: nowrap; }
+.cbar { position: absolute; height: 44px; border-radius: 6px; clip-path: inset(0 100% 0 0 round 6px); }
+.hide { opacity: 0; }
+.w { display: inline-block; }
+
+.sig { position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: #F59E0B;
+        box-shadow: 0 0 18px 4px rgba(245,158,11,0.55); }
+</style>
+  <div id="root" data-composition-id="test" data-width="1920" data-height="1080">
+    <div class="layer paper" id="test-a" data-layout-ignore>
+      <div class="grid" id="test-a-grid" data-layout-ignore></div>
+      <div class="cam" id="test-a-cam" style="width:1920px" data-layout-allow-overflow>
+
+        <div class="prop" style="left:560px;top:210px;width:1240px;height:690px;border-radius:300px;opacity:0.45"></div>
+        <div class="prop" style="left:1330px;top:200px;width:300px;height:300px;border-radius:6px"></div>
+        <div class="prop" style="left:1344px;top:214px;width:128px;height:128px;background:#F5F0E6;border-radius:3px"></div><div class="prop" style="left:1344px;top:358px;width:128px;height:128px;background:#F5F0E6;border-radius:3px"></div><div class="prop" style="left:1488px;top:214px;width:128px;height:128px;background:#F5F0E6;border-radius:3px"></div><div class="prop" style="left:1488px;top:358px;width:128px;height:128px;background:#F5F0E6;border-radius:3px"></div>
+        <div class="prop" style="left:1100px;top:600px;width:560px;height:30px;border-radius:6px;background:#D9CDB6"></div>
+        <div class="prop" style="left:1140px;top:630px;width:30px;height:256px;background:#D9CDB6"></div>
+        <div class="prop" style="left:1610px;top:630px;width:30px;height:256px;background:#D9CDB6"></div>
+        <svg class="sm" id="you-svg" viewBox="0 0 240 380" style="left:200px;top:334px;width:372.0px;height:589.0px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="361" rx="70" ry="11" fill="rgba(24,26,31,0.14)"/>
+  <g id="you">
+    <g id="you-lA"><path d="M108 232 V294" stroke="#181A1F" stroke-width="9" stroke-linecap="round" fill="none"/><g id="you-kA"><path d="M108 294 V350" stroke="#181A1F" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="115" cy="355" rx="16" ry="8.5" fill="#181A1F"/></g></g><g id="you-lB"><path d="M132 232 V294" stroke="#181A1F" stroke-width="9" stroke-linecap="round" fill="none"/><g id="you-kB"><path d="M132 294 V350" stroke="#181A1F" stroke-width="9" stroke-linecap="round" fill="none"/><ellipse cx="139" cy="355" rx="16" ry="8.5" fill="#181A1F"/></g></g>
+    <g id="you-torso">
+      <rect x="82" y="84" width="76" height="40" rx="20" fill="#E05A3A" stroke="#181A1F" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M92 102 Q120 94 148 102 L158 228 Q158 240 146 240 L94 240 Q82 240 82 228 Z" fill="#E05A3A" stroke="#181A1F" stroke-width="4.5" stroke-linejoin="round"/>
+      <path d="M112 104 V136 M128 104 V136" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M109 136 L112 141 L115 136 M125 136 L128 141 L131 136" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <g id="you-aA"><path d="M94 112 V166" stroke="#181A1F" stroke-width="23" stroke-linecap="round"/><path d="M94 112 V166" stroke="#E05A3A" stroke-width="14" stroke-linecap="round"/><g id="you-eA"><path d="M94 166 V212" stroke="#181A1F" stroke-width="23" stroke-linecap="round"/><path d="M94 166 V210" stroke="#E05A3A" stroke-width="14" stroke-linecap="round"/><ellipse cx="94" cy="226" rx="11" ry="13" fill="#181A1F"/></g></g><g id="you-aB"><path d="M146 112 V166" stroke="#181A1F" stroke-width="23" stroke-linecap="round"/><path d="M146 112 V166" stroke="#E05A3A" stroke-width="14" stroke-linecap="round"/><g id="you-eB"><path d="M146 166 V212" stroke="#181A1F" stroke-width="23" stroke-linecap="round"/><path d="M146 166 V210" stroke="#E05A3A" stroke-width="14" stroke-linecap="round"/><ellipse cx="146" cy="226" rx="11" ry="13" fill="#181A1F"/></g></g>
+      <g id="you-head"><circle cx="120" cy="54" r="46" fill="#FFFFFF" stroke="#181A1F" stroke-width="5"/><g id="you-f-neutral" opacity="1"><circle cx="104" cy="52" r="5" fill="#181A1F"/><circle cx="136" cy="52" r="5" fill="#181A1F"/><path d="M97 39 Q104 35 111 38" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M129 38 Q136 35 143 39" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M107 70 Q120 80 133 70" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g id="you-f-curious" opacity="0"><circle cx="104" cy="52" r="5" fill="#181A1F"/><circle cx="136" cy="52" r="5" fill="#181A1F"/><path d="M97 41 L111 41" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M128 34 Q136 28 144 34" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M113 76 Q119 71 127 75" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g id="you-f-shocked" opacity="0"><circle cx="104" cy="52" r="6" fill="#181A1F"/><circle cx="136" cy="52" r="6" fill="#181A1F"/><path d="M96 33 Q103 27 111 31" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M129 31 Q137 27 144 33" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="120" cy="77" rx="8" ry="10" fill="#181A1F"/><ellipse cx="120" cy="82" rx="4.5" ry="3.5" fill="#E05A3A"/></g><g id="you-f-sweating" opacity="0"><circle cx="104" cy="52" r="5" fill="#181A1F"/><circle cx="136" cy="52" r="5" fill="#181A1F"/><path d="M97 42 L111 36" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M129 36 L143 42" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M105 77 q3.75 -5 7.5 0 t7.5 0 t7.5 0 t7.5 0" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="you-drops"><path id="you-d1" d="M164 30 q-7 12 0 16 q7 -4 0 -16z" fill="#38BDF8"/><path id="you-d2" d="M78 44 q-6 10 0 13 q6 -3 0 -13z" fill="#38BDF8"/></g></g><g id="you-f-confident" opacity="0"><circle cx="104" cy="52" r="5" fill="#181A1F"/><circle cx="136" cy="52" r="5" fill="#181A1F"/><path d="M97 38 L111 43" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M129 41 Q136 34 144 37" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M108 72 Q123 80 135 67" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g><g id="you-f-dizzy" opacity="0"><path d="M102 52 a2.5 2.5 0 1 1 2.5 2.5 a5 5 0 1 1 -5 -5 a7.5 7.5 0 1 1 7.5 7.5" stroke="#181A1F" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M134 52 a2.5 2.5 0 1 1 2.5 2.5 a5 5 0 1 1 -5 -5 a7.5 7.5 0 1 1 7.5 7.5" stroke="#181A1F" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M97 39 Q104 35 111 38" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M129 38 Q136 35 143 39" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M105 77 q3.75 -5 7.5 0 t7.5 0 t7.5 0 t7.5 0" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    </g>
+  </g>
+</svg>
+        <svg id="bump" style="position:absolute;left:1060px;top:786px;width:160px;height:160px;overflow:visible;opacity:0" viewBox="0 0 160 160">
+          <path d="M80 80 L150.0 80.0" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/><path d="M80 80 L129.5 129.5" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/><path d="M80 80 L80.1 150.0" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/><path d="M80 80 L30.6 129.6" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/><path d="M80 80 L10.0 80.1" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/><path d="M80 80 L30.4 30.6" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/><path d="M80 80 L79.8 10.0" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/><path d="M80 80 L129.4 30.4" stroke="#EF4444" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/>
+        </svg>
+        <div class="hd" id="hw" style="left:120px;top:760px"><span class="w hide" id="hw0">YOUR</span> <span class="w hide" id="hw1">TOE</span></div>
+        <div class="pillh hide" id="hp" style="left:112px;top:895px;background:#EF4444;color:#FFFFFF">SENDS AN ALARM</div>
+
+      </div>
+    </div>
+    <div class="layer bp" id="test-b" style="clip-path:circle(0px at 960px 540px)" data-layout-ignore>
+      <div class="grid" id="test-b-grid" data-layout-ignore></div>
+      <div class="cam" id="test-b-cam" style="width:1920px" data-layout-allow-overflow>
+
+        <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" data-layout-allow-overflow>
+          <rect x="1396" y="520" width="44" height="380" rx="4" fill="none" stroke="#F1F5F9" stroke-width="2.5" opacity="0.25"/>
+          <path d="M880 -60 L880 600 Q870 690 820 740 Q788 800 840 832 L1330 842 Q1392 840 1394 800 Q1392 768 1330 760 L1150 720 Q1080 690 1060 620 L1060 -60" fill="rgba(241,245,249,0.04)" stroke="#F1F5F9" stroke-width="3" opacity="0.25"/>
+          <rect x="950" y="-60" width="52" height="660" rx="24" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="902" y="-60" width="24" height="650" rx="12" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="962" cy="662" rx="62" ry="40" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M852 702 Q828 760 862 802 L960 802 Q992 760 958 702 Z" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="1052" cy="716" rx="36" ry="26" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="1090" y="742" width="160" height="24" rx="12" transform="rotate(15 1090 754)" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="1262" y="776" width="58" height="20" rx="10" transform="rotate(7 1262 786)" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="1326" y="782" width="48" height="18" rx="9" transform="rotate(4 1326 791)" fill="rgba(241,245,249,0.06)" stroke="#F1F5F9" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <div id="glow" style="position:absolute;left:1290px;top:700px;width:190px;height:190px;border-radius:50%;opacity:0;
+             background:radial-gradient(circle, rgba(239,68,68,0.75) 0%, rgba(239,68,68,0.25) 40%, rgba(239,68,68,0) 70%)"></div>
+        <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" data-layout-allow-overflow>
+          <path id="crack" d="M1366 783 L1376 792 L1369 798 L1380 806" fill="none" stroke="#EF4444" stroke-width="4"
+                stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1"/>
+          <path id="nerve" d="M1362 788 C1250 762 1120 742 1062 700 C1000 650 1036 500 1031 300 C1028 150 1031 40 1032 -60" fill="none" stroke="#F59E0B" stroke-width="3" stroke-dasharray="1 1.2" stroke-dashoffset="1"
+                pathLength="1" opacity="0.8"/>
+        </svg>
+        <div class="sig hide" id="sig0"></div><div class="sig hide" id="sig1"></div><div class="sig hide" id="sig2"></div><div class="sig hide" id="sig3"></div>
+        <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" data-layout-allow-overflow><path id="c1-ln" d="M1388 796 L1470 690 L1515 690" fill="none" stroke="#F1F5F9" stroke-width="2.5" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1"/><circle id="c1-dot" cx="1388" cy="796" r="7" fill="#0F172A" stroke="#F1F5F9" stroke-width="2.5" opacity="0"/></svg><div class="callout hide" id="c1" style="left:1530px;top:666px">1. IMPACT</div>
+        <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" data-layout-allow-overflow><path id="c2-ln" d="M1046 470 L1515 470" fill="none" stroke="#F1F5F9" stroke-width="2.5" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1"/><circle id="c2-dot" cx="1046" cy="470" r="7" fill="#0F172A" stroke="#F1F5F9" stroke-width="2.5" opacity="0"/></svg><div class="callout hide" id="c2" style="left:1530px;top:446px">2. SIGNAL</div>
+        <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" data-layout-allow-overflow><path id="c3-ln" d="M1032 250 L1515 250" fill="none" stroke="#F1F5F9" stroke-width="2.5" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1"/><circle id="c3-dot" cx="1032" cy="250" r="7" fill="#0F172A" stroke="#F1F5F9" stroke-width="2.5" opacity="0"/></svg><div class="callout hide" id="c3" style="left:1530px;top:226px">3. RESPONSE</div>
+        <div class="hd hide" id="bh" style="left:120px;top:190px;font-size:100px;color:#F1F5F9">INSIDE</div>
+        <div class="pillh hide" id="bpill" style="left:112px;top:310px;font-size:64px;background:#F59E0B;color:#181A1F">THE ALARM</div>
+        <div class="cmp hide" id="cl0" style="left:120px;top:800px;font-size:24px;color:#94A3B8">SIGNAL STRENGTH</div>
+        <div class="cmp hide" id="cl1" style="left:120px;top:852px">NORMAL</div>
+        <div class="cbar" id="cb0" style="left:300px;top:846px;width:160px;background:#94A3B8"></div>
+        <div class="cmp hide" id="cv0" style="left:476px;top:852px;color:#94A3B8">LOW</div>
+        <div class="cmp hide" id="cl2" style="left:120px;top:922px;color:#E05A3A">YOU</div>
+        <div class="cbar" id="cb1" style="left:300px;top:916px;width:420px;background:#EF4444"></div>
+        <div class="cmp hide" id="cv1" style="left:736px;top:922px;color:#EF4444">MAX</div>
+        <div class="tele hide" id="tele" style="left:1490px;top:830px;width:340px;height:150px"><div class="tl">NERVE SIGNAL</div><svg id="tele-wave" style="position:absolute;left:0;top:0;width:2400px;height:150px" viewBox="0 0 2400 150"><polyline points="0,89.0 6,91.0 12,92.7 18,94.0 24,94.8 30,95.0 36,94.5 42,93.3 48,91.7 54,89.8 60,87.9 66,86.0 72,84.5 78,83.4 84,83.0 90,83.2 96,84.1 102,85.5 108,87.3 114,89.3 120,91.2 126,92.9 132,94.2 138,94.9 144,94.9 150,94.3 156,93.1 162,91.5 168,89.5 174,87.6 180,85.7 186,84.3 192,83.3 198,83.0 204,83.3 210,84.3 216,85.8 222,87.6 228,89.6 234,91.5 240,93.2 246,94.3 252,94.9 258,94.9 264,94.2 270,92.9 276,91.2 282,89.2 288,87.3 294,85.5 300,84.1 306,83.2 312,83.0 318,83.4 324,84.5 330,86.0 336,87.9 342,89.9 348,91.8 354,93.4 360,94.5 366,95.0 372,94.8 378,94.0 384,92.7 390,90.9 396,88.9 402,87.0 408,85.2 414,83.9 420,83.2 426,83.0 432,83.6 438,84.7 444,86.3 450,88.2 456,90.2 462,92.1 468,93.6 474,94.6 480,95.0 486,94.7 492,93.8 498,92.4 504,90.6 510,88.6 516,86.7 522,85.0 528,83.8 534,83.1 540,83.1 546,83.7 552,84.9 558,86.6 564,88.5 570,90.5 576,92.3 582,93.8 588,94.7 594,95.0 600,94.6 606,93.7 612,92.2 618,90.3 624,88.3 630,86.4 636,84.8 642,83.6 648,83.0 654,83.1 660,83.8 666,85.1 672,86.9 678,88.8 684,90.8 690,92.6 696,93.9 702,94.8 708,95.0 714,94.5 720,93.5 726,91.9 732,90.0 738,88.0 744,86.2 750,84.6 756,83.5 762,83.0 768,83.2 774,84.0 780,85.4 786,87.1 792,89.1 798,91.1 804,92.8 810,94.1 816,94.9 822,95.0 828,94.4 834,93.3 840,91.6 846,89.7 852,87.8 858,85.9 864,84.4 870,83.4 876,83.0 882,83.3 888,84.2 894,85.6 900,87.4 906,89.4 912,91.3 918,93.0 924,94.3 930,94.9 936,94.9 942,94.3 948,93.0 954,91.4 960,89.4 966,87.5 972,85.6 978,84.2 984,83.3 990,83.0 996,83.4 1002,84.4 1008,85.9 1014,87.7 1020,89.7 1026,91.6 1032,93.2 1038,94.4 1044,95.0 1050,94.9 1056,94.1 1062,92.8 1068,91.1 1074,89.1 1080,78.6 1086,68.6 1092,60.8 1098,56.2 1104,55.1 1110,57.8 1116,63.9 1122,72.7 1128,83.4 1134,94.7 1140,105.3 1146,114.2 1152,120.3 1158,122.9 1164,121.8 1170,117.1 1176,109.3 1182,99.3 1188,88.1 1194,77.0 1200,67.3 1206,59.9 1212,55.8 1218,55.3 1224,58.5 1230,65.0 1236,74.3 1242,85.1 1248,96.4 1254,106.8 1260,115.3 1266,120.9 1272,123.0 1278,121.3 1284,116.1 1290,107.9 1296,97.6 1302,86.4 1308,75.4 1314,66.0 1320,59.1 1326,55.4 1332,55.5 1338,59.3 1344,66.3 1350,75.8 1356,86.8 1362,98.0 1368,108.2 1374,116.4 1380,121.5 1386,123.0 1392,120.8 1398,115.1 1404,106.5 1410,96.0 1416,84.7 1422,73.9 1428,64.8 1434,58.3 1440,55.2 1446,55.8 1452,60.1 1458,67.6 1464,77.4 1470,88.5 1476,99.6 1482,109.6 1488,117.3 1494,121.9 1500,122.9 1506,120.1 1512,113.9 1518,105.0 1524,94.3 1530,83.0 1536,72.4 1542,63.6 1548,57.6 1554,55.1 1560,56.3 1566,61.1 1572,68.9 1578,79.0 1584,90.2 1590,101.3 1596,111.0 1602,118.2 1608,122.3 1614,122.7 1620,119.4 1626,112.7 1632,103.5 1638,92.6 1644,81.3 1650,70.9 1656,62.5 1662,57.0 1668,55.0 1674,56.8 1680,62.1 1686,70.3 1692,80.7 1698,91.9 1704,102.8 1710,112.2 1716,119.1 1722,122.6 1728,122.4 1734,118.6 1740,111.5 1746,101.9 1752,90.9 1758,79.7 1764,69.5 1770,61.5 1776,56.5 1782,55.0 1788,57.3 1794,63.1 1800,71.8 1806,82.3 1812,93.6 1818,104.4 1824,113.4 1830,119.8 1836,122.8 1842,122.1 1848,117.7 1854,110.2 1860,100.3 1866,89.2 1872,78.1 1878,68.1 1884,60.5 1890,56.0 1896,55.1 1902,58.0 1908,64.3 1914,73.3 1920,86.3 1926,92.5 1932,98.3 1938,103.1 1944,106.3 1950,107.7 1956,107.0 1962,104.3 1968,99.9 1974,94.3 1980,88.2 1986,82.1 1992,76.8 1998,72.8 2004,70.6 2010,70.5 2016,72.4 2022,76.1 2028,81.2 2034,87.2 2040,93.4 2046,99.1 2052,103.7 2058,106.7 2064,107.7 2070,106.7 2076,103.7 2082,99.1 2088,93.4 2094,87.2 2100,81.2 2106,76.1 2112,72.4 2118,70.5 2124,70.6 2130,72.8 2136,76.8 2142,82.1 2148,88.1 2154,94.3 2160,99.9 2166,104.2 2172,106.9 2178,107.7 2184,106.4 2190,103.1 2196,98.3 2202,92.5 2208,86.3 2214,80.4 2220,75.4 2226,72.0 2232,70.4 2238,70.8 2244,73.3 2250,77.5 2256,82.9 2262,89.1 2268,95.2 2274,100.6 2280,104.8 2286,107.2 2292,107.6 2298,106.0 2304,102.5 2310,97.5 2316,91.6 2322,85.4 2328,79.6 2334,74.8 2340,71.6 2346,70.3 2352,71.1 2358,73.8 2364,78.2 2370,83.8 2376,90.0 2382,96.0 2388,101.3 2394,105.2 2400,107.4" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round"/></svg></div>
+
+      </div>
+    </div>
+<div class="hud hpill" id="hud-step" style="left:70px;top:58px">STEP 1 / 3</div><div class="hud watch" id="hud-watch" style="right:70px;top:46px"><svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="17" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M24 27 L24 17 M19 5 H29 M24 5 V10 M38 12 L41 9" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg><span id="hud-time">00:00.00</span></div><div class="hud status" id="hud-status" style="right:70px;top:130px;background:#10B981;color:#181A1F" data-layout-allow-overlap>STATUS: INTACT</div><div class="hud hpill hide" id="hud-step2" style="left:70px;top:58px;color:#F1F5F9">STEP 2 / 3</div><div class="hud status hide" id="hud-status2" style="right:70px;top:130px;background:#EF4444" data-layout-allow-overlap>STATUS: ALARM</div><div class="tagi" style="right:70px;top:1020px">Illustrative</div>
+  </div>
+  <script>
+    (function () {
+      const SID = "test";
+      const PARALLAX = 0.35;
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a";
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false }, t);
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Camera: one state {x, y, s} drives the world wrapper and the parallax grid together
+function camera(sid, start) {
+  const cam = document.getElementById(sid + "-cam"), grid = document.getElementById(sid + "-grid");
+  const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
+  let prev = { ...c }, first = true;
+  const paint = () => {
+    // the screen centre looks at world point (x + 960, y + 540), zoomed by s
+    cam.style.transform = "translate(" + (960 - (c.x + 960) * c.s).toFixed(2) + "px," + (540 - (c.y + 540) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
+  };
+  paint();
+  return { to(t, q, d, ease) {   // q: {x, y, s}; x/y = world point at the screen's top-left
+    const next = { x: q.x ?? prev.x, y: q.y ?? prev.y, s: q.s ?? prev.s };
+    tl.fromTo(c, { ...prev }, { ...next, duration: d, ease: ease || "power2.inOut", immediateRender: first, onUpdate: paint }, t);
+    prev = next; first = false; return this; } };
+}
+// A money packet (+ trailing dots) moving along any path function f(u) -> [x, y], u in [0, 1]
+function packet(id, f, w, h) {   // w, h: the packet's own size (fixed, never measured per frame)
+  const el = document.getElementById(id), tr = Q("." + id + "-tr");
+  return val(0, (u) => {
+    const [x, y] = f(u); el.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px)";
+    tr.forEach((d, i) => { const [tx, ty] = f(Math.max(0, u - (i + 1) * 0.012)); d.style.transform = "translate(" + (tx - 7).toFixed(1) + "px," + (ty - 7).toFixed(1) + "px)"; d.style.opacity = (0.55 - i * 0.12).toFixed(2); });
+  });
+}
+
+
+const EDGE = "#3a3b3f", NOGLOW = "0 0 0 0 rgba(0,0,0,0)";
+const GLOWS = { [INK]: "0 0 28px 2px rgba(236,232,223,0.22)", [RED]: "0 0 28px 2px rgba(229,72,77,0.32)", [GREEN]: "0 0 28px 2px rgba(76,195,138,0.32)" };
+const hl = (sel, t, d) => tl.fromTo(sel, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: d || 0.7, ease: "power2.inOut" }, t);
+const glow = (sel, t, c) => tl.fromTo(sel, { borderColor: EDGE, boxShadow: NOGLOW }, { borderColor: c, boxShadow: GLOWS[c], duration: 0.2, ease: "none", immediateRender: false }, t);
+const unglow = (sel, t, c) => tl.fromTo(sel, { borderColor: c, boxShadow: GLOWS[c] }, { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.4, ease: "power2.inOut", immediateRender: false }, t);
+const tint = (sel, t, a, b, d) => tl.fromTo(sel, { color: a }, { color: b, duration: d || 0.3, immediateRender: false }, t);
+// Horizontal bar of full width W revealed to w px; a value label rides the edge
+function grow(barSel, W, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (w) => { b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); } });
+}
+// Vertical bar (bottom anchored, full height H) revealed to h px; label rides the top
+function growUp(barSel, H, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (h) => { b.style.clipPath = "inset(" + Math.max(0, H - h).toFixed(1) + "px 0 0 0 round 12px)";
+    if (l) { l.style.transform = "translateY(" + (-h).toFixed(1) + "px)"; if (fmt) l.textContent = fmt(h * perPx); } });
+}
+const counter = (el, fmt) => { const e = document.querySelector(el); return val(0, (v) => e.textContent = fmt(v)); };
+// A packet riding an SVG path (world coordinates), with trailing dots
+function pathPacket(pid, pathSel, w, h) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength();
+  return packet(pid, (u) => { const q = p.getPointAtLength(Math.max(0, Math.min(1, u)) * L); return [q.x, q.y]; }, w, h);
+}
+// Draw a flow path on; it (and its arrowheads) stay invisible until it starts drawing
+const draw = (sel, t, d) => {
+  tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+  tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.8, ease: "power2.inOut" }, t);
+};
+
+
+// Story -> X-Ray: the blueprint layer opens as a circle from screen point (cx, cy)
+const iris = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(0px at " + cx + "px " + cy + "px)" },
+  { clipPath: "circle(1150px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in" }, t);
+// Stopwatch: shows scene time (scaled) as mm:ss.cc
+function stopwatch(sel, t0, t1, rate) {
+  const e = document.querySelector(sel), o = { v: 0 };
+  const f = (s) => { const m = Math.floor(s / 60), r = s - m * 60; return String(m).padStart(2, "0") + ":" + r.toFixed(2).padStart(5, "0"); };
+  e.textContent = f(0);
+  tl.fromTo(o, { v: 0 }, { v: (t1 - t0) * (rate || 1), duration: t1 - t0, ease: "none", onUpdate: () => e.textContent = f(o.v) }, t0);
+}
+
+
+function rig(p) {
+  const J = { aA: ["#" + p + "-aA", "94 112"], aB: ["#" + p + "-aB", "146 112"],
+              eA: ["#" + p + "-eA", "94 166"], eB: ["#" + p + "-eB", "146 166"],
+              lA: ["#" + p + "-lA", "108 232"], lB: ["#" + p + "-lB", "132 232"],
+              kA: ["#" + p + "-kA", "108 294"], kB: ["#" + p + "-kB", "132 294"],
+              lean: ["#" + p, "120 356"] };
+  const prev = { aA: 6, aB: -6, eA: 0, eB: 0, lA: 3, lB: -3, kA: 0, kB: 0, lean: 0, x: 0, y: 0 };
+  const first = {};
+  const rot = (k, v, t, d, e) => {
+    const [sel, o] = J[k];
+    tl.fromTo(sel, { rotation: prev[k], svgOrigin: o }, { rotation: v, svgOrigin: o, duration: d, ease: e,
+      immediateRender: !first[k] }, t);
+    first[k] = true; prev[k] = v;
+  };
+  // Rest pose at time 0
+  Object.keys(J).forEach((k) => rot(k, prev[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      if (q.aA) { rot("aA", q.aA[0], t, d, e); rot("eA", q.aA[1], t, d, e); }
+      if (q.aB) { rot("aB", q.aB[0], t, d, e); rot("eB", q.aB[1], t, d, e); }
+      if (q.lA) { rot("lA", q.lA[0], t, d, e); rot("kA", q.lA[1], t, d, e); }
+      if (q.lB) { rot("lB", q.lB[0], t, d, e); rot("kB", q.lB[1], t, d, e); }
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      if (q.x !== undefined || q.y !== undefined) {
+        const nx = q.x === undefined ? prev.x : q.x, ny = q.y === undefined ? prev.y : q.y;
+        tl.fromTo("#" + p + "-svg", { x: prev.x, y: prev.y }, { x: nx, y: ny, duration: d, ease: e,
+          immediateRender: !first.xy }, t);
+        first.xy = true; prev.x = nx; prev.y = ny;
+      }
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {   // drops slide down and fade, repeating, only between t0 and t1
+      for (let t = t0; t < t1 - 0.5; t += 0.7) {
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 0.75 }, { y: 34, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+        tl.fromTo("#" + p + "-d2", { y: 0, opacity: 0.6 }, { y: 26, opacity: 0, duration: 0.55, ease: "power1.in", immediateRender: false }, t + 0.3);
+      }
+      return api;
+    },
+    shake(t, d, deg) {  // tremble: small alternating lean, ends where it started
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+    prop(t, name) {   // swap what the right hand holds (null = empty hand)
+      if (api._prop === name) return api;
+      if (api._prop) tl.fromTo("#" + p + "-p-" + api._prop, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none", immediateRender: false }, t);
+      if (name) tl.fromTo("#" + p + "-p-" + name, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, t);
+      api._prop = name; return api;
+    },
+  };
+  return api;
+}
+
+
+      // ---------------- cameras + the zoom from Story into X-Ray
+      const A = camera(SID + "-a", { x: 0, y: 0, s: 1 });
+      A.to(0, { s: 1.03, x: 24 }, 3.3, "sine.inOut")
+       .to(3.35, { x: 130, y: 340, s: 1.8 }, 0.7, "power2.inOut")
+       .to(4.05, { s: 3.6 }, 0.45, "power2.in")
+       .to(4.5, { s: 8 }, 0.5, "power2.in");
+      iris("#" + SID + "-b", 4.3, 0.6, 960, 540);
+      const B = camera(SID + "-b", { x: 428, y: 258, s: 2.4 });
+      B.to(4.3, { x: 0, y: 0, s: 1 }, 1.5, "power3.out").to(5.8, { s: 1.035, x: 10 }, 4.2, "sine.inOut");
+
+      // ---------------- HUD
+      stopwatch("#hud-time", 0, 10.0, 1);
+      fade("#hud-status", 1.95, 0, 0.08); inn("#hud-status2", 1.95);
+      tl.fromTo("#hud-status2", { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(3)" }, 1.95);
+      tl.fromTo(["#hud-step", "#hud-watch"], { color: "#181A1F" }, { color: "#F1F5F9", duration: 0.3, immediateRender: false }, 4.55);
+      out("#hud-step", 4.85); inn("#hud-step2", 5.05);
+
+      // ---------------- YOU walks in (4 steps), stubs the toe
+      const Y = rig("you");
+      Y.pose(0.25, { x: 624 }, 1.65, "none");
+      for (let k = 0; k < 4; k++) {
+        const t = 0.25 + k * 0.41, a = k % 2 === 0;
+        Y.pose(t, { lA: a ? [-24, 0] : [20, 28], lB: a ? [20, 28] : [-24, 0],
+                    aA: a ? [18, -10] : [-16, -14], aB: a ? [-16, 14] : [18, 10] }, 0.41, "sine.inOut");
+      }
+      tl.fromTo("#bump", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.18, ease: "power3.out", immediateRender: false }, 1.9);
+      tl.fromTo("#bump", { opacity: 1 }, { opacity: 0, duration: 0.35, immediateRender: false }, 2.35);
+      Y.face(1.92, "shocked").pose(1.92, { lB: [-55, 95], aA: [150, -20], aB: [-150, 20], lean: -5, y: -40 }, 0.22, "back.out(2)");
+      Y.pose(2.18, { y: 0 }, 0.2, "power2.in");
+      Y.shake(2.42, 0.5, 2);
+      Y.face(2.55, "sweating").sweat(2.55, 4.4);
+      Y.pose(3.15, { lB: [-3, 0], lA: [3, 0], aA: [20, -12], aB: [-20, 12], lean: 4 }, 0.45);
+
+      // ---------------- paper headline: words as said, punchline in a pill
+      inn("#hw0", 2.45); inn("#hw1", 2.7);
+      inn("#hp", 3.0); tl.fromTo("#hp", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2.5)", transformOrigin: "0% 50%" }, 3.0);
+
+      // ---------------- X-Ray: impact, signal up, response down
+      draw("#crack", 4.95, 0.3);
+      for (let t = 4.9; t < 9.8; t += 0.9) {
+        tl.fromTo("#glow", { opacity: 0.35, scale: 0.85 }, { opacity: 1, scale: 1.08, duration: 0.45, ease: "sine.inOut", immediateRender: false }, t);
+        tl.fromTo("#glow", { opacity: 1, scale: 1.08 }, { opacity: 0.35, scale: 0.85, duration: 0.45, ease: "sine.inOut", immediateRender: false }, t + 0.45);
+      }
+      inn("#bh", 5.35); inn("#bpill", 5.6);
+      tl.fromTo("#bpill", { scale: 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2.5)", transformOrigin: "0% 50%" }, 5.6);
+      const callout = (id, t) => { tl.fromTo("#" + id + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.15 }, t);
+        tl.fromTo("#" + id + "-ln", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, t);
+        inn("#" + id, t + 0.3); };
+      callout("c1", 5.75);
+      inn("#tele", 5.9);
+      tl.fromTo("#tele-wave", { x: 0 }, { x: -2060, duration: 10.0 - 5.9, ease: "none" }, 5.9);
+      draw("#nerve", 6.1, 0.7);
+      const sig = (i, t, from, to, d) => { inn("#sig" + i, t);
+        pathPacket("sig" + i, "#nerve", 20, 20).to(t, from, 0.001, "none").to(t + 0.01, to, d, "power1.inOut");
+        tl.fromTo("#sig" + i, { opacity: 1 }, { opacity: 0, duration: 0.2, immediateRender: false }, t + d - 0.1); };
+      sig(0, 6.4, 0, 1, 1.5); sig(1, 6.65, 0, 1, 1.5); sig(2, 6.9, 0, 1, 1.5);
+      callout("c2", 6.9);
+      callout("c3", 7.7);
+      sig(3, 8.05, 1, 0, 1.3);
+      const b0 = grow("#cb0", 160), b1 = grow("#cb1", 420);
+      inn("#cl0", 8.1); inn("#cl1", 8.2); inn("#cl2", 8.6);
+      b0.to(8.3, 160, 0.5, "power3.out"); inn("#cv0", 8.6);
+      b1.to(8.7, 420, 0.7, "power3.out"); inn("#cv1", 9.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["test"] = tl;
+    })();
+  </script>
+</template>

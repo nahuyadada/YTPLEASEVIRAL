@@ -105,6 +105,9 @@ SFX = {   # bundled Pixabay library (media-use skill): name -> (file, default vo
     "whoosh": ("whoosh-short.mp3", 0.30),
     "whoosh2": ("whoosh.mp3", 0.22),
     "pop": ("pop.mp3", 0.28),
+    "ping": ("ping.mp3", 0.20),               # status pill change
+    "zoom": ("whoosh-cinematic.mp3", 0.26),   # Story -> X-Ray zoom transition
+    "tick": ("key-press.mp3", 0.14),          # HUD step / timer tick
 }
 SFX_SRC = "/home/user/YTPLEASEVIRAL/.claude/skills/media-use/audio/assets/sfx"
 

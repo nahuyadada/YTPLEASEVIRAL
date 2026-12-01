@@ -180,6 +180,7 @@ custom programmatic visuals**.
 ## Project files
 
 - `branding/new-channel/` — the second channel's dual-theme spec + 3 reference images.
+- `tools/hf/dualtheme.py` — dual-theme helpers: `hoodie_svg` host + `HOODIE_RIG_JS`, paper/blueprint layers with `iris()` zoom, HUD, `leader()` callouts, `telemetry()` box. Reference build: `videos/nc-00-look-test/`.
 - `notes/niche_research_and_strategy.md` — full strategy (source of truth if it
   conflicts with this file). Also covers adjacent niches we are *not* doing
   right now (science paradoxes, geopolitics/chokepoint maps).
