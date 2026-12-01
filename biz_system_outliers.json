@@ -1,0 +1,34 @@
+[
+  {
+    "query": "genius business model explained",
+    "title": "The Genius System Behind In-N-Out's $6 Billion Empire",
+    "video_id": "gbx8EG9I0tY",
+    "url": "https://www.youtube.com/watch?v=gbx8EG9I0tY",
+    "channel_name": "Learn with Owner.com",
+    "channel_id": "UCIZSpD9yz4ZGGu6jAkWVGtA",
+    "views": 428031,
+    "subscribers": 56100,
+    "outlier_ratio": 7.63,
+    "views_per_day": 3566.9,
+    "published_text": "4mo ago",
+    "age_days": 120.0,
+    "duration_seconds": 848,
+    "is_short": false
+  },
+  {
+    "query": "system design explained",
+    "title": "System Design Explained: APIs, Databases, Caching, CDNs, Load Balancing & Production Infra",
+    "video_id": "oYxTTirKY8M",
+    "url": "https://www.youtube.com/watch?v=oYxTTirKY8M",
+    "channel_name": "Hayk Simonyan",
+    "channel_id": "UC__zoQSleSVci-tlhkCYaEg",
+    "views": 790375,
+    "subscribers": 156000,
+    "outlier_ratio": 5.07,
+    "views_per_day": 4391.0,
+    "published_text": "6mo ago",
+    "age_days": 180.0,
+    "duration_seconds": 7447,
+    "is_short": false
+  }
+]
