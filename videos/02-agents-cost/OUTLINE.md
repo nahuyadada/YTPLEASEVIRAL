@@ -1,6 +1,6 @@
 # Video #1 — "AI Agents Cost More Than They Save (Here's the Math)"
 
-Status: **OUTLINE — awaiting approval** (no voiceover, no scenes yet)
+Status: **OUTLINE approved 2026-12-01** with changes → full script in `SCRIPT.md` (draft v1).
 Target: ~6 min (≈ 900 spoken words at Daniel's ~150 wpm), 9 beats.
 Built on the locked template (`videos/01-agents-cost-test/`).
 

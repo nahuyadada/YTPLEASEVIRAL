@@ -1,4 +1,4 @@
-# YTPLEASEVIRAL — YouTube explainer channel
+# Stack Economics — YouTube explainer channel (repo: YTPLEASEVIRAL)
 
 Faceless YouTube explainer channel. Every video is a programmatic motion-graphics
 piece built with **HyperFrames** (HTML/CSS/GSAP compositions rendered to MP4).
