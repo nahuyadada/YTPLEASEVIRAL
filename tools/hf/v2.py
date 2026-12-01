@@ -120,12 +120,16 @@ def _sfx_len(f):
 
 def sfx_tags(events, track=4):
     """events: [(t_seconds_global, name)] -> <audio> clips (each with an id, on one lane)."""
-    out = []
+    out, lane_end = [], {}
     for i, (t, name) in enumerate(sorted(events)):
         f, vol = SFX[name]
         dur = _sfx_len(f)
+        lane = track                     # lowest SFX lane free at time t (overlaps get the next lane)
+        while lane_end.get(lane, -1) > t:
+            lane += 1
+        lane_end[lane] = t + dur
         out.append(f'      <audio id="sfx{i}" class="clip" src="assets/sfx/{f}" data-start="{round(t, 3)}" '
-                   f'data-duration="{dur}" data-track-index="{track}" data-volume="{vol}"></audio>')
+                   f'data-duration="{dur}" data-track-index="{lane}" data-volume="{vol}"></audio>')
     return "\n".join(out)
 
 

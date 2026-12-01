@@ -1,0 +1,248 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #ece8df; overflow: hidden; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 1700px;
+        background-image: radial-gradient(circle, rgba(236, 232, 223, 0.08) 1.4px, transparent 1.6px);
+        background-size: 40px 40px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.card { position: absolute; background: #17181b; border: 2px solid #2a2b2e; border-radius: 16px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35); }
+.persp { position: absolute; perspective: 1400px; }
+.h { position: absolute; font-size: 76px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+.lbl { position: absolute; font-size: 32px; color: #77777b; white-space: nowrap; }
+.lbl b { color: #ece8df; }
+.tag { position: absolute; font-size: 28px; color: #77777b; }
+.red { color: #e5484d; } .green { color: #4cc38a; }
+.packet { position: absolute; left: 0; top: 0; padding: 8px 14px; border-radius: 8px; background: #4cc38a;
+          color: #111214; font-weight: 900; font-size: 30px; white-space: nowrap;
+          box-shadow: 0 0 26px 4px rgba(76, 195, 138, 0.45); }
+.trail { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #4cc38a; }
+.hide { opacity: 0; }
+
+.sm { position: absolute; overflow: visible; }
+.sm-label { position: absolute; text-align: center; font-size: 32px; font-weight: 700; color: #ece8df; }
+
+.vb { position: absolute; top: 100px; width: 150px; height: 440px; border-radius: 10px; clip-path: inset(100% 0 0 0 round 10px); }
+.bv { position: absolute; top: 540px; width: 150px; text-align: center; font-size: 40px; font-weight: 900; }
+.bm { position: absolute; top: 556px; width: 150px; text-align: center; font-size: 30px; color: #77777b; }
+.sub { position: absolute; font-size: 34px; color: #77777b; }
+</style>
+  <div id="root" data-composition-id="st1" data-width="1920" data-height="1080">
+    <div class="grid" id="st1-grid" data-layout-ignore></div>
+    <div class="cam" id="st1-cam" style="width:1920px" data-layout-allow-overflow>
+
+      <h1 class="h" style="left:200px;top:120px">1 · Editorial stickman</h1>
+      <div class="sub" style="left:200px;top:212px">thick rounded strokes · big head · red tie</div>
+      <div class="persp" style="left:180px;top:300px;width:820px;height:640px">
+        <div class="card" id="st1-chart" style="left:0;top:0;width:820px;height:640px">
+          <div class="lbl" style="left:40px;top:28px"><b>Agent bill per month</b></div>
+          <div class="tag" style="left:40px;top:70px">Illustrative</div>
+          <div style="position:absolute;left:80px;top:540px;width:680px;height:2px;background:#2a2b2e"></div>
+          <div class="vb" id="st1-bar0" style="left:110px;background:#ece8df"></div><div class="bv hide" id="st1-bv0" style="left:110px">$40k</div><div class="bm" style="left:110px">Jan</div><div class="vb" id="st1-bar1" style="left:320px;background:#ece8df"></div><div class="bv hide" id="st1-bv1" style="left:320px">$52k</div><div class="bm" style="left:320px">Feb</div><div class="vb" id="st1-bar2" style="left:530px;background:#e5484d"></div><div class="bv red hide" id="st1-bv2" style="left:530px">$61k</div><div class="bm" style="left:530px">Mar</div>
+        </div>
+      </div>
+      <svg class="sm" id="st1-h-svg" viewBox="0 0 240 380" style="left:1180px;top:300px;width:384.0px;height:608.0px" data-layout-allow-overflow>
+  <g><g id="st1-h">
+    <g id="st1-h-lA"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="st1-h-kA"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="st1-h-lB"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="st1-h-kB"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="st1-h-torso">
+      <path d="M120 96 V228" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M113 98 H127 L123 109 H117 Z" fill="#ef4444"/><path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#ef4444"/>
+      <g id="st1-h-aA"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="st1-h-eA"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g id="st1-h-aB"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="st1-h-eB"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="st1-h-p-bill" opacity="0"><rect x="84" y="226" width="72" height="38" rx="5" fill="#4cc38a"/><text x="120" y="252" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111214">$1B</text></g><g id="st1-h-p-laptop" opacity="0"><rect x="88" y="218" width="64" height="40" rx="4" fill="#111214" stroke="#ece8df" stroke-width="4"/><path d="M80 262 H160" stroke="#ece8df" stroke-width="5" stroke-linecap="round"/></g><g id="st1-h-p-gpu" opacity="0"><rect x="78" y="222" width="84" height="40" rx="5" fill="#111214" stroke="#ece8df" stroke-width="4"/><circle cx="101" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/><circle cx="139" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/></g></g></g>
+      <g id="st1-h-head"><circle cx="120" cy="52" r="44" fill="#111214" stroke="#f4f4f5" stroke-width="9.5"/><g transform="translate(120 52) scale(1.294) translate(-120 -62)"><g id="st1-h-f-neutral" opacity="1"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M108 80 H132" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="st1-h-f-confident" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M104 76 Q120 92 136 76" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M125 45 L141 42" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="st1-h-f-confused" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M126 42 L141 37" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M100 47 L114 48" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M106 81 Q113 75 120 81 T134 81" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="st1-h-f-sweating" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M99 50 L114 44" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M126 44 L141 50" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M105 84 Q112 77 120 84 T135 84" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><g id="st1-h-drops"><path id="st1-h-d1" d="M156 36 q-6 10 0 14 q6 -4 0 -14z" fill="#f4f4f5" opacity="0.75"/><path id="st1-h-d2" d="M86 50 q-5 8 0 11 q5 -3 0 -11z" fill="#f4f4f5" opacity="0.6"/></g></g><g id="st1-h-f-shocked" opacity="0"><circle cx="106" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="134" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="106" cy="57" r="2.5" fill="#f4f4f5"/><circle cx="134" cy="57" r="2.5" fill="#f4f4f5"/><ellipse cx="120" cy="84" rx="8" ry="11" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M97 40 L113 36" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M127 36 L143 40" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g></g>
+    </g>
+  </g></g>
+</svg>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const T = {};
+      const PARALLAX = 0.35;
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a";
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false }, t);
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Camera: one state {x, y, s} drives the world wrapper and the parallax grid together
+function camera(sid, start) {
+  const cam = document.getElementById(sid + "-cam"), grid = document.getElementById(sid + "-grid");
+  const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
+  let prev = { ...c }, first = true;
+  const paint = () => {
+    // the screen centre looks at world point (x + 960, y + 540), zoomed by s
+    cam.style.transform = "translate(" + (960 - (c.x + 960) * c.s).toFixed(2) + "px," + (540 - (c.y + 540) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
+  };
+  paint();
+  return { to(t, q, d, ease) {   // q: {x, y, s}; x/y = world point at the screen's top-left
+    const next = { x: q.x ?? prev.x, y: q.y ?? prev.y, s: q.s ?? prev.s };
+    tl.fromTo(c, { ...prev }, { ...next, duration: d, ease: ease || "power2.inOut", immediateRender: first, onUpdate: paint }, t);
+    prev = next; first = false; return this; } };
+}
+// A money packet (+ trailing dots) moving along any path function f(u) -> [x, y], u in [0, 1]
+function packet(id, f, w, h) {   // w, h: the packet's own size (fixed, never measured per frame)
+  const el = document.getElementById(id), tr = Q("." + id + "-tr");
+  return val(0, (u) => {
+    const [x, y] = f(u); el.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px)";
+    tr.forEach((d, i) => { const [tx, ty] = f(Math.max(0, u - (i + 1) * 0.012)); d.style.transform = "translate(" + (tx - 7).toFixed(1) + "px," + (ty - 7).toFixed(1) + "px)"; d.style.opacity = (0.55 - i * 0.12).toFixed(2); });
+  });
+}
+
+
+function rig(p) {
+  const J = { aA: ["#" + p + "-aA", "120 122"], aB: ["#" + p + "-aB", "120 122"],
+              eA: ["#" + p + "-eA", "120 178"], eB: ["#" + p + "-eB", "120 178"],
+              lA: ["#" + p + "-lA", "120 228"], lB: ["#" + p + "-lB", "120 228"],
+              kA: ["#" + p + "-kA", "120 292"], kB: ["#" + p + "-kB", "120 292"],
+              lean: ["#" + p, "120 356"] };
+  const prev = { aA: 8, aB: -8, eA: 0, eB: 0, lA: 9, lB: -9, kA: 0, kB: 0, lean: 0, x: 0, y: 0 };
+  const first = {};
+  const rot = (k, v, t, d, e) => {
+    const [sel, o] = J[k];
+    tl.fromTo(sel, { rotation: prev[k], svgOrigin: o }, { rotation: v, svgOrigin: o, duration: d, ease: e,
+      immediateRender: !first[k] }, t);
+    first[k] = true; prev[k] = v;
+  };
+  // Rest pose at time 0
+  Object.keys(J).forEach((k) => rot(k, prev[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      if (q.aA) { rot("aA", q.aA[0], t, d, e); rot("eA", q.aA[1], t, d, e); }
+      if (q.aB) { rot("aB", q.aB[0], t, d, e); rot("eB", q.aB[1], t, d, e); }
+      if (q.lA) { rot("lA", q.lA[0], t, d, e); rot("kA", q.lA[1], t, d, e); }
+      if (q.lB) { rot("lB", q.lB[0], t, d, e); rot("kB", q.lB[1], t, d, e); }
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      if (q.x !== undefined || q.y !== undefined) {
+        const nx = q.x === undefined ? prev.x : q.x, ny = q.y === undefined ? prev.y : q.y;
+        tl.fromTo("#" + p + "-svg", { x: prev.x, y: prev.y }, { x: nx, y: ny, duration: d, ease: e,
+          immediateRender: !first.xy }, t);
+        first.xy = true; prev.x = nx; prev.y = ny;
+      }
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {   // drops slide down and fade, repeating, only between t0 and t1
+      for (let t = t0; t < t1 - 0.5; t += 0.7) {
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 0.75 }, { y: 34, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+        tl.fromTo("#" + p + "-d2", { y: 0, opacity: 0.6 }, { y: 26, opacity: 0, duration: 0.55, ease: "power1.in", immediateRender: false }, t + 0.3);
+      }
+      return api;
+    },
+    shake(t, d, deg) {  // tremble: small alternating lean, ends where it started
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+    prop(t, name) {   // swap what the right hand holds (null = empty hand)
+      if (api._prop === name) return api;
+      if (api._prop) tl.fromTo("#" + p + "-p-" + api._prop, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none", immediateRender: false }, t);
+      if (name) tl.fromTo("#" + p + "-p-" + name, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, t);
+      api._prop = name; return api;
+    },
+  };
+  return api;
+}
+
+function pillRig(p) {
+  const REST = { hA: [74, 210], hB: [166, 210] };
+  const prev = { hA: [0, 0], hB: [0, 0], lean: 0, x: 0, y: 0 }, first = {};
+  const mv = (k, sel, from, to, t, d, e) => {
+    tl.fromTo(sel, { x: from[0], y: from[1] }, { x: to[0], y: to[1], duration: d, ease: e, immediateRender: !first[k] }, t);
+    first[k] = true;
+  };
+  mv("hA", "#" + p + "-hA", [0, 0], [0, 0], 0, 0.001, "none");
+  mv("hB", "#" + p + "-hB", [0, 0], [0, 0], 0, 0.001, "none");
+  tl.fromTo("#" + p, { rotation: 0, svgOrigin: "120 360" }, { rotation: 0, svgOrigin: "120 360", duration: 0.001 }, 0);
+  let face = "neutral";
+  const api = {
+    // hands go to absolute points in the 240x380 box (rest: hA 74,210 · hB 166,210)
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      ["hA", "hB"].forEach((k) => { if (!q[k]) return;
+        const to = [q[k][0] - REST[k][0], q[k][1] - REST[k][1]];
+        mv(k, "#" + p + "-" + k, prev[k], to, t, d, e); prev[k] = to; });
+      if (q.lean !== undefined) {
+        tl.fromTo("#" + p, { rotation: prev.lean, svgOrigin: "120 360" }, { rotation: q.lean, svgOrigin: "120 360", duration: d, ease: e, immediateRender: false }, t);
+        prev.lean = q.lean;
+      }
+      if (q.x !== undefined || q.y !== undefined) {
+        const nx = q.x ?? prev.x, ny = q.y ?? prev.y;
+        tl.fromTo("#" + p + "-svg", { x: prev.x, y: prev.y }, { x: nx, y: ny, duration: d, ease: e, immediateRender: !first.xy }, t);
+        first.xy = true; prev.x = nx; prev.y = ny;
+      }
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {
+      for (let t = t0; t < t1 - 0.5; t += 0.7) {
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 0.75 }, { y: 34, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+        tl.fromTo("#" + p + "-d2", { y: 0, opacity: 0.6 }, { y: 26, opacity: 0, duration: 0.55, ease: "power1.in", immediateRender: false }, t + 0.3);
+      }
+      return api;
+    },
+    shake(t, d, deg) {
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) { const v = base + (i % 2 ? -deg : deg) * (1 - i / n);
+        tl.fromTo("#" + p, { rotation: prev.lean, svgOrigin: "120 360" }, { rotation: v, svgOrigin: "120 360", duration: d / n, ease: "sine.inOut", immediateRender: false }, t + i * (d / n));
+        prev.lean = v; }
+      tl.fromTo("#" + p, { rotation: prev.lean, svgOrigin: "120 360" }, { rotation: base, svgOrigin: "120 360", duration: 0.08, immediateRender: false }, t + d);
+      prev.lean = base; return api;
+    },
+  };
+  return api;
+}
+
+function boil(p, total, every) {
+  const n = Math.max(1, Math.floor(total * 30 / (every || 3)));
+  tl.fromTo("#" + p + "-turb", { attr: { seed: 1 } }, { attr: { seed: n + 1 }, duration: total, ease: "steps(" + n + ")" }, 0);
+}
+
+      const cam = camera("st1", { x: 0, y: 0, s: 1 });
+      cam.to(0.1, { s: 1.04, x: 30 }, 6.3, "sine.inOut");
+      tl.fromTo("#st1-chart", { rotationY: 12, rotationX: 3 }, { rotationY: 5, rotationX: 1, duration: 6.5, ease: "sine.inOut" }, 0);
+      const bar = (k) => { const b = document.getElementById("st1-bar" + k), v = document.getElementById("st1-bv" + k);
+        return val(0, (h) => { b.style.clipPath = "inset(" + (440 - h).toFixed(1) + "px 0 0 0 round 10px)";
+                                v.style.transform = "translateY(" + (-h - 56).toFixed(1) + "px)"; }); };
+      bar(0).to(0.2, 130, 0.5, "expo.out"); inn("#st1-bv0", 0.45);
+      bar(1).to(0.45, 170, 0.5, "expo.out"); inn("#st1-bv1", 0.7);
+      const b2 = bar(2); b2.to(1.2, 210, 0.5, "expo.out"); inn("#st1-bv2", 1.45);
+      b2.to(1.8, 430, 0.45, "power4.out");
+      const v2 = document.getElementById("st1-bv2");
+      val(61, (k) => v2.textContent = "$" + Math.round(k) + "k").to(1.8, 180, 0.45, "power4.out");
+      const H = rig("st1-h");
+      H.pose(0.6, { aA: [100, -12], aB: [-18, 8] }, 0.5).face(0.6, "confident");
+      H.face(1.85, "shocked").pose(1.85, { aA: [140, -30], aB: [-140, 30], lean: 8, x: 24 }, 0.25, "back.out(2)");
+      H.face(2.5, "sweating").sweat(2.5, 4.3).pose(2.6, { aA: [130, 61], aB: [-130, -61] }, 0.35, "power2.out");
+      H.shake(2.95, 1.3, 2.5);
+      H.face(4.4, "confused").pose(4.4, { aA: [55, -95], aB: [-55, 95], lean: 0, x: 0 }, 0.5);
+      H.pose(5.4, { aA: [100, -12], aB: [-18, 8] }, 0.5).face(5.4, "confident");
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["st1"] = tl;
+    })();
+  </script>
+</template>
