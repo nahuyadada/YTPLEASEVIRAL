@@ -39,6 +39,7 @@
       background: #1a1b1e;
       border: 3px solid #3a3b3f;
       border-radius: 10px;
+      box-shadow: 0 0 0 0 rgba(236, 232, 223, 0);
     }
     .node small { font-weight: 400; color: #77777b; font-size: 28px; margin-left: 12px; }
     #loop-you    { left: 1320px; top: 212px; width: 200px; }
@@ -63,7 +64,7 @@
     <h1 id="loop-h" class="abs">One request.<br />Many hidden steps.</h1>
     <div id="loop-cap" class="abs">Cost of this one request</div>
     <div id="loop-num" class="abs">$0.00</div>
-    <div id="loop-calls" class="abs"><span id="loop-n">0</span> model calls</div>
+    <div id="loop-calls" class="abs"><span id="loop-n">0</span> <span id="loop-unit">model calls</span></div>
     <div id="loop-take" class="abs">
       <span class="w red">3</span> <span class="w red">attempts.</span> <span class="w">You</span>
       <span class="w">see</span> <span class="w">one.</span>
@@ -98,8 +99,16 @@
   </div>
   <script>
     (function () {
+      /* CUES */ const CUES = {"agent": 1.4, "plans": 2.12, "tools": 3.48, "checks": 4.36, "five": 5.64, "fails1": 7.32, "so": 8.038, "fails2": 9.001, "again": 9.32, "passes": 10.76, "take": [11.554, 11.8, 12.565, 12.68, 12.84], "exit": 13.22}; /* /CUES */
+      const C = CUES;
       const tl = gsap.timeline({ paused: true });
       const INK = "#ece8df", EDGE = "#3a3b3f", RED = "#e5484d", GREEN = "#4cc38a";
+      const NOGLOW = "0 0 0 0 rgba(236, 232, 223, 0)";
+      const GLOW = {
+        [INK]: "0 0 28px 2px rgba(236, 232, 223, 0.22)",
+        [RED]: "0 0 28px 2px rgba(229, 72, 77, 0.30)",
+        [GREEN]: "0 0 28px 2px rgba(76, 195, 138, 0.30)",
+      };
       const blurIn = (els, at, gap) =>
         tl.fromTo(els, { opacity: 0, filter: "blur(6px)" },
           { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, at);
@@ -110,26 +119,37 @@
       const draw = (els, at, d) =>
         tl.fromTo(els, { strokeDasharray: 1, strokeDashoffset: 1 },
           { strokeDashoffset: 0, duration: d || 0.35, ease: "power2.inOut" }, at);
-      const flash = (sel, at, color, stay) => {
-        tl.fromTo(sel, { borderColor: EDGE }, { borderColor: color || INK, duration: 0.1, ease: "none", immediateRender: false }, at);
-        if (!stay) tl.fromTo(sel, { borderColor: color || INK }, { borderColor: EDGE, duration: 0.45, ease: "power2.out", immediateRender: false }, at + 0.25);
+      // Node state: border colour + soft glow. `hold` keeps it lit; otherwise it fades back.
+      const light = (sel, at, color, fromColor) => {
+        const f = fromColor || EDGE;
+        tl.fromTo(sel, { borderColor: f, boxShadow: f === EDGE ? NOGLOW : GLOW[f] },
+          { borderColor: color, boxShadow: GLOW[color], duration: 0.12, ease: "none", immediateRender: false }, at);
       };
-      // Packet hops (attr tweens on SVG circles)
-      const hop = (id, x0, y0, x1, y1, at, d) =>
-        tl.fromTo(id, { attr: { cx: x0, cy: y0 } }, { attr: { cx: x1, cy: y1 }, duration: d, ease: "power2.inOut", immediateRender: false }, at);
+      const unlight = (sel, at, fromColor, d) =>
+        tl.fromTo(sel, { borderColor: fromColor, boxShadow: GLOW[fromColor] },
+          { borderColor: EDGE, boxShadow: NOGLOW, duration: d || 0.45, ease: "power2.out", immediateRender: false }, at);
+      const flash = (sel, at) => { light(sel, at, INK); unlight(sel, at + 0.3, INK); };
+      // Packet hop between two points, timed to land exactly on `arrive`
+      const hop = (id, x0, y0, x1, y1, leave, arrive) =>
+        tl.fromTo(id, { attr: { cx: x0, cy: y0 } },
+          { attr: { cx: x1, cy: y1 }, duration: Math.max(0.15, arrive - leave), ease: "power2.inOut", immediateRender: false }, leave);
 
       // Meter: cost and model-call count step on each arrival
-      const numEl = document.getElementById("loop-num"), nEl = document.getElementById("loop-n");
+      const numEl = document.getElementById("loop-num"), nEl = document.getElementById("loop-n"), uEl = document.getElementById("loop-unit");
       const m = { c: 0, n: 0 };
       let prev = { c: 0, n: 0 };
       const bill = (at, c, n) => {
-        const from = { c: prev.c, n: prev.n };
-        tl.fromTo(m, from, { c, n, duration: 0.3, ease: "power2.out", immediateRender: false,
-          onUpdate: () => { numEl.textContent = "$" + m.c.toFixed(2); nEl.textContent = Math.round(m.n); } }, at);
+        tl.fromTo(m, { c: prev.c, n: prev.n }, { c, n, duration: 0.3, ease: "power2.out", immediateRender: false,
+          onUpdate: () => {
+            const k = Math.round(m.n);
+            numEl.textContent = "$" + m.c.toFixed(2);
+            nEl.textContent = k;
+            uEl.textContent = k === 1 ? "model call" : "model calls";
+          } }, at);
         prev = { c, n };
       };
 
-      // Build the graph top to bottom (headline and "You" are on frame 0)
+      // Graph builds under the headline (headline + "You" are on frame 0)
       draw("#e-you", 0.25, 0.3);
       blurIn("#loop-agent", 0.4);
       draw(["#e-t1", "#e-t2", "#e-t3"], 0.55, 0.3);
@@ -138,74 +158,82 @@
       blurIn("#loop-check", 1.05);
       draw("#e-ans", 1.2, 0.25);
       blurIn("#loop-answer", 1.35);
-      blurIn(["#loop-cap", "#loop-num", "#loop-calls"], 1.3, 0.08);
-      blurIn("#loop-src", 1.6);
+      blurIn(["#loop-cap", "#loop-num", "#loop-calls"], C.agent, 0.08);
+      blurIn("#loop-src", C.agent + 0.3);
 
-      // One pass through the graph: agent -> 3 tools -> check
+      // One pass: agent -> 3 tools (arrive tTools) -> check (arrive tCheck). c0/n0 = meter after the agent step.
       const tools = ["#loop-search", "#loop-code", "#loop-docs"];
-      const pass = (t, d, c0, n0) => {
-        hop("#pk0", 1420, 461, 1420, 549, t, d);
-        hop("#pk1", 1420, 461, 1170, 549, t, d);
-        hop("#pk2", 1420, 461, 1670, 549, t, d);
-        show(["#pk1", "#pk2"], t, 0.06);
-        tools.forEach((s) => flash(s, t + d));
-        bill(t + d, c0 + 0.09, n0 + 3);
-        hop("#pk0", 1420, 631, 1420, 719, t + d + 0.1, d);
-        hop("#pk1", 1170, 631, 1420, 719, t + d + 0.1, d);
-        hop("#pk2", 1670, 631, 1420, 719, t + d + 0.1, d);
-        hide(["#pk1", "#pk2"], t + 2 * d + 0.1, 0.06);
-        flash("#loop-check", t + 2 * d + 0.1, INK, true);
-        bill(t + 2 * d + 0.1, c0 + 0.15, n0 + 4);
-        return t + 2 * d + 0.1;
+      const pass = (leave, tTools, tCheck, c0, n0) => {
+        hop("#pk0", 1420, 461, 1420, 549, leave, tTools);
+        hop("#pk1", 1420, 461, 1170, 549, leave, tTools);
+        hop("#pk2", 1420, 461, 1670, 549, leave, tTools);
+        show(["#pk1", "#pk2"], leave, 0.06);
+        tools.forEach((s) => flash(s, tTools));
+        bill(tTools, c0 + 0.09, n0 + 3);
+        const leave2 = tTools + 0.08;
+        hop("#pk0", 1420, 631, 1420, 719, leave2, tCheck);
+        hop("#pk1", 1170, 631, 1420, 719, leave2, tCheck);
+        hop("#pk2", 1670, 631, 1420, 719, leave2, tCheck);
+        hide(["#pk1", "#pk2"], tCheck, 0.06);
+        bill(tCheck, c0 + 0.15, n0 + 4);
       };
-      // Loop back from Check to Agent along the red retry path
-      const retry = (t, d) => {
-        hop("#pk0", 1317, 760, 1040, 760, t, d * 0.6);
-        hop("#pk0", 1040, 760, 1040, 420, t + d * 0.6, d);
-        hop("#pk0", 1040, 420, 1267, 420, t + d * 1.6, d * 0.6);
-        flash("#loop-agent", t + d * 2.2);
-        return t + d * 2.2;
+      // Check -> Agent along the red retry path, arriving at `arrive`
+      const retry = (leave, arrive) => {
+        const d = arrive - leave, a = leave + d * 0.25, b = leave + d * 0.75;
+        hop("#pk0", 1317, 760, 1040, 760, leave, a);
+        hop("#pk0", 1040, 760, 1040, 420, a, b);
+        hop("#pk0", 1040, 420, 1267, 420, b, arrive);
+        flash("#loop-agent", arrive);
       };
 
-      // Model calls: plan 1 + tools 3 + check 1 = 5 per pass; $0.05 + $0.09 + $0.06 = $0.20
-      // Pass 1
-      show("#pk0", 2.0, 0.06);
-      hop("#pk0", 1420, 291, 1420, 379, 2.0, 0.4);
-      flash("#loop-agent", 2.4);
-      bill(2.4, 0.05, 1);
-      let t = pass(2.5, 0.4, 0.05, 1);
-      tl.fromTo("#loop-check", { borderColor: INK }, { borderColor: RED, duration: 0.12, ease: "none", immediateRender: false }, 3.6);
-      blurIn("#loop-x", 3.6);
+      // Pass 1 — "It plans, calls three tools, then checks its own work."
+      show("#pk0", C.plans - 0.4, 0.06);
+      hop("#pk0", 1420, 291, 1420, 379, C.plans - 0.4, C.plans);
+      flash("#loop-agent", C.plans);
+      bill(C.plans, 0.05, 1);
+      pass(C.tools - 0.5, C.tools, C.checks, 0.05, 1);
+      light("#loop-check", C.checks, INK);
+      unlight("#loop-check", C.checks + 0.3, INK);
+      // "Five model calls." — the count lights up
+      tl.fromTo("#loop-calls", { color: "#77777b" }, { color: INK, duration: 0.2, ease: "power2.out", immediateRender: false }, C.five);
+      tl.fromTo("#loop-calls", { color: INK }, { color: "#77777b", duration: 0.5, ease: "power2.out", immediateRender: false }, C.five + 0.9);
 
-      // Retry 1
-      draw("#e-loop", 4.0, 0.45);
-      blurIn("#loop-retry-lbl", 4.2);
-      hide("#loop-x", 4.15, 0.15);
-      tl.fromTo("#loop-check", { borderColor: RED }, { borderColor: EDGE, duration: 0.3, ease: "none", immediateRender: false }, 4.15);
-      t = retry(4.0, 0.3);
-      bill(t, 0.25, 6);
-      tl.fromTo("#loop-num", { color: INK }, { color: RED, duration: 0.4, ease: "power2.inOut" }, t);
-      t = pass(t + 0.1, 0.32, 0.25, 6);
-      tl.fromTo("#loop-check", { borderColor: INK }, { borderColor: RED, duration: 0.12, ease: "none", immediateRender: false }, t + 0.15);
-      show("#loop-x", t + 0.15, 0.1);
+      // "The check fails,"
+      light("#loop-check", C.fails1, RED);
+      blurIn("#loop-x", C.fails1);
 
-      // Retry 2
-      const r2 = t + 0.5;
-      hide("#loop-x", r2 + 0.1, 0.15);
-      tl.fromTo("#loop-check", { borderColor: RED }, { borderColor: EDGE, duration: 0.3, ease: "none", immediateRender: false }, r2 + 0.1);
-      t = retry(r2, 0.28);
-      bill(t, 0.45, 11);
-      t = pass(t + 0.1, 0.3, 0.45, 11);
-      tl.fromTo("#loop-check", { borderColor: INK }, { borderColor: GREEN, duration: 0.12, ease: "none", immediateRender: false }, t + 0.15);
-      blurIn("#loop-ok", t + 0.15);
-      hop("#pk0", 1420, 801, 1420, 879, t + 0.45, 0.35);
-      tl.fromTo("#loop-answer", { borderColor: EDGE }, { borderColor: GREEN, duration: 0.15, ease: "none", immediateRender: false }, t + 0.8);
-      hide("#pk0", t + 0.85, 0.15);
+      // "so it loops back. Fails again." — retry 1 runs fast
+      draw("#e-loop", C.so, 0.4);
+      blurIn("#loop-retry-lbl", C.so + 0.2);
+      hide("#loop-x", C.so, 0.15);
+      unlight("#loop-check", C.so, RED, 0.25);
+      const r1 = C.so + 0.4;
+      retry(C.so, r1);
+      bill(r1, 0.25, 6);
+      tl.fromTo("#loop-num", { color: INK }, { color: RED, duration: 0.4, ease: "power2.inOut" }, r1);
+      pass(r1 + 0.02, r1 + 0.28, C.fails2 - 0.02, 0.25, 6);
+      light("#loop-check", C.fails2, RED);
+      show("#loop-x", C.fails2, 0.1);
 
-      blurIn("#loop-take .w", 8.5, 0.08);
+      // "The third try passes."
+      const l3 = C.again + 0.25, r3 = l3 + 0.4;
+      hide("#loop-x", l3, 0.15);
+      unlight("#loop-check", l3, RED, 0.25);
+      retry(l3, r3);
+      bill(r3, 0.45, 11);
+      pass(r3 + 0.02, r3 + 0.3, C.passes - 0.05, 0.45, 11);
+      light("#loop-check", C.passes, GREEN);
+      blurIn("#loop-ok", C.passes);
+      hop("#pk0", 1420, 801, 1420, 879, C.passes + 0.15, C.passes + 0.5);
+      light("#loop-answer", C.passes + 0.5, GREEN);
+      hide("#pk0", C.passes + 0.55, 0.15);
+
+      // "Three attempts. You see one." — each word lands as it is spoken
+      const takeWords = document.querySelectorAll("#loop-take .w");
+      C.take.forEach((t, i) => blurIn(takeWords[i], t));
 
       tl.to(["#loop-h", "#loop-cap", "#loop-num", "#loop-calls", "#loop-take", "#loop-src", "#loop-svg", ".node", ".mark"],
-        { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 10.72);
+        { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, C.exit);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["loop"] = tl;

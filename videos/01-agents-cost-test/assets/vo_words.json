@@ -1,0 +1,293 @@
+{
+ "voice_id": "47c38ca4-5f35-497b-b1a3-415245fb35e1",
+ "model_id": "sonic-3.6",
+ "duration": 21.2,
+ "transcript": "One request to an AI agent. It plans, calls three tools, then checks its own work. Five model calls. The check fails, so it loops back. Fails again. The third try passes. Three attempts. You see one. The demo shows one clean pass: twenty cents. The real bill: sixty cents. Agents bill per attempt, not per answer.",
+ "words": [
+  {
+   "word": "One",
+   "start": 0.11808818,
+   "end": 0.36
+  },
+  {
+   "word": "request",
+   "start": 0.36,
+   "end": 0.84
+  },
+  {
+   "word": "to",
+   "start": 0.84,
+   "end": 0.92
+  },
+  {
+   "word": "an",
+   "start": 0.92,
+   "end": 1.08
+  },
+  {
+   "word": "AI",
+   "start": 1.0800011,
+   "end": 1.4
+  },
+  {
+   "word": "agent.",
+   "start": 1.4,
+   "end": 1.8
+  },
+  {
+   "word": "It",
+   "start": 1.9884685,
+   "end": 2.12
+  },
+  {
+   "word": "plans,",
+   "start": 2.1200001,
+   "end": 2.84
+  },
+  {
+   "word": "calls",
+   "start": 2.9202018,
+   "end": 3.24
+  },
+  {
+   "word": "three",
+   "start": 3.2400029,
+   "end": 3.48
+  },
+  {
+   "word": "tools,",
+   "start": 3.48,
+   "end": 4.12
+  },
+  {
+   "word": "then",
+   "start": 4.199868,
+   "end": 4.36
+  },
+  {
+   "word": "checks",
+   "start": 4.36,
+   "end": 4.68
+  },
+  {
+   "word": "its",
+   "start": 4.68,
+   "end": 4.76
+  },
+  {
+   "word": "own",
+   "start": 4.76,
+   "end": 4.92
+  },
+  {
+   "word": "work.",
+   "start": 4.92,
+   "end": 5.32
+  },
+  {
+   "word": "Five",
+   "start": 5.6398225,
+   "end": 5.96
+  },
+  {
+   "word": "model",
+   "start": 5.96,
+   "end": 6.2
+  },
+  {
+   "word": "calls.",
+   "start": 6.2,
+   "end": 6.68
+  },
+  {
+   "word": "The",
+   "start": 6.92143,
+   "end": 7.08
+  },
+  {
+   "word": "check",
+   "start": 7.08,
+   "end": 7.32
+  },
+  {
+   "word": "fails,",
+   "start": 7.32,
+   "end": 7.88
+  },
+  {
+   "word": "so",
+   "start": 8.037588,
+   "end": 8.2
+  },
+  {
+   "word": "it",
+   "start": 8.2,
+   "end": 8.28
+  },
+  {
+   "word": "loops",
+   "start": 8.28,
+   "end": 8.52
+  },
+  {
+   "word": "back.",
+   "start": 8.52,
+   "end": 8.84
+  },
+  {
+   "word": "Fails",
+   "start": 9.000648,
+   "end": 9.32
+  },
+  {
+   "word": "again.",
+   "start": 9.32,
+   "end": 9.8
+  },
+  {
+   "word": "The",
+   "start": 10.125633,
+   "end": 10.28
+  },
+  {
+   "word": "third",
+   "start": 10.28,
+   "end": 10.52
+  },
+  {
+   "word": "try",
+   "start": 10.52,
+   "end": 10.76
+  },
+  {
+   "word": "passes.",
+   "start": 10.76,
+   "end": 11.4
+  },
+  {
+   "word": "Three",
+   "start": 11.553707,
+   "end": 11.8
+  },
+  {
+   "word": "attempts.",
+   "start": 11.8,
+   "end": 12.44
+  },
+  {
+   "word": "You",
+   "start": 12.564899,
+   "end": 12.68
+  },
+  {
+   "word": "see",
+   "start": 12.68,
+   "end": 12.84
+  },
+  {
+   "word": "one.",
+   "start": 12.84,
+   "end": 13.08
+  },
+  {
+   "word": "The",
+   "start": 13.559357,
+   "end": 13.72
+  },
+  {
+   "word": "demo",
+   "start": 13.72,
+   "end": 13.96
+  },
+  {
+   "word": "shows",
+   "start": 13.960001,
+   "end": 14.28
+  },
+  {
+   "word": "one",
+   "start": 14.28,
+   "end": 14.6
+  },
+  {
+   "word": "clean",
+   "start": 14.6,
+   "end": 14.92
+  },
+  {
+   "word": "pass:",
+   "start": 14.92,
+   "end": 15.4
+  },
+  {
+   "word": "twenty",
+   "start": 15.480538,
+   "end": 15.8
+  },
+  {
+   "word": "cents.",
+   "start": 15.8,
+   "end": 16.28
+  },
+  {
+   "word": "The",
+   "start": 16.519768,
+   "end": 16.68
+  },
+  {
+   "word": "real",
+   "start": 16.68,
+   "end": 16.84
+  },
+  {
+   "word": "bill:",
+   "start": 16.84,
+   "end": 17.32
+  },
+  {
+   "word": "sixty",
+   "start": 17.399979,
+   "end": 17.8
+  },
+  {
+   "word": "cents.",
+   "start": 17.8,
+   "end": 18.28
+  },
+  {
+   "word": "Agents",
+   "start": 18.664309,
+   "end": 19.08
+  },
+  {
+   "word": "bill",
+   "start": 19.08,
+   "end": 19.4
+  },
+  {
+   "word": "per",
+   "start": 19.4,
+   "end": 19.56
+  },
+  {
+   "word": "attempt,",
+   "start": 19.56,
+   "end": 20.12
+  },
+  {
+   "word": "not",
+   "start": 20.201597,
+   "end": 20.44
+  },
+  {
+   "word": "per",
+   "start": 20.44,
+   "end": 20.6
+  },
+  {
+   "word": "answer.",
+   "start": 20.6,
+   "end": 21.08
+  }
+ ]
+}

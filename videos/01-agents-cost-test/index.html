@@ -34,6 +34,16 @@
         font-family: var(--font-display);
         color: var(--ink);
       }
+      /* Very subtle dot grid behind everything (static). */
+      #dots {
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(circle, rgba(236, 232, 223, 0.07) 1.4px, transparent 1.6px);
+        background-size: 40px 40px;
+        background-position: 20px 20px;
+        pointer-events: none;
+        z-index: 0;
+      }
       /* Static paper-fibre grain: deterministic SVG noise, no animation. */
       #grain {
         position: absolute;
@@ -50,17 +60,18 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="20"
+      data-duration="23.5"
       data-width="1920"
       data-height="1080"
     >
+      <div id="dots" data-layout-ignore></div>
       <div
         id="loop"
         class="clip"
         data-composition-id="loop"
         data-composition-src="compositions/loop.html"
         data-start="0"
-        data-duration="11"
+        data-duration="13.47"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1920"
@@ -71,14 +82,22 @@
         class="clip"
         data-composition-id="bill"
         data-composition-src="compositions/bill.html"
-        data-start="11"
-        data-duration="9"
+        data-start="13.47"
+        data-duration="10.03"
         data-track-index="1"
         data-track-kind="graphics"
         data-width="1920"
         data-height="1080"
       ></div>
       <div id="grain" data-layout-ignore></div>
+      <audio
+        id="vo"
+        class="clip"
+        src="assets/vo.wav"
+        data-start="0"
+        data-track-index="3"
+        data-volume="1"
+      ></audio>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

@@ -20,22 +20,41 @@
     }
     .red { color: #e5484d; }
     .lbl { position: absolute; left: 200px; font-size: 36px; color: #77777b; }
-    #bill-l1 { top: 356px; }
-    #bill-l2 { top: 576px; }
+    #bill-l1 { top: 340px; }
+    #bill-l2 { top: 580px; }
     .bar {
       position: absolute;
-      height: 90px;
+      height: 110px;
+      border-radius: 14px;
+      clip-path: inset(0 100% 0 0 round 14px);
+    }
+    .seg {
+      position: absolute;
+      top: 0;
+      height: 110px;
       display: flex;
       align-items: center;
-      padding-left: 22px;
-      font-size: 28px;
+      padding-left: 24px;
+      font-size: 30px;
       font-weight: 700;
       color: #111214;
     }
-    #bill-b1 { left: 200px; top: 410px; width: 429px; background: #ece8df; }
-    #bill-s1 { left: 200px; top: 630px; width: 429px; background: #ece8df; }
-    #bill-s2 { left: 637px; top: 630px; width: 429px; background: #e5484d; }
-    #bill-s3 { left: 1074px; top: 630px; width: 429px; background: #e5484d; }
+    #bill-b1 { left: 200px; top: 392px; width: 429px; }
+    #bill-b2 { left: 200px; top: 632px; width: 1303px; }
+    #bill-b1 .seg { left: 0; width: 429px; background: #ece8df; border-radius: 14px; }
+    #bill-s1 { left: 0; width: 429px; background: #ece8df; border-radius: 14px 0 0 14px; }
+    #bill-s2 { left: 433px; width: 429px; background: #e5484d; }
+    #bill-s3 { left: 866px; width: 437px; background: #e5484d; border-radius: 0 14px 14px 0; }
+    /* Dashed marker down from the quoted price, so the overrun reads against it */
+    #bill-quote {
+      position: absolute;
+      left: 627px;
+      top: 372px;
+      width: 0;
+      height: 400px;
+      border-left: 3px dashed rgba(236, 232, 223, 0.45);
+      clip-path: inset(0 0 100% 0);
+    }
     .val {
       position: absolute;
       font-size: 56px;
@@ -43,12 +62,13 @@
       font-variant-numeric: tabular-nums;
       line-height: 1;
     }
-    #bill-v1 { left: 659px; top: 427px; }
-    #bill-v2 { left: 1533px; top: 647px; color: #e5484d; }
-    #bill-x { position: absolute; left: 1533px; top: 738px; font-size: 32px; font-weight: 700; color: #e5484d; }
+    #bill-v1 { left: 659px; top: 419px; }
+    /* Rides the right edge of bar 2: x is driven from the same value as the bar's reveal */
+    #bill-v2 { left: 230px; top: 659px; color: #e5484d; }
+    #bill-x { position: absolute; left: 1533px; top: 760px; font-size: 32px; font-weight: 700; color: #e5484d; }
     #bill-src { position: absolute; left: 200px; top: 944px; font-size: 28px; color: #77777b; }
     /* Hidden until their beat. */
-    #bill-hB .w, #bill-l1, #bill-l2, #bill-v1, #bill-v2, #bill-x, #bill-src { opacity: 0; }
+    #bill-hA .w, #bill-hB .w, #bill-l1, #bill-l2, #bill-v1, #bill-v2, #bill-x, #bill-src { opacity: 0; }
   </style>
   <div id="root" data-composition-id="bill" data-width="1920" data-height="1080">
     <h1 id="bill-hA">
@@ -62,77 +82,85 @@
     </h1>
 
     <div class="lbl" id="bill-l1">Quoted: one clean pass</div>
-    <div class="bar" id="bill-b1">pass</div>
+    <div class="bar" id="bill-b1"><div class="seg">pass</div></div>
     <div class="val" id="bill-v1">$0.20</div>
 
-    <div class="lbl" id="bill-l2">Actual: one pass + two retries</div>
-    <div class="bar" id="bill-s1">pass 1</div>
-    <div class="bar" id="bill-s2">retry</div>
-    <div class="bar" id="bill-s3">retry</div>
-    <div class="val" id="bill-v2">$0.20</div>
+    <div id="bill-quote"></div>
+
+    <div class="lbl" id="bill-l2">Actual: 2 retries</div>
+    <div class="bar" id="bill-b2">
+      <div class="seg" id="bill-s1">pass 1</div>
+      <div class="seg" id="bill-s2">retry</div>
+      <div class="seg" id="bill-s3">retry</div>
+    </div>
+    <div class="val" id="bill-v2">$0.00</div>
     <div id="bill-x">3× the quote</div>
 
     <div id="bill-src">Illustrative: $0.20 per pass (5 model calls)</div>
   </div>
   <script>
     (function () {
+      /* CUES */ const CUES = {"hA": [0.089, 0.25, 0.49, 0.81, 1.45], "clean": 1.13, "twenty": 2.011, "real": 3.21, "bill": 3.37, "centsEnd": 4.81, "hBout": 4.744, "hB": [5.194, 5.61, 5.93, 6.09, 6.732, 6.97, 7.13]}; /* /CUES */
+      const C = CUES;
       const tl = gsap.timeline({ paused: true });
-      const blurIn = (els, at, gap) =>
+      const blurIn = (els, at) =>
         tl.fromTo(
           els,
           { opacity: 0, filter: "blur(6px)" },
-          { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 },
+          { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out" },
           at,
         );
-      const grow = (sel, at) =>
-        tl.fromTo(
-          sel,
-          { scaleX: 0, transformOrigin: "0% 50%" },
-          { scaleX: 1, duration: 0.55, ease: "expo.out" },
-          at,
-        );
+      const words = (sel, times) => document.querySelectorAll(sel).forEach((el, i) => blurIn(el, times[i]));
 
-      blurIn("#bill-hA .w", 0.1, 0.07);
+      // "The demo shows one (clean) pass" — word by word with the voice
+      words("#bill-hA .w", C.hA);
 
-      blurIn("#bill-l1", 0.5);
-      grow("#bill-b1", 0.7);
-      blurIn("#bill-v1", 1.2);
+      // Bar 1 reveals with clip-path (its label is never stretched)
+      blurIn("#bill-l1", C.clean - 0.1);
+      tl.fromTo(
+        "#bill-b1",
+        { clipPath: "inset(0 100% 0 0 round 14px)" },
+        { clipPath: "inset(0 0% 0 0 round 14px)", duration: 0.6, ease: "expo.out" },
+        C.clean,
+      );
+      blurIn("#bill-v1", C.twenty);
+      blurIn("#bill-src", C.twenty + 0.3);
 
-      blurIn("#bill-l2", 1.9);
-      blurIn("#bill-src", 2.0);
-      blurIn("#bill-v2", 2.1);
-      const v = document.getElementById("bill-v2");
-      const m = { c: 0.2 };
-      const steps = [
-        [2.1, 0.2, 0.2],
-        [2.75, 0.2, 0.4],
-        [3.4, 0.4, 0.6],
-      ];
-      ["#bill-s1", "#bill-s2", "#bill-s3"].forEach((s, i) => {
-        grow(s, steps[i][0]);
-        if (i > 0)
-          tl.fromTo(
-            m,
-            { c: steps[i][1] },
-            {
-              c: steps[i][2],
-              duration: 0.5,
-              ease: "power2.out",
-              immediateRender: false,
-              onUpdate: () => (v.textContent = "$" + m.c.toFixed(2)),
-            },
-            steps[i][0],
-          );
-      });
-      blurIn("#bill-x", 4.2);
+      // "The real bill: sixty cents." — quote marker drops, then bar 2 grows with its price riding the edge
+      tl.fromTo(
+        "#bill-quote",
+        { clipPath: "inset(0 0 100% 0)" },
+        { clipPath: "inset(0 0 0% 0)", duration: 0.4, ease: "power2.inOut" },
+        C.real - 0.15,
+      );
+      blurIn("#bill-l2", C.real);
+      const W = 1303;
+      const bar2 = document.getElementById("bill-b2");
+      const v2 = document.getElementById("bill-v2");
+      const g = { w: 0 };
+      const paint = () => {
+        bar2.style.clipPath = "inset(0 " + (W - g.w).toFixed(1) + "px 0 0 round 14px)";
+        v2.style.transform = "translateX(" + g.w.toFixed(1) + "px)";
+        v2.textContent = "$" + ((0.6 * g.w) / W).toFixed(2);
+      };
+      blurIn("#bill-v2", C.bill);
+      tl.fromTo(
+        g,
+        { w: 0 },
+        { w: W, duration: Math.max(0.6, C.centsEnd - C.bill), ease: "power2.inOut", onUpdate: paint },
+        C.bill,
+      );
+      blurIn("#bill-x", C.centsEnd + 0.1);
 
+      // Old headline fully leaves before the new one starts
       tl.fromTo(
         "#bill-hA .w",
         { opacity: 1, filter: "blur(0px)" },
-        { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power3.in", stagger: 0.03, immediateRender: false },
-        5.2,
+        { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", stagger: 0.03, immediateRender: false },
+        C.hBout,
       );
-      blurIn("#bill-hB .w", 5.45, 0.07);
+      // "Agents bill per attempt, not per answer." — word by word
+      words("#bill-hB .w", C.hB);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["bill"] = tl;

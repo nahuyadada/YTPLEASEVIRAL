@@ -1,0 +1,4 @@
+One request to an AI agent. It plans, calls three tools, then checks its own work. Five model calls.
+The check fails, so it loops back. Fails again. The third try passes. Three attempts. You see one.
+The demo shows one clean pass: twenty cents. The real bill: sixty cents.
+Agents bill per attempt, not per answer.

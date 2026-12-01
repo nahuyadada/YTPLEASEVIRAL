@@ -1,6 +1,34 @@
 {
   "version": 2,
   "skills": {
+    "cartesia-agents": {
+      "source": "cartesia-ai/skills",
+      "commit": "1fe93571314b65d43ea46eef7c0401d0631e9fe1",
+      "sourceType": "github",
+      "skillPath": "skills/cartesia-agents/SKILL.md",
+      "computedHash": "7babf20a820dbb97793d8a46fdd6b79a16ca110e2e1c45571b73084e1395a76f"
+    },
+    "cartesia-agents-intake": {
+      "source": "cartesia-ai/skills",
+      "commit": "1fe93571314b65d43ea46eef7c0401d0631e9fe1",
+      "sourceType": "github",
+      "skillPath": "skills/cartesia-agents-intake/SKILL.md",
+      "computedHash": "51d33aa1cadd388377ee4674317e2c31904ffbd31b468cfd953a2b81a8b238d6"
+    },
+    "cartesia-agents-prompting": {
+      "source": "cartesia-ai/skills",
+      "commit": "1fe93571314b65d43ea46eef7c0401d0631e9fe1",
+      "sourceType": "github",
+      "skillPath": "skills/cartesia-agents-prompting/SKILL.md",
+      "computedHash": "c741c559fa2fc182fe76d59aced45ec3903c7be7fefff4dbd738584ed4d9cd97"
+    },
+    "cartesia-api": {
+      "source": "cartesia-ai/skills",
+      "commit": "1fe93571314b65d43ea46eef7c0401d0631e9fe1",
+      "sourceType": "github",
+      "skillPath": "skills/cartesia-api/SKILL.md",
+      "computedHash": "f9773d02c772a4070921b1cfe52413e4657ec2bc8244ff6d7f6918342951f148"
+    },
     "diagram-animation": {
       "source": "iart-ai/explainer-video-skills",
       "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",

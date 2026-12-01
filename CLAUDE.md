@@ -35,6 +35,47 @@ Every video should leave the viewer with one diagram they could redraw.
 - Always show sources on screen for any number (small caption, bottom corner).
 - Default format: 1920×1080, 30 fps.
 
+## Locked channel template — `videos/01-agents-cost-test/`
+
+Approved 2026-12-01. **Start every new video by copying this project** and
+keep its tokens and motion rules unchanged:
+
+- Ground `#111214` + static 5 % paper grain + very subtle dot grid
+  (1.4 px dots, 40 px spacing, 7 % ink). Ink `#ECE8DF`, grey `#77777B`,
+  rules `#2A2B2E`, node edges `#3A3B3F`.
+- Red `#E5484D` = cost / loss / failure. Green `#4CC38A` = revenue / success.
+  Accents carry meaning only.
+- Inter throughout: headlines 900 / 76 px / −2 % tracking, hero numbers
+  900 / 170 px tabular figures, labels 28–40 px. Left text column x 200–940,
+  graphic x 1000–1780. Headline + first object visible on frame 0 (thumbnail).
+- Diagram nodes: dark fill, 3 px border, 10 px radius; the **active node lights
+  up with a soft glow** in its state colour (ink / red / green), then fades back.
+  That subtle node glow is the only glow allowed.
+- Bars: 110 px tall, 14 px rounded corners, revealed with `clip-path` (never
+  `scaleX`, which squishes labels). A value label rides the growing edge.
+  A dashed reference line marks the baseline being compared against.
+- Headline swaps: the old line fully blurs out **before** the new one starts.
+- Words appear as the narrator says them (word-level cues).
+- Illustrative numbers must say "Illustrative" on screen; real ones get a source.
+
+## Voiceover — Cartesia (fixed narrator)
+
+- **Narrator voice ID: `47c38ca4-5f35-497b-b1a3-415245fb35e1`** ("Daniel",
+  en-US male). Use it for every video. Model `sonic-3.6`, API version
+  `2026-08-14` (pinned in `tools/voiceover.py`).
+- Key: `CARTESIA_API_KEY`. In cloud sessions it is also saved as a network
+  secret for `api.cartesia.ai`, so the proxy injects it (scripts send a
+  placeholder). Never write the key into any file; `.env` is git-ignored.
+- Pipeline per video:
+  1. Write the narration to `script.txt` in the video folder.
+  2. `python ../../tools/voiceover.py script.txt assets` → `assets/vo.wav` +
+     `assets/vo_words.json` (word-level timestamps via `/tts/sse`,
+     `add_timestamps: true`).
+  3. `python sync.py` → maps words to animation cues and writes them into each
+     scene between `/* CUES */` markers, plus scene/root durations into
+     `index.html`. The voice is the clock: animation follows the words.
+  4. HyperFrames `check`, `snapshot`, then `render`.
+
 ## Strategy (from `notes/niche_research_and_strategy.md`)
 
 **Our edge:** code-driven visuals (charts, cash-flow diagrams, architecture
