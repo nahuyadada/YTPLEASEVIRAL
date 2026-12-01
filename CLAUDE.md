@@ -35,17 +35,60 @@ Every video should leave the viewer with one diagram they could redraw.
 - Always show sources on screen for any number (small caption, bottom corner).
 - Default format: 1920×1080, 30 fps.
 
+## Strategy (from `notes/niche_research_and_strategy.md`)
+
+**Our edge:** code-driven visuals (charts, cash-flow diagrams, architecture
+graphs, UI recreations) look cleaner than stock-footage "AI slop" and take a
+fraction of the time of After Effects. YouTube increasingly demonetizes
+repetitive/inauthentic content — we win with **original scripts + real data +
+custom programmatic visuals**.
+
+**Every topic must pass three filters:**
+1. **Reusable component moat** — can ~80% of the scenes reuse our existing
+   HyperFrames components (chart, flow diagram, callout card, timeline)?
+2. **Monetization safety** — original script, real sourced numbers, custom visuals.
+3. **High advertiser RPM** — Tier-1 English audience in tech/AI/finance/economics.
+   Our lanes sit around **$12–$25+ RPM**.
+
+**Trending angles to mine:**
+- AI economy: the "AI Accountability Gap" (huge enterprise AI/cloud spend vs.
+  flat profit impact), debt-funded data-centre build-outs, who profits vs. who
+  pays in the AI stack, circular hyperscaler ↔ chipmaker ↔ AI-lab cash flows.
+- Agentic AI: autonomous enterprise workflows, **"agentic payments"** (payment
+  rails built for AI agents), *"Why [Company]'s Business Model Is So Strange"*.
+- Visuals for these: animated balance sheets, capex-vs-revenue charts,
+  architecture node graphs, UI mockups, unit-economics waterfalls.
+
+**Topic research method:**
+- Hunt **outliers**: small/new channels (<20K–50K subs) pulling 5x–40x their
+  sub count in views within 30–90 days = demand exceeds supply. Study the
+  packaging (title, curiosity gap, thumbnail) and comments (follow-up
+  questions = free sequel ideas).
+- Catch text trends before they hit video: Reddit (r/dataisbeautiful,
+  r/explainlikeimfive, r/technology, r/economics), Hacker News, arXiv,
+  Substack/X finance threads, Google Trends "rising".
+- Launch plan: batch-test 3–5 videos (Shorts or 3–8 min) before
+  over-optimizing templates.
+
 ## Project files
 
-- `notes/niche_research_and_strategy.md` — full strategy & style notes (source of truth if it conflicts with this file).
-- `ai_biz_outliers.json`, `biz_system_outliers.json` — scraped breakout YouTube
-  "outlier" videos (videos that massively outperform their channel's average).
-  Use them to pick topics, titles and hooks.
-- `outlier_finder.py` + `README.md` — the scraper that produces those JSON files.
+- `notes/niche_research_and_strategy.md` — full strategy (source of truth if it
+  conflicts with this file). Also covers adjacent niches we are *not* doing
+  right now (science paradoxes, geopolitics/chokepoint maps).
+- `ai_biz_outliers.json`, `biz_system_outliers.json`, `live_outliers.json` —
+  outlier scans from 2026-12-01. Each entry: `title`, `channel_name`, `views`,
+  `subscribers`, `outlier_ratio` (= views ÷ subscribers), `views_per_day`,
+  `age_days`, `duration_seconds`, `query`.
+- `outlier_finder.py` + `README.md` — zero-dependency scraper (Python 3.10+).
+  Small-channel scan:
+  `python outlier_finder.py --preset hyperframes --max-subs 50000 --min-ratio 3 --export small_channel_outliers.json`
 
-> Note: as of the first Claude setup session these files lived only on the
-> owner's PC and were not yet pushed to this repo. If they are missing, ask
-> for them rather than guessing their contents.
+**What the 2026-12-01 scans showed:** "AI bubble" is the biggest demand pool
+(multiple 1M–2.7M-view videos, e.g. *Why Hasn't The AI Bubble Popped (Yet)?*,
+*Who's Actually Paying For The AI Bubble?*) but is crowded by mid-size channels
+(MonkeyExplains has 4 hits). The clearest **tiny-channel** breakouts are in the
+agent/SaaS lane: *Why AI Agents Make You Less Productive* (15x, 1.5K subs),
+*SaaS is dead* (7.3x, 1.1K subs), *AI agent ontology* (5.3x, 3.8K subs).
 
 ## Installed skills (`.claude/skills/`)
 
