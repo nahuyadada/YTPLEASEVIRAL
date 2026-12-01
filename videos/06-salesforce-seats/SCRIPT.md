@@ -1,4 +1,4 @@
-# Stack Economics — Video #3 script (DRAFT v1, awaiting approval · 1,321 spoken words + ~70–90 from the Dec 2 slots ≈ 1,400)
+# Stack Economics — Video #3 script (v1 APPROVED 2026-12-01, Beat 6 pending Dec 2 numbers · 1,321 spoken words + ~70–90 from the Dec 2 slots ≈ 1,400)
 
 **Title:** Salesforce Has a Strange Problem: Its Customers Need Fewer Humans
 **Narrator:** Cartesia "Daniel" (`47c38ca4-…`), speed 0.93 · **Target:** 8:30–9:30
