@@ -262,7 +262,7 @@ def bars_js(prefix, rows, times):
 
 def depth_ruler(rid, x, y0, y1, marks):
     """vertical depth ruler; marks = [(frac, text)]"""
-    out = (f'<svg style="position:absolute;left:{x}px;top:{y0}px;width:60px;height:{y1 - y0}px;overflow:visible">'
+    out = (f'<svg id="{rid}svg" style="position:absolute;left:{x}px;top:{y0}px;width:60px;height:{y1 - y0}px;overflow:visible">'
            f'<path d="M30 0 V{y1 - y0}" stroke="{LINE}" stroke-width="3"/>'
            + "".join(f'<path d="M18 {f * (y1 - y0):.0f} H42" stroke="{LINE}" stroke-width="3"/>' for f, _ in marks) + "</svg>")
     out += "".join(f'<div class="lab hide" id="{rid}{i}" style="left:{x + 56}px;top:{y0 + f * (y1 - y0) - 18:.0f}px;color:{LINE};font-size:28px">{t}</div>'
@@ -403,9 +403,9 @@ def s2():
       <div class="card" id="boxW" style="left:1040px;top:360px;width:340px;height:340px;background:rgba(56,189,248,0.10);border:3px solid {COOL};opacity:0"></div>
       <div class="lab hide" id="labA" style="left:540px;top:310px;color:{ENERGY}">AIR · 210 mL O₂</div>
       <div class="lab hide" id="labW" style="left:1040px;top:310px;color:{COOL}">SEAWATER · ~6 mL O₂</div>
-      {"".join(f'<div class="dot amber hide" id="oa{i}" style="transform:translate({x - 7:.0f}px,{y - 7:.0f}px)"></div>' for i, (x, y) in enumerate(air))}
-      {"".join(f'<div class="dot hide" id="ow{i}" style="background:{COOL};opacity:0.5;transform:translate({x - 7:.0f}px,{y - 7:.0f}px)"></div>' for i, (x, y) in enumerate(sea))}
-      {"".join(f'<div class="dot amber hide" id="os{i}" style="transform:translate({x - 7}px,{y - 7}px)"></div>' for i, (x, y) in enumerate(o2_sea))}
+      {"".join(f'<div class="dot amber hide" id="oa{i}" style="left:{x - 7:.0f}px;top:{y - 7:.0f}px"></div>' for i, (x, y) in enumerate(air))}
+      {"".join(f'<div class="dot hide" id="ow{i}" style="background:{COOL};left:{x - 7:.0f}px;top:{y - 7:.0f}px"></div>' for i, (x, y) in enumerate(sea))}
+      {"".join(f'<div class="dot amber hide" id="os{i}" style="left:{x - 7}px;top:{y - 7}px"></div>' for i, (x, y) in enumerate(o2_sea))}
       {pill("p30", 1420, 480, "30× LESS O₂", DANGER, size=48)}
       {pill("p800", 1420, 560, "800× DENSER", SLATE, size=48)}
       <svg id="tub" class="hide" viewBox="0 0 300 160" style="position:absolute;left:1060px;top:740px;width:300px;height:160px;overflow:visible">

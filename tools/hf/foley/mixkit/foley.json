@@ -263,6 +263,78 @@
   "title": "Ending wind swoosh (wind)",
   "source": "https://assets.mixkit.co/active_storage/sfx/1482/1482.wav"
  },
+ "splash_in": {
+  "file": "splash_in.wav",
+  "dur": 1.957,
+  "peak": 0.364,
+  "mixkit_id": 1180,
+  "title": "Jump into the water (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1180/1180.wav"
+ },
+ "splash": {
+  "file": "splash.wav",
+  "dur": 1.263,
+  "peak": 0.471,
+  "mixkit_id": 1311,
+  "title": "Water splash (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1311/1311.wav"
+ },
+ "sea_splash": {
+  "file": "sea_splash.wav",
+  "dur": 1.341,
+  "peak": 0.604,
+  "mixkit_id": 1198,
+  "title": "Sea water splash (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1198/1198.wav"
+ },
+ "bubbles": {
+  "file": "bubbles.wav",
+  "dur": 0.75,
+  "peak": 0.111,
+  "mixkit_id": 1321,
+  "title": "Deep water bubbles (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1321/1321.wav"
+ },
+ "bubble": {
+  "file": "bubble.wav",
+  "dur": 0.243,
+  "peak": 0.12,
+  "mixkit_id": 1317,
+  "title": "Water bubble (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1317/1317.wav"
+ },
+ "water_rush": {
+  "file": "water_rush.wav",
+  "dur": 3.0,
+  "peak": 1.955,
+  "mixkit_id": 3126,
+  "title": "Water flowing ambience loop (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/3126/3126.wav"
+ },
+ "under_hum": {
+  "file": "under_hum.wav",
+  "dur": 4.0,
+  "peak": 2.498,
+  "mixkit_id": 2135,
+  "title": "Underwater transmitter hum (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2135/2135.wav"
+ },
+ "rumble": {
+  "file": "rumble.wav",
+  "dur": 3.0,
+  "peak": 0.052,
+  "mixkit_id": 2297,
+  "title": "Bass rumble hum (transition)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2297/2297.wav"
+ },
+ "deep_hum": {
+  "file": "deep_hum.wav",
+  "dur": 4.0,
+  "peak": 3.498,
+  "mixkit_id": 1177,
+  "title": "Deep cinematic wind hum (wind)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1177/1177.wav"
+ },
  "breath": {
   "file": "breath.wav",
   "dur": 0.576,
@@ -277,6 +349,38 @@
   "peak": 0.133,
   "mixkit_id": null,
   "title": "earshot swell/air",
+  "source": "earshot (github.com/Leonxlnx/earshot)"
+ },
+ "chatter": {
+  "file": "chatter.wav",
+  "dur": 2.5,
+  "peak": 1.149,
+  "mixkit_id": null,
+  "title": "earshot teeth/chatter",
+  "source": "earshot (github.com/Leonxlnx/earshot)"
+ },
+ "tear": {
+  "file": "tear.wav",
+  "dur": 0.97,
+  "peak": 0.049,
+  "mixkit_id": null,
+  "title": "earshot cloth/tear",
+  "source": "earshot (github.com/Leonxlnx/earshot)"
+ },
+ "snorkel": {
+  "file": "snorkel.wav",
+  "dur": 1.6,
+  "peak": 0.474,
+  "mixkit_id": null,
+  "title": "earshot straw/bubbles",
+  "source": "earshot (github.com/Leonxlnx/earshot)"
+ },
+ "plop": {
+  "file": "plop.wav",
+  "dur": 0.421,
+  "peak": 0.142,
+  "mixkit_id": null,
+  "title": "earshot water/plop",
   "source": "earshot (github.com/Leonxlnx/earshot)"
  }
 }

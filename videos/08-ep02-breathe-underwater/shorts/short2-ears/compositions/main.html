@@ -1,0 +1,775 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #181A1F; overflow: hidden; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.paper { background: #F5F0E6; }
+.bp { background: #0F172A; color: #F1F5F9; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 2600px; }
+.paper .grid { background-image: radial-gradient(circle, rgba(24,26,31,0.08) 1.4px, transparent 1.6px); background-size: 40px 40px; }
+.bp .grid { background-image: linear-gradient(#1E293B 1px, transparent 1px), linear-gradient(90deg, #1E293B 1px, transparent 1px);
+            background-size: 40px 40px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.prop { position: absolute; background: #E2D9C8; }
+.sm { position: absolute; overflow: visible; }
+.sm-label { position: absolute; text-align: center; font-size: 32px; font-weight: 800; }
+.hd { position: absolute; font-size: 120px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.pillh { position: absolute; font-size: 84px; font-weight: 900; line-height: 1; padding: 14px 36px 16px; border-radius: 60px;
+          white-space: nowrap; letter-spacing: -0.01em; }
+.hud { position: absolute; z-index: 5; color: #181A1F; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hpill { font-size: 34px; padding: 10px 26px; border: 3.5px solid currentColor; border-radius: 40px; }
+.watch { font-size: 64px; font-weight: 900; display: flex; align-items: center; gap: 16px; }
+.watch svg { width: 58px; height: 58px; }
+.status { font-size: 30px; padding: 8px 22px; border-radius: 30px; color: #FFFFFF; }
+.tagi { position: absolute; z-index: 5; font-size: 28px; color: #64748B; font-weight: 600; }
+.callout { position: absolute; font-size: 40px; font-weight: 600; letter-spacing: 0.04em; color: #F1F5F9; white-space: nowrap; }
+.tele { position: absolute; border: 2px solid #334155; border-radius: 6px; background: rgba(15,23,42,0.88); overflow: hidden; }
+.tele .tl { position: absolute; left: 16px; top: 10px; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: #F1F5F9; }
+.cmp { position: absolute; font-size: 30px; font-weight: 700; letter-spacing: 0.04em; color: #F1F5F9; white-space: nowrap; }
+.cbar { position: absolute; height: 44px; border-radius: 6px; clip-path: inset(0 100% 0 0 round 6px); }
+.hide { opacity: 0; }
+.w { display: inline-block; }
+
+.pl { position: absolute; font-size: 36px; font-weight: 900; padding: 10px 26px 12px; border-radius: 40px; white-space: nowrap;
+       letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.card { position: absolute; background: #FBF8F1; border: 4px solid #181A1F; border-radius: 26px;
+         box-shadow: 0 18px 40px rgba(24,26,31,0.16); }
+.ct { position: absolute; font-size: 34px; font-weight: 800; color: #181A1F; white-space: nowrap; }
+.lab { position: absolute; font-size: 30px; font-weight: 800; letter-spacing: 0.05em; white-space: nowrap; }
+.big { position: absolute; font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums; white-space: nowrap; }
+.src { position: absolute; z-index: 5; left: 70px; top: 1020px; font-size: 28px; color: #64748B; font-weight: 600; white-space: nowrap; }
+.dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; }
+.amber { background: #F59E0B; box-shadow: 0 0 14px 3px rgba(245,158,11,0.55); }
+.black { position: absolute; inset: 0; background: #08090B; }
+
+.scap { position: absolute; left: 120px; top: 1092px; width: 768px; text-align: center; font-size: 64px; font-weight: 900;
+         line-height: 1.05; letter-spacing: -0.01em; color: #FFFFFF; -webkit-text-stroke: 12px #181A1F; paint-order: stroke fill;
+         text-transform: uppercase; z-index: 6; }
+.scap .cw { display: inline-block; margin: 0 8px; }
+.cta { position: absolute; z-index: 7; left: 194px; top: 1130px; width: 580px; height: 76px; border-radius: 40px; background: #181A1F;
+        color: #FFFFFF; font-size: 36px; font-weight: 900; letter-spacing: 0.06em; display: flex; align-items: center; justify-content: center; }
+.shud { position: absolute; z-index: 5; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>
+  <div id="root" data-composition-id="main" data-width="1080" data-height="1920">
+    <div class="layer paper" id="main-a" data-layout-ignore>
+      <div class="grid" id="main-a-grid" data-layout-ignore></div>
+      <div class="cam" id="main-a-cam" style="width:1080px;height:1920px" data-layout-allow-overflow>
+
+      </div>
+    </div>
+    <div class="layer bp" id="main-b" style="clip-path:circle(0px at 540px 960px)" data-layout-ignore>
+      <div class="grid" id="main-b-grid" data-layout-ignore></div>
+      <div class="cam" id="main-b-cam" style="width:1080px;height:1920px" data-layout-allow-overflow>
+<div id="dp0" style="position:absolute;left:316px;top:844px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp1" style="position:absolute;left:414px;top:891px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp2" style="position:absolute;left:603px;top:471px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp3" style="position:absolute;left:150px;top:1073px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp4" style="position:absolute;left:332px;top:603px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp5" style="position:absolute;left:877px;top:787px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp6" style="position:absolute;left:759px;top:792px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp7" style="position:absolute;left:613px;top:537px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp8" style="position:absolute;left:610px;top:1097px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp9" style="position:absolute;left:527px;top:998px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp10" style="position:absolute;left:637px;top:470px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp11" style="position:absolute;left:701px;top:881px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp12" style="position:absolute;left:363px;top:444px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp13" style="position:absolute;left:780px;top:789px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp14" style="position:absolute;left:672px;top:1105px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp15" style="position:absolute;left:668px;top:1138px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp16" style="position:absolute;left:432px;top:1045px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp17" style="position:absolute;left:469px;top:1150px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div>
+      <div id="dark7" style="position:absolute;left:-200px;top:-200px;width:1500px;height:2400px;background:#020617;opacity:0"></div>
+      <div id="band" style="position:absolute;left:130px;top:460px;width:34px;height:560px;border-radius:17px;background:linear-gradient(180deg,#38BDF8 0%,#1E3A8A 30%,#0B1430 60%,#000 100%)"></div>
+      <svg id="drsvg" style="position:absolute;left:160px;top:460px;width:60px;height:560px;overflow:visible"><path d="M30 0 V560" stroke="#F1F5F9" stroke-width="3"/><path d="M18 28 H42" stroke="#F1F5F9" stroke-width="3"/><path d="M18 252 H42" stroke="#F1F5F9" stroke-width="3"/><path d="M18 560 H42" stroke="#F1F5F9" stroke-width="3"/></svg><div class="lab hide" id="dr0" style="left:216px;top:470px;color:#F1F5F9;font-size:28px">30 FT · NO RED</div><div class="lab hide" id="dr1" style="left:216px;top:694px;color:#F1F5F9;font-size:28px">650 FT · TWILIGHT</div><div class="lab hide" id="dr2" style="left:216px;top:1002px;color:#F1F5F9;font-size:28px">3,300 FT · BLACK</div><div id="drm" style="position:absolute;left:176px;top:446px;width:28px;height:28px;border-radius:50%;background:#EF4444"></div>
+      <div class="pl hide" id="pdark" style="left:400px;top:640px;background:#94A3B8;color:#FFFFFF;font-size:40px" data-layout-allow-overlap>EVERY COLOUR GONE</div>
+      <svg id="headtop" style="position:absolute;left:470px;top:650px;width:300px;height:300px;overflow:visible;opacity:0" viewBox="0 0 320 320">
+        <circle cx="160" cy="160" r="120" fill="rgba(241,245,249,0.05)" stroke="#F1F5F9" stroke-width="4"/>
+        <ellipse cx="36" cy="160" rx="16" ry="34" fill="none" stroke="#F59E0B" stroke-width="4"/>
+        <ellipse cx="284" cy="160" rx="16" ry="34" fill="none" stroke="#F59E0B" stroke-width="4"/>
+        <path d="M140 46 L160 20 L180 46" fill="none" stroke="#F1F5F9" stroke-width="4" stroke-linejoin="round"/>
+        <circle id="skullv" cx="160" cy="160" r="60" fill="none" stroke="#EF4444" stroke-width="3" opacity="0"/></svg>
+      <div id="rg0" style="position:absolute;left:150px;top:750px;width:100px;height:100px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div><div id="rg1" style="position:absolute;left:150px;top:750px;width:100px;height:100px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div><div id="rg2" style="position:absolute;left:150px;top:750px;width:100px;height:100px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div><div id="rg3" style="position:absolute;left:150px;top:750px;width:100px;height:100px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div>
+      <div id="src7" style="position:absolute;left:182px;top:782px;width:36px;height:36px;border-radius:50%;background:#38BDF8;opacity:0"></div>
+      <div class="pl hide" id="pdt" style="left:160px;top:1000px;background:#10B981;color:#181A1F;font-size:32px" data-layout-allow-overlap>Δt → BRAIN FINDS THE SOURCE</div>
+      <div class="pl hide" id="pzero" style="left:160px;top:1000px;background:#EF4444;color:#FFFFFF;font-size:32px" data-layout-allow-overlap>Δt ≈ 0 → DIRECTION LOST</div>
+      <div class="hide qm" id="qm0" style="position:absolute;left:777px;top:838px;font-size:64px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm1" style="position:absolute;left:625px;top:953px;font-size:64px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm2" style="position:absolute;left:450px;top:879px;font-size:64px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm3" style="position:absolute;left:427px;top:690px;font-size:64px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm4" style="position:absolute;left:579px;top:575px;font-size:64px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm5" style="position:absolute;left:754px;top:649px;font-size:64px;font-weight:900;color:#EF4444">?</div>
+      <div class="cmp hide" id="cbT" style="left:120px;top:436px;font-size:26px;color:#94A3B8">SPEED OF SOUND</div><div class="cmp hide" id="cbL0" style="left:120px;top:488px;font-size:28px;color:#F1F5F9">AIR</div><div class="cbar" id="cbB0" style="left:260px;top:480px;width:90px;height:44px;background:#94A3B8"></div><div class="cmp hide" id="cbV0" style="left:366px;top:488px;font-size:28px;color:#94A3B8">760 MPH</div><div class="cmp hide" id="cbL1" style="left:120px;top:550px;font-size:28px;color:#38BDF8">WATER</div><div class="cbar" id="cbB1" style="left:260px;top:542px;width:300px;height:44px;background:#38BDF8"></div><div class="cmp hide" id="cbV1" style="left:576px;top:550px;font-size:28px;color:#38BDF8">3,300 MPH · 4.3×</div>
+
+      </div>
+    </div>
+<div class="shud hpill" id="hud-step" style="left:120px;top:304px;color:#F1F5F9">DEEP OCEAN</div><div class="shud" id="hud-watch" style="left:120px;top:370px;font-size:46px;font-weight:900;color:#F1F5F9"><span id="hud-time">00:00.00</span></div><div class="shud status" id="hud-status" style="right:196px;top:308px;background:#EF4444;color:#FFFFFF">SKIN: FAILING</div><div class="shud status hide" id="st-dir" style="right:196px;top:308px;background:#EF4444;color:#FFFFFF">DIRECTION: LOST</div><div class="scap" id="cap0" style="opacity:0"><span class="cw" id="cw0_0">Swim</span><span class="cw" id="cw0_1">past</span><span class="cw" id="cw0_2">six</span><span class="cw" id="cw0_3">hundred</span></div>
+<div class="scap" id="cap1" style="opacity:0"><span class="cw" id="cw1_0">fifty</span><span class="cw" id="cw1_1">feet the</span><span class="cw" id="cw1_2">edge</span><span class="cw" id="cw1_3">of</span></div>
+<div class="scap" id="cap2" style="opacity:0"><span class="cw" id="cw2_0">the</span><span class="cw" id="cw2_1">sunlit</span><span class="cw" id="cw2_2">ocean and</span></div>
+<div class="scap" id="cap3" style="opacity:0"><span class="cw" id="cw3_0">every</span><span class="cw" id="cw3_1">color</span><span class="cw" id="cw3_2">disappears.</span></div>
+<div class="scap" id="cap4" style="opacity:0"><span class="cw" id="cw4_0">So</span><span class="cw" id="cw4_1">you</span><span class="cw" id="cw4_2">rely</span><span class="cw" id="cw4_3">on</span></div>
+<div class="scap" id="cap5" style="opacity:0"><span class="cw" id="cw5_0">your</span><span class="cw" id="cw5_1">ears</span><span class="cw" id="cw5_2">instead.</span></div>
+<div class="scap" id="cap6" style="opacity:0"><span class="cw" id="cw6_0">Except</span><span class="cw" id="cw6_1">your</span><span class="cw" id="cw6_2">human</span><span class="cw" id="cw6_3">ears</span></div>
+<div class="scap" id="cap7" style="opacity:0"><span class="cw" id="cw7_0">are</span><span class="cw" id="cw7_1">completely</span><span class="cw" id="cw7_2">broken</span><span class="cw" id="cw7_3">underwater.</span></div>
+<div class="scap" id="cap8" style="opacity:0"><span class="cw" id="cw8_0">In</span><span class="cw" id="cw8_1">air</span><span class="cw" id="cw8_2">sound</span><span class="cw" id="cw8_3">travels</span></div>
+<div class="scap" id="cap9" style="opacity:0"><span class="cw" id="cw9_0">at</span><span class="cw" id="cw9_1">about</span><span class="cw" id="cw9_2">seven</span><span class="cw" id="cw9_3">hundred</span></div>
+<div class="scap" id="cap10" style="opacity:0"><span class="cw" id="cw10_0">sixty</span><span class="cw" id="cw10_1">miles</span><span class="cw" id="cw10_2">per</span><span class="cw" id="cw10_3">hour.</span></div>
+<div class="scap" id="cap11" style="opacity:0"><span class="cw" id="cw11_0">When</span><span class="cw" id="cw11_1">a</span><span class="cw" id="cw11_2">noise</span><span class="cw" id="cw11_3">comes</span></div>
+<div class="scap" id="cap12" style="opacity:0"><span class="cw" id="cw12_0">from</span><span class="cw" id="cw12_1">your</span><span class="cw" id="cw12_2">left</span></div>
+<div class="scap" id="cap13" style="opacity:0"><span class="cw" id="cw13_0">it</span><span class="cw" id="cw13_1">hits</span><span class="cw" id="cw13_2">your</span><span class="cw" id="cw13_3">left</span></div>
+<div class="scap" id="cap14" style="opacity:0"><span class="cw" id="cw14_0">ear</span><span class="cw" id="cw14_1">a</span><span class="cw" id="cw14_2">tiny</span><span class="cw" id="cw14_3">fraction</span></div>
+<div class="scap" id="cap15" style="opacity:0"><span class="cw" id="cw15_0">of</span><span class="cw" id="cw15_1">a</span><span class="cw" id="cw15_2">second</span><span class="cw" id="cw15_3">before</span></div>
+<div class="scap" id="cap16" style="opacity:0"><span class="cw" id="cw16_0">your</span><span class="cw" id="cw16_1">right</span><span class="cw" id="cw16_2">ear and</span></div>
+<div class="scap" id="cap17" style="opacity:0"><span class="cw" id="cw17_0">your</span><span class="cw" id="cw17_1">brain</span><span class="cw" id="cw17_2">uses</span><span class="cw" id="cw17_3">that</span></div>
+<div class="scap" id="cap18" style="opacity:0"><span class="cw" id="cw18_0">tiny</span><span class="cw" id="cw18_1">delay</span><span class="cw" id="cw18_2">to</span><span class="cw" id="cw18_3">tell</span></div>
+<div class="scap" id="cap19" style="opacity:0"><span class="cw" id="cw19_0">you</span><span class="cw" id="cw19_1">which</span><span class="cw" id="cw19_2">direction</span><span class="cw" id="cw19_3">it</span></div>
+<div class="scap" id="cap20" style="opacity:0"><span class="cw" id="cw20_0">came</span><span class="cw" id="cw20_1">from.</span></div>
+<div class="scap" id="cap21" style="opacity:0"><span class="cw" id="cw21_0">Underwater</span><span class="cw" id="cw21_1">sound</span><span class="cw" id="cw21_2">travels</span><span class="cw" id="cw21_3">more</span></div>
+<div class="scap" id="cap22" style="opacity:0"><span class="cw" id="cw22_0">than</span><span class="cw" id="cw22_1">four</span><span class="cw" id="cw22_2">times</span><span class="cw" id="cw22_3">faster over</span></div>
+<div class="scap" id="cap23" style="opacity:0"><span class="cw" id="cw23_0">three</span><span class="cw" id="cw23_1">thousand</span><span class="cw" id="cw23_2">three</span><span class="cw" id="cw23_3">hundred</span></div>
+<div class="scap" id="cap24" style="opacity:0"><span class="cw" id="cw24_0">miles</span><span class="cw" id="cw24_1">per</span><span class="cw" id="cw24_2">hour.</span></div>
+<div class="scap" id="cap25" style="opacity:0"><span class="cw" id="cw25_0">It</span><span class="cw" id="cw25_1">hits</span><span class="cw" id="cw25_2">both</span><span class="cw" id="cw25_3">of</span></div>
+<div class="scap" id="cap26" style="opacity:0"><span class="cw" id="cw26_0">your</span><span class="cw" id="cw26_1">ears</span><span class="cw" id="cw26_2">almost</span><span class="cw" id="cw26_3">simultaneously</span></div>
+<div class="scap" id="cap27" style="opacity:0"><span class="cw" id="cw27_0">AND</span><span class="cw" id="cw27_1">vibrates</span><span class="cw" id="cw27_2">straight</span><span class="cw" id="cw27_3">through</span></div>
+<div class="scap" id="cap28" style="opacity:0"><span class="cw" id="cw28_0">your</span><span class="cw" id="cw28_1">skull</span><span class="cw" id="cw28_2">bones.</span></div>
+<div class="scap" id="cap29" style="opacity:0"><span class="cw" id="cw29_0">The</span><span class="cw" id="cw29_1">result?</span></div>
+<div class="scap" id="cap30" style="opacity:0"><span class="cw" id="cw30_0">Every</span><span class="cw" id="cw30_1">single</span><span class="cw" id="cw30_2">sound</span><span class="cw" id="cw30_3">feels</span></div>
+<div class="scap" id="cap31" style="opacity:0"><span class="cw" id="cw31_0">like</span><span class="cw" id="cw31_1">it's</span><span class="cw" id="cw31_2">coming</span><span class="cw" id="cw31_3">from</span></div>
+<div class="scap" id="cap32" style="opacity:0"><span class="cw" id="cw32_0">directly</span><span class="cw" id="cw32_1">inside</span><span class="cw" id="cw32_2">the</span><span class="cw" id="cw32_3">center</span></div>
+<div class="scap" id="cap33" style="opacity:0"><span class="cw" id="cw33_0">of</span><span class="cw" id="cw33_1">your</span><span class="cw" id="cw33_2">head.</span></div>
+<div class="scap" id="cap34" style="opacity:0"><span class="cw" id="cw34_0">You</span><span class="cw" id="cw34_1">hear</span><span class="cw" id="cw34_2">a</span><span class="cw" id="cw34_3">giant</span></div>
+<div class="scap" id="cap35" style="opacity:0"><span class="cw" id="cw35_0">predator</span><span class="cw" id="cw35_1">swimming</span><span class="cw" id="cw35_2">nearby</span></div>
+<div class="scap" id="cap36" style="opacity:0"><span class="cw" id="cw36_0">and</span><span class="cw" id="cw36_1">your</span><span class="cw" id="cw36_2">brain</span><span class="cw" id="cw36_3">has</span></div>
+<div class="scap" id="cap37" style="opacity:0"><span class="cw" id="cw37_0">zero</span><span class="cw" id="cw37_1">idea</span><span class="cw" id="cw37_2">whether</span><span class="cw" id="cw37_3">it's</span></div>
+<div class="scap" id="cap38" style="opacity:0"><span class="cw" id="cw38_0">behind</span><span class="cw" id="cw38_1">you</span><span class="cw" id="cw38_2">above</span><span class="cw" id="cw38_3">you</span></div>
+<div class="scap" id="cap39" style="opacity:0"><span class="cw" id="cw39_0">or</span><span class="cw" id="cw39_1">right</span><span class="cw" id="cw39_2">in</span><span class="cw" id="cw39_3">front</span></div>
+<div class="scap" id="cap40" style="opacity:0"><span class="cw" id="cw40_0">of</span><span class="cw" id="cw40_1">your</span><span class="cw" id="cw40_2">face.</span></div><div class="cta" id="cta" style="opacity:0">▶ FULL VIDEO BELOW <span id="cta-arr" style="display:inline-block;margin-left:12px">↓</span></div>
+  </div>
+  <script>
+    (function () {
+      const SID = "main";
+      const SCREEN_W = 1080, SCREEN_H = 1920, IR = 2300;
+      const T = {"swim": 0.35, "ears": 7.657, "broken": 11.097, "air": 13.254, "left": 18.537, "delay": 25.097, "faster": 30.057, "both": 35.417, "skull": 39.737, "center": 45.897, "predator": 47.897, "end": 55.577};
+      const PARALLAX = 0.35;
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a";
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false }, t);
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Camera: one state {x, y, s} drives the world wrapper and the parallax grid together
+function camera(sid, start) {
+  const cam = document.getElementById(sid + "-cam"), grid = document.getElementById(sid + "-grid");
+  const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
+  let prev = { ...c }, first = true;
+  const paint = () => {
+    // the screen centre looks at world point (x + W/2, y + H/2), zoomed by s (W x H = 1920 x 1080 unless SCREEN_W/H set)
+    const HW = (typeof SCREEN_W !== "undefined" ? SCREEN_W : 1920) / 2, HH = (typeof SCREEN_H !== "undefined" ? SCREEN_H : 1080) / 2;
+    cam.style.transform = "translate(" + (HW - (c.x + HW) * c.s).toFixed(2) + "px," + (HH - (c.y + HH) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
+  };
+  paint();
+  return { to(t, q, d, ease) {   // q: {x, y, s}; x/y = world point at the screen's top-left
+    const next = { x: q.x ?? prev.x, y: q.y ?? prev.y, s: q.s ?? prev.s };
+    tl.fromTo(c, { ...prev }, { ...next, duration: d, ease: ease || "power2.inOut", immediateRender: first, onUpdate: paint }, t);
+    prev = next; first = false; return this; } };
+}
+// A money packet (+ trailing dots) moving along any path function f(u) -> [x, y], u in [0, 1]
+function packet(id, f, w, h) {   // w, h: the packet's own size (fixed, never measured per frame)
+  const el = document.getElementById(id), tr = Q("." + id + "-tr");
+  return val(0, (u) => {
+    const [x, y] = f(u); el.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px)";
+    tr.forEach((d, i) => { const [tx, ty] = f(Math.max(0, u - (i + 1) * 0.012)); d.style.transform = "translate(" + (tx - 7).toFixed(1) + "px," + (ty - 7).toFixed(1) + "px)"; d.style.opacity = (0.55 - i * 0.12).toFixed(2); });
+  });
+}
+
+
+const EDGE = "#3a3b3f", NOGLOW = "0 0 0 0 rgba(0,0,0,0)";
+const GLOWS = { [INK]: "0 0 28px 2px rgba(236,232,223,0.22)", [RED]: "0 0 28px 2px rgba(229,72,77,0.32)", [GREEN]: "0 0 28px 2px rgba(76,195,138,0.32)" };
+const hl = (sel, t, d) => tl.fromTo(sel, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: d || 0.7, ease: "power2.inOut" }, t);
+const glow = (sel, t, c) => tl.fromTo(sel, { borderColor: EDGE, boxShadow: NOGLOW }, { borderColor: c, boxShadow: GLOWS[c], duration: 0.2, ease: "none", immediateRender: false }, t);
+const unglow = (sel, t, c) => tl.fromTo(sel, { borderColor: c, boxShadow: GLOWS[c] }, { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.4, ease: "power2.inOut", immediateRender: false }, t);
+const tint = (sel, t, a, b, d) => tl.fromTo(sel, { color: a }, { color: b, duration: d || 0.3, immediateRender: false }, t);
+// Horizontal bar of full width W revealed to w px; a value label rides the edge
+function grow(barSel, W, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (w) => { b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); } });
+}
+// Vertical bar (bottom anchored, full height H) revealed to h px; label rides the top
+function growUp(barSel, H, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (h) => { b.style.clipPath = "inset(" + Math.max(0, H - h).toFixed(1) + "px 0 0 0 round 12px)";
+    if (l) { l.style.transform = "translateY(" + (-h).toFixed(1) + "px)"; if (fmt) l.textContent = fmt(h * perPx); } });
+}
+const counter = (el, fmt) => { const e = document.querySelector(el); return val(0, (v) => e.textContent = fmt(v)); };
+// A packet riding an SVG path (world coordinates), with trailing dots
+function pathPacket(pid, pathSel, w, h) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength();
+  return packet(pid, (u) => { const q = p.getPointAtLength(Math.max(0, Math.min(1, u)) * L); return [q.x, q.y]; }, w, h);
+}
+// Draw a flow path on; it (and its arrowheads) stay invisible until it starts drawing
+const draw = (sel, t, d) => {
+  tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+  tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.8, ease: "power2.inOut" }, t);
+};
+
+
+// Story -> X-Ray: the blueprint layer opens as a circle from screen point (cx, cy)
+const iris = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(0px at " + cx + "px " + cy + "px)" },
+  { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in", immediateRender: false }, t);
+// The world a scene opens in: startMode(sel, true) = X-Ray already open, false = Story (call once, first)
+const startMode = (sel, open) => { const c = "px at " + SCREEN_W / 2 + "px " + SCREEN_H / 2 + "px)";
+  return tl.fromTo(sel, { clipPath: "circle(" + (open ? IR : 0) + c }, { clipPath: "circle(" + (open ? IR : 0) + c, duration: 0.001 }, 0); };
+// X-Ray -> Story: the blueprint layer closes back to a point
+const irisClose = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)" },
+  { clipPath: "circle(0px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.inOut", immediateRender: false }, t);
+// Stopwatch: shows scene time (scaled) as mm:ss.cc
+function stopwatch(sel, t0, t1, rate) {
+  const e = document.querySelector(sel), o = { v: 0 };
+  const f = (s) => { const m = Math.floor(s / 60), r = s - m * 60; return String(m).padStart(2, "0") + ":" + r.toFixed(2).padStart(5, "0"); };
+  e.textContent = f(0);
+  tl.fromTo(o, { v: 0 }, { v: (t1 - t0) * (rate || 1), duration: t1 - t0, ease: "none", onUpdate: () => e.textContent = f(o.v) }, t0);
+}
+
+
+function rig(p) {
+  const G = {"sA": [93, 130], "sB": [147, 130], "hA": [110, 246], "hB": [130, 246], "upper": 56, "fore": 50, "arm": 10, "thigh": 60, "shin": 56, "ol": 5, "leg": 11};
+  const st = { aA: 20, eA: -8, aB: -20, eB: 8, lA: 2, kA: 0, lB: -2, kB: 0, lean: 0 };
+  const el = (id) => document.getElementById(p + "-" + id);
+  const root = el("svg").querySelector("#" + p);
+  const dir = (a) => { const r = a * Math.PI / 180; return [-Math.sin(r), Math.cos(r)]; };
+  const f1 = (v) => v.toFixed(1);
+  function draw() {
+    ["A", "B"].forEach((s) => {
+      const sh = G["s" + s], a = st["a" + s], e = st["e" + s];
+      const d1 = dir(a), d2 = dir(a + e);
+      const elb = [sh[0] + G.upper * d1[0], sh[1] + G.upper * d1[1]];
+      const wr = [elb[0] + G.fore * d2[0], elb[1] + G.fore * d2[1]];
+      const P = (q) => f1(q[0]) + " " + f1(q[1]);
+      el("o" + s).setAttribute("d", "M" + P(sh) + " L" + P(elb) + " L" + P(wr));
+      el("h" + s).setAttribute("transform", "translate(" + f1(wr[0]) + " " + f1(wr[1]) + ") rotate(" + f1(a + e) + ")");
+      const hp = G["h" + s], l = st["l" + s], k = st["k" + s];
+      const t1 = dir(l), t2 = dir(l + k);
+      const kn = [hp[0] + G.thigh * t1[0], hp[1] + G.thigh * t1[1]];
+      const ft = [kn[0] + G.shin * t2[0], kn[1] + G.shin * t2[1]];
+      el("g" + s).setAttribute("d", "M" + f1(hp[0]) + " " + f1(hp[1] - 6) + " L" + f1(kn[0]) + " " + f1(kn[1]) + " L" + f1(ft[0]) + " " + f1(ft[1]));
+      const sa = (l + k) * 0.6;
+      el("s" + s).setAttribute("transform", "translate(" + f1(ft[0]) + " " + f1(ft[1]) + ") rotate(" + f1(sa) + ") translate(" + (s === "A" ? -4 : 7) + " 3)");
+    });
+    root.setAttribute("transform", "rotate(" + f1(st.lean) + " 120 362)");
+  }
+  draw();
+  const prev = { ...st, x: 0, y: 0 }, first = {};
+  const rot = (k, v, t, d, e) => {
+    const o = { v: prev[k] };
+    tl.fromTo(o, { v: prev[k] }, { v, duration: d, ease: e, immediateRender: !first[k],
+      onUpdate: () => { st[k] = o.v; draw(); } }, t);
+    first[k] = true; prev[k] = v;
+  };
+  Object.keys(st).forEach((k) => rot(k, st[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      ["A", "B"].forEach((s) => {
+        if (q["a" + s]) {
+          // guard: arms and hands never swing in across the body (the bunched-hands / crossed-lines look)
+          // unless the pose asks for it with cross: true (e.g. grabbing a foot, pointing across)
+          let [sa, se] = q["a" + s];
+          if (!q.cross) {
+            const sg = s === "A" ? 1 : -1;            // A swings out with +, B with -
+            if (sa * sg < 3) sa = 3 * sg;
+            if ((sa + se) * sg < 0) se = -sa;
+          }
+          rot("a" + s, sa, t, d, e); rot("e" + s, se, t, d, e);
+        }
+        if (q["l" + s]) { rot("l" + s, q["l" + s][0], t, d, e); rot("k" + s, q["l" + s][1], t, d, e); }
+      });
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      ["x", "y"].forEach((k) => {
+        if (q[k] === undefined) return;
+        tl.fromTo("#" + p + "-svg", { [k]: prev[k] }, { [k]: q[k], duration: d, ease: e, immediateRender: !first[k] }, t);
+        first[k] = true; prev[k] = q[k];
+      });
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {
+      for (let t = t0; t < t1 - 0.5; t += 0.7)
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 1 }, { y: 120, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+      return api;
+    },
+    shake(t, d, deg) {
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+  };
+  return api;
+}
+
+
+const pop = (sel, t, from) => { inn(sel, t);
+  tl.fromTo(sel, { scale: from || 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2.6)", immediateRender: false }, t); };
+const swap = (a, b, t) => { tl.fromTo(a, { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, t); pop(b, t, 0.75); };
+const show = (sel, t, d) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.3, ease: "power2.out" }, t);
+const hide = (sel, t, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.3, ease: "power2.in", immediateRender: false }, t);
+const hudTo = (t, col) => tl.fromTo(["#hud-step", "#hud-watch"], { color: col === "#F1F5F9" ? "#181A1F" : "#F1F5F9" },
+  { color: col, duration: 0.3, immediateRender: false }, t);
+function watchFmt(s) { const m = Math.floor(s / 60), r = s - m * 60; return String(m).padStart(2, "0") + ":" + r.toFixed(2).padStart(5, "0"); }
+function hudWatch(segs) {          // segs: [[t, value, dur]] tweened in order (value in seconds)
+  const e = document.getElementById("hud-time");
+  const w = val(segs[0][1], (v) => e.textContent = watchFmt(Math.max(0, v)));
+  segs.slice(1).forEach(([t, v, d]) => w.to(t, v, d, "none"));
+}
+// a word-by-word line: each .w child of sel appears at its spoken time
+const sayLine = (sel, times) => Q(sel + " .w").forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+// a dot that rides a path between u0 and u1 (0..1), looping n times, then holds (frozen)
+function rideLoop(id, pathSel, t0, t1, period, phase) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength(), el = document.getElementById(id);
+  const o = { u: phase };
+  const paint = () => { const u = o.u % 1, q = p.getPointAtLength(u * L); el.style.transform = "translate(" + (q.x - 7).toFixed(1) + "px," + (q.y - 7).toFixed(1) + "px)"; };
+  paint();
+  const n = (t1 - t0) / period;
+  tl.fromTo(o, { u: phase }, { u: phase + n, duration: t1 - t0, ease: "none", immediateRender: false, onUpdate: paint }, t0);
+}
+
+// elapsed underwater clock, H:MM:SS (value in seconds), tweened between milestones
+function clock(segs) {
+  const e = document.getElementById("hud-time");
+  const f = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); };
+  const w = val(segs[0][1], (v) => e.textContent = f(v));
+  segs.slice(1).forEach(([t, v, d]) => w.to(t, v, d, "power1.inOut"));
+}
+// seabed life: seaweed sway, fish cross, bubble columns rise (t0..t1)
+function seaLife(p, t0, t1) {
+  for (let i = 0; i < 6; i++) for (let t = t0 + i * 0.3; t < t1 - 1.2; t += 2.4)
+    tl.fromTo("#" + p + "sw" + i, { rotation: -6, transformOrigin: "50% 100%" }, { rotation: 6, duration: 1.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
+  [0, 1].forEach((i) => tl.fromTo("#" + p + "fish" + i, { x: 0 }, { x: -2300 + i * 200, duration: (t1 - t0) * (i ? 0.8 : 1.0), ease: "none" }, t0));
+  for (let i = 0; i < 8; i++) for (let t = t0 + i * 0.55; t < t1 - 3; t += 4.4)
+    tl.fromTo("#" + p + "bc" + i, { y: 0, opacity: 0.8 }, { y: -700, opacity: 0, duration: 3.0, ease: "none", immediateRender: false }, t);
+}
+// drifting water particles (x-ray), frame 0 on
+function driftAnim(p, n, t0, t1) {
+  for (let i = 0; i < n; i++) { const a = 10 + (i % 4) * 5, per = 1.6 + (i % 3) * 0.5;
+    for (let t = t0 + (i % 5) * 0.3; t < t1 - per * 2; t += per * 2)
+      tl.fromTo("#" + p + i, { x: -a, y: a / 2 }, { x: a, y: -a / 2, duration: per, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t); }
+}
+const cal = (id, t) => { tl.fromTo("#" + id + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.15 }, t);
+  tl.fromTo("#" + id + "-ln", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, t); inn("#" + id, t + 0.3); };
+// bubbles rising in a loop from (x, y)
+function bubbles(prefix, n, t0, t1, rise) {
+  for (let i = 0; i < n; i++) for (let t = t0 + i * 0.35; t < t1 - 1.2; t += n * 0.35)
+    tl.fromTo("#" + prefix + i, { y: 0, opacity: 0.9, x: 0 }, { y: -rise, x: (i % 2 ? 14 : -14), opacity: 0, duration: 1.2, ease: "power1.out", immediateRender: false }, t);
+}
+
+function vclock(v) { const e = document.getElementById("hud-time"); const s = Math.round(v);
+  e.textContent = Math.floor(s / 3600) + ":" + String(Math.floor((s % 3600) / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+
+      startMode("#" + SID + "-b", true); vclock(10800);
+      const B = camera(SID + "-b", { x: 0, y: 0, s: 1.04 }); B.to(0, { s: 1.0 }, 1.0, "power3.out").to(1.0, { s: 1.02 }, T.end + 2, "sine.inOut");
+      driftAnim("dp", 18, 0, T.end + 2.5);
+      const mk = val(0, (v) => document.getElementById("drm").style.transform = "translateY(" + (v * 560).toFixed(1) + "px)");
+      [0, 1, 2].forEach((i) => inn("#dr" + i, T.swim + 0.4 + i * 1.2)); mk.to(T.swim, 1.0, T.ears - T.swim - 0.5);
+      tl.fromTo("#dark7", { opacity: 0 }, { opacity: 0.55, duration: T.ears - T.swim, ease: "power1.in", immediateRender: false }, T.swim);
+      pop("#pdark", T.swim + 3.0);
+      hide("#band, #drsvg, #dr0, #dr1, #dr2, #drm, #pdark", T.broken - 0.3, 0.3);
+      tl.fromTo("#headtop", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, T.broken);
+      show("#src7", T.left, 0.2);
+      [0, 1, 2, 3].forEach((i) => { for (let t = T.left + i * 0.3; t < T.faster - 0.4; t += 1.6)
+        tl.fromTo("#rg" + i, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 7, duration: 1.5, ease: "none", immediateRender: false }, t); });
+      pop("#pdt", T.delay);
+      [0, 1, 2, 3].forEach((i) => { for (let t = T.faster + i * 0.12; t < T.end + 2.5; t += 0.5)
+        tl.fromTo("#rg" + i, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 9, duration: 0.45, ease: "none", immediateRender: false }, t); });
+      swap("#pdt", "#pzero", T.both);
+      for (let t = T.skull; t < T.end + 2.5; t += 0.5) tl.fromTo("#skullv", { opacity: 0.9, attr: { r: 20 } }, { opacity: 0, attr: { r: 110 }, duration: 0.45, ease: "none", immediateRender: false }, t);
+      swap("#hud-status", "#st-dir", T.center);
+      tl.fromTo(".qm", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.12, ease: "back.out(2.5)", immediateRender: false }, T.center + 0.3);
+      for (let t = T.center + 1.4; t < T.end + 2.5; t += 1.2) tl.fromTo(".qm", { y: 0 }, { y: -10, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
+      inn("#cbT", 12.954);inn("#cbL0", 13.054); grow("#cbB0", 90).to(13.254, 90, 0.6, "power3.out");inn("#cbV0", 13.704);inn("#cbL1", 29.857); grow("#cbB1", 300).to(30.057, 300, 0.6, "power3.out");inn("#cbV1", 30.507);
+      tl.fromTo("#cap0", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 0.300);
+tl.fromTo("#cap0", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 1.984);
+tl.fromTo("#cw0_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 0.350);
+tl.fromTo("#cw0_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 0.754);
+tl.fromTo("#cw0_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 0.754);
+tl.fromTo("#cw0_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 1.314);
+tl.fromTo("#cw0_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 1.314);
+tl.fromTo("#cw0_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 1.714);
+tl.fromTo("#cw0_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 1.714);
+tl.fromTo("#cw0_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 2.034);
+tl.fromTo("#cap1", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 1.984);
+tl.fromTo("#cap1", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 3.744);
+tl.fromTo("#cw1_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 2.034);
+tl.fromTo("#cw1_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 2.434);
+tl.fromTo("#cw1_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 2.434);
+tl.fromTo("#cw1_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 3.234);
+tl.fromTo("#cw1_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 3.234);
+tl.fromTo("#cw1_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 3.554);
+tl.fromTo("#cw1_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 3.554);
+tl.fromTo("#cw1_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 3.714);
+tl.fromTo("#cap2", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 3.744);
+tl.fromTo("#cap2", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 5.344);
+tl.fromTo("#cw2_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 3.794);
+tl.fromTo("#cw2_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 3.794);
+tl.fromTo("#cw2_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 3.794);
+tl.fromTo("#cw2_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 4.194);
+tl.fromTo("#cw2_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 4.194);
+tl.fromTo("#cw2_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 5.394);
+tl.fromTo("#cap3", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 5.344);
+tl.fromTo("#cap3", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 7.284);
+tl.fromTo("#cw3_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 5.394);
+tl.fromTo("#cw3_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 5.714);
+tl.fromTo("#cw3_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 5.714);
+tl.fromTo("#cw3_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 6.114);
+tl.fromTo("#cw3_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 6.114);
+tl.fromTo("#cw3_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 6.914);
+tl.fromTo("#cap4", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 7.284);
+tl.fromTo("#cap4", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 8.007);
+tl.fromTo("#cw4_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 7.334);
+tl.fromTo("#cw4_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 7.497);
+tl.fromTo("#cw4_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 7.497);
+tl.fromTo("#cw4_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 7.657);
+tl.fromTo("#cw4_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 7.657);
+tl.fromTo("#cw4_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 7.977);
+tl.fromTo("#cw4_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 8.057);
+tl.fromTo("#cw4_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 8.057);
+tl.fromTo("#cap5", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 8.007);
+tl.fromTo("#cap5", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 9.766);
+tl.fromTo("#cw5_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 8.057);
+tl.fromTo("#cw5_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 8.217);
+tl.fromTo("#cw5_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 8.217);
+tl.fromTo("#cw5_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 8.617);
+tl.fromTo("#cw5_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 8.617);
+tl.fromTo("#cw5_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 9.257);
+tl.fromTo("#cap6", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 9.766);
+tl.fromTo("#cap6", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 10.887);
+tl.fromTo("#cw6_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 9.816);
+tl.fromTo("#cw6_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 10.137);
+tl.fromTo("#cw6_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 10.137);
+tl.fromTo("#cw6_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 10.297);
+tl.fromTo("#cw6_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 10.297);
+tl.fromTo("#cw6_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 10.697);
+tl.fromTo("#cw6_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 10.697);
+tl.fromTo("#cw6_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 10.937);
+tl.fromTo("#cap7", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 10.887);
+tl.fromTo("#cap7", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 13.204);
+tl.fromTo("#cw7_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 10.937);
+tl.fromTo("#cw7_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 11.097);
+tl.fromTo("#cw7_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 11.097);
+tl.fromTo("#cw7_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 11.817);
+tl.fromTo("#cw7_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 11.817);
+tl.fromTo("#cw7_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 12.137);
+tl.fromTo("#cw7_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 12.137);
+tl.fromTo("#cw7_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 12.857);
+tl.fromTo("#cap8", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 13.204);
+tl.fromTo("#cap8", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 14.967);
+tl.fromTo("#cw8_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 13.254);
+tl.fromTo("#cw8_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 13.497);
+tl.fromTo("#cw8_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 13.497);
+tl.fromTo("#cw8_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 13.897);
+tl.fromTo("#cw8_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 14.054);
+tl.fromTo("#cw8_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 14.457);
+tl.fromTo("#cw8_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 14.457);
+tl.fromTo("#cw8_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 15.017);
+tl.fromTo("#cap9", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 14.967);
+tl.fromTo("#cap9", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 16.007);
+tl.fromTo("#cw9_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 15.017);
+tl.fromTo("#cw9_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 15.097);
+tl.fromTo("#cw9_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 15.097);
+tl.fromTo("#cw9_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 15.417);
+tl.fromTo("#cw9_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 15.417);
+tl.fromTo("#cw9_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 15.737);
+tl.fromTo("#cw9_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 15.737);
+tl.fromTo("#cw9_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 16.057);
+tl.fromTo("#cap10", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 16.007);
+tl.fromTo("#cap10", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 17.577);
+tl.fromTo("#cw10_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 16.057);
+tl.fromTo("#cw10_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 16.377);
+tl.fromTo("#cw10_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 16.377);
+tl.fromTo("#cw10_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 16.697);
+tl.fromTo("#cw10_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 16.697);
+tl.fromTo("#cw10_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 16.857);
+tl.fromTo("#cw10_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 16.857);
+tl.fromTo("#cw10_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 17.177);
+tl.fromTo("#cap11", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 17.577);
+tl.fromTo("#cap11", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 18.487);
+tl.fromTo("#cw11_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 17.627);
+tl.fromTo("#cw11_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 17.817);
+tl.fromTo("#cw11_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 17.817);
+tl.fromTo("#cw11_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 17.897);
+tl.fromTo("#cw11_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 17.897);
+tl.fromTo("#cw11_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 18.217);
+tl.fromTo("#cw11_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 18.217);
+tl.fromTo("#cw11_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 18.537);
+tl.fromTo("#cap12", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 18.487);
+tl.fromTo("#cap12", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 19.526);
+tl.fromTo("#cw12_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 18.537);
+tl.fromTo("#cw12_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 18.697);
+tl.fromTo("#cw12_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 18.697);
+tl.fromTo("#cw12_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 18.857);
+tl.fromTo("#cw12_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 18.857);
+tl.fromTo("#cw12_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 19.257);
+tl.fromTo("#cap13", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 19.526);
+tl.fromTo("#cap13", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 20.487);
+tl.fromTo("#cw13_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 19.576);
+tl.fromTo("#cw13_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 19.737);
+tl.fromTo("#cw13_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 19.737);
+tl.fromTo("#cw13_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 19.977);
+tl.fromTo("#cw13_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 19.977);
+tl.fromTo("#cw13_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 20.137);
+tl.fromTo("#cw13_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 20.137);
+tl.fromTo("#cw13_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 20.537);
+tl.fromTo("#cap14", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 20.487);
+tl.fromTo("#cap14", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 21.847);
+tl.fromTo("#cw14_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 20.537);
+tl.fromTo("#cw14_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 20.777);
+tl.fromTo("#cw14_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 20.777);
+tl.fromTo("#cw14_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 20.857);
+tl.fromTo("#cw14_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 20.857);
+tl.fromTo("#cw14_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 21.337);
+tl.fromTo("#cw14_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 21.337);
+tl.fromTo("#cw14_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 21.817);
+tl.fromTo("#cap15", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 21.847);
+tl.fromTo("#cap15", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 22.567);
+tl.fromTo("#cw15_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 21.897);
+tl.fromTo("#cw15_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 21.897);
+tl.fromTo("#cw15_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 21.897);
+tl.fromTo("#cw15_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 21.977);
+tl.fromTo("#cw15_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 21.977);
+tl.fromTo("#cw15_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 22.297);
+tl.fromTo("#cw15_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 22.297);
+tl.fromTo("#cw15_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 22.617);
+tl.fromTo("#cap16", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 22.567);
+tl.fromTo("#cap16", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 23.927);
+tl.fromTo("#cw16_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 22.617);
+tl.fromTo("#cw16_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 22.777);
+tl.fromTo("#cw16_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 22.777);
+tl.fromTo("#cw16_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 23.097);
+tl.fromTo("#cw16_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 23.097);
+tl.fromTo("#cw16_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 23.977);
+tl.fromTo("#cap17", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 23.927);
+tl.fromTo("#cap17", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 25.047);
+tl.fromTo("#cw17_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 23.977);
+tl.fromTo("#cw17_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 24.057);
+tl.fromTo("#cw17_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 24.057);
+tl.fromTo("#cw17_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 24.457);
+tl.fromTo("#cw17_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 24.457);
+tl.fromTo("#cw17_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 24.857);
+tl.fromTo("#cw17_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 24.857);
+tl.fromTo("#cw17_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 25.097);
+tl.fromTo("#cap18", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 25.047);
+tl.fromTo("#cap18", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 26.167);
+tl.fromTo("#cw18_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 25.097);
+tl.fromTo("#cw18_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 25.497);
+tl.fromTo("#cw18_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 25.497);
+tl.fromTo("#cw18_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 25.897);
+tl.fromTo("#cw18_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 25.897);
+tl.fromTo("#cw18_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 26.057);
+tl.fromTo("#cw18_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 26.057);
+tl.fromTo("#cw18_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 26.217);
+tl.fromTo("#cap19", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 26.167);
+tl.fromTo("#cap19", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 27.127);
+tl.fromTo("#cw19_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 26.217);
+tl.fromTo("#cw19_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 26.377);
+tl.fromTo("#cw19_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 26.377);
+tl.fromTo("#cw19_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 26.617);
+tl.fromTo("#cw19_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 26.617);
+tl.fromTo("#cw19_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 27.097);
+tl.fromTo("#cw19_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 27.177);
+tl.fromTo("#cw19_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 27.177);
+tl.fromTo("#cap20", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 27.127);
+tl.fromTo("#cap20", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 28.245);
+tl.fromTo("#cw20_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 27.177);
+tl.fromTo("#cw20_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 27.497);
+tl.fromTo("#cw20_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 27.497);
+tl.fromTo("#cw20_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 27.817);
+tl.fromTo("#cap21", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 28.245);
+tl.fromTo("#cap21", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 30.167);
+tl.fromTo("#cw21_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 28.295);
+tl.fromTo("#cw21_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 29.017);
+tl.fromTo("#cw21_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 29.255);
+tl.fromTo("#cw21_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 29.657);
+tl.fromTo("#cw21_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 29.657);
+tl.fromTo("#cw21_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 30.057);
+tl.fromTo("#cw21_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 30.057);
+tl.fromTo("#cw21_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 30.217);
+tl.fromTo("#cap22", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 30.167);
+tl.fromTo("#cap22", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 32.327);
+tl.fromTo("#cw22_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 30.217);
+tl.fromTo("#cw22_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 30.457);
+tl.fromTo("#cw22_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 30.457);
+tl.fromTo("#cw22_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 30.857);
+tl.fromTo("#cw22_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 30.857);
+tl.fromTo("#cw22_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 31.257);
+tl.fromTo("#cw22_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 31.257);
+tl.fromTo("#cw22_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 32.377);
+tl.fromTo("#cap23", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 32.327);
+tl.fromTo("#cap23", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 33.847);
+tl.fromTo("#cw23_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 32.377);
+tl.fromTo("#cw23_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 32.697);
+tl.fromTo("#cw23_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 32.697);
+tl.fromTo("#cw23_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 33.177);
+tl.fromTo("#cw23_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 33.177);
+tl.fromTo("#cw23_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 33.497);
+tl.fromTo("#cw23_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 33.497);
+tl.fromTo("#cw23_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 33.897);
+tl.fromTo("#cap24", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 33.847);
+tl.fromTo("#cap24", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 34.941);
+tl.fromTo("#cw24_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 33.897);
+tl.fromTo("#cw24_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 34.217);
+tl.fromTo("#cw24_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 34.217);
+tl.fromTo("#cw24_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 34.377);
+tl.fromTo("#cw24_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 34.377);
+tl.fromTo("#cw24_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 34.697);
+tl.fromTo("#cap25", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 34.941);
+tl.fromTo("#cap25", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 35.767);
+tl.fromTo("#cw25_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 34.991);
+tl.fromTo("#cw25_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 35.177);
+tl.fromTo("#cw25_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 35.177);
+tl.fromTo("#cw25_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 35.417);
+tl.fromTo("#cw25_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 35.417);
+tl.fromTo("#cw25_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 35.737);
+tl.fromTo("#cw25_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 35.737);
+tl.fromTo("#cw25_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 35.817);
+tl.fromTo("#cap26", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 35.767);
+tl.fromTo("#cap26", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 38.082);
+tl.fromTo("#cw26_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 35.817);
+tl.fromTo("#cw26_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 36.057);
+tl.fromTo("#cw26_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 36.057);
+tl.fromTo("#cw26_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 36.377);
+tl.fromTo("#cw26_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 36.379);
+tl.fromTo("#cw26_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 36.777);
+tl.fromTo("#cw26_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 36.777);
+tl.fromTo("#cw26_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 37.897);
+tl.fromTo("#cap27", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 38.082);
+tl.fromTo("#cap27", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 39.527);
+tl.fromTo("#cw27_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 38.132);
+tl.fromTo("#cw27_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 38.297);
+tl.fromTo("#cw27_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 38.297);
+tl.fromTo("#cw27_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 38.857);
+tl.fromTo("#cw27_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 38.857);
+tl.fromTo("#cw27_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 39.417);
+tl.fromTo("#cw27_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 39.417);
+tl.fromTo("#cw27_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 39.577);
+tl.fromTo("#cap28", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 39.527);
+tl.fromTo("#cap28", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 40.793);
+tl.fromTo("#cw28_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 39.577);
+tl.fromTo("#cw28_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 39.737);
+tl.fromTo("#cw28_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 39.737);
+tl.fromTo("#cw28_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 39.977);
+tl.fromTo("#cw28_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 39.977);
+tl.fromTo("#cw28_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 40.457);
+tl.fromTo("#cap29", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 40.793);
+tl.fromTo("#cap29", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 41.980);
+tl.fromTo("#cw29_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 40.843);
+tl.fromTo("#cw29_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 40.937);
+tl.fromTo("#cw29_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 40.937);
+tl.fromTo("#cw29_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 41.417);
+tl.fromTo("#cap30", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 41.980);
+tl.fromTo("#cap30", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 43.767);
+tl.fromTo("#cw30_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 42.030);
+tl.fromTo("#cw30_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 42.537);
+tl.fromTo("#cw30_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 42.537);
+tl.fromTo("#cw30_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 43.017);
+tl.fromTo("#cw30_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 43.017);
+tl.fromTo("#cw30_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 43.497);
+tl.fromTo("#cw30_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 43.497);
+tl.fromTo("#cw30_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 43.817);
+tl.fromTo("#cap31", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 43.767);
+tl.fromTo("#cap31", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 44.567);
+tl.fromTo("#cw31_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 43.817);
+tl.fromTo("#cw31_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 43.977);
+tl.fromTo("#cw31_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 43.977);
+tl.fromTo("#cw31_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 44.137);
+tl.fromTo("#cw31_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 44.137);
+tl.fromTo("#cw31_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 44.377);
+tl.fromTo("#cw31_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 44.377);
+tl.fromTo("#cw31_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 44.617);
+tl.fromTo("#cap32", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 44.567);
+tl.fromTo("#cap32", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 46.327);
+tl.fromTo("#cw32_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 44.617);
+tl.fromTo("#cw32_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 45.337);
+tl.fromTo("#cw32_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 45.337);
+tl.fromTo("#cw32_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 45.737);
+tl.fromTo("#cw32_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 45.737);
+tl.fromTo("#cw32_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 45.897);
+tl.fromTo("#cw32_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 45.897);
+tl.fromTo("#cw32_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 46.297);
+tl.fromTo("#cap33", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 46.327);
+tl.fromTo("#cap33", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 47.456);
+tl.fromTo("#cw33_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 46.377);
+tl.fromTo("#cw33_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 46.377);
+tl.fromTo("#cw33_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 46.377);
+tl.fromTo("#cw33_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 46.537);
+tl.fromTo("#cw33_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 46.537);
+tl.fromTo("#cw33_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 46.857);
+tl.fromTo("#cap34", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 47.456);
+tl.fromTo("#cap34", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 48.407);
+tl.fromTo("#cw34_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 47.506);
+tl.fromTo("#cw34_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 47.657);
+tl.fromTo("#cw34_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 47.657);
+tl.fromTo("#cw34_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 47.817);
+tl.fromTo("#cw34_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 47.817);
+tl.fromTo("#cw34_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 47.897);
+tl.fromTo("#cw34_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 47.897);
+tl.fromTo("#cw34_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 48.457);
+tl.fromTo("#cap35", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 48.407);
+tl.fromTo("#cap35", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 50.179);
+tl.fromTo("#cw35_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 48.457);
+tl.fromTo("#cw35_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 48.937);
+tl.fromTo("#cw35_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 48.937);
+tl.fromTo("#cw35_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 49.337);
+tl.fromTo("#cw35_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 49.337);
+tl.fromTo("#cw35_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 49.897);
+tl.fromTo("#cap36", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 50.179);
+tl.fromTo("#cap36", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 50.887);
+tl.fromTo("#cw36_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 50.229);
+tl.fromTo("#cw36_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 50.377);
+tl.fromTo("#cw36_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 50.377);
+tl.fromTo("#cw36_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 50.537);
+tl.fromTo("#cw36_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 50.537);
+tl.fromTo("#cw36_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 50.777);
+tl.fromTo("#cw36_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 50.777);
+tl.fromTo("#cw36_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 50.937);
+tl.fromTo("#cap37", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 50.887);
+tl.fromTo("#cap37", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 52.167);
+tl.fromTo("#cw37_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 50.937);
+tl.fromTo("#cw37_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 51.417);
+tl.fromTo("#cw37_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 51.417);
+tl.fromTo("#cw37_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 51.897);
+tl.fromTo("#cw37_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 51.897);
+tl.fromTo("#cw37_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 52.137);
+tl.fromTo("#cw37_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 52.217);
+tl.fromTo("#cw37_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 52.217);
+tl.fromTo("#cap38", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 52.167);
+tl.fromTo("#cap38", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 54.085);
+tl.fromTo("#cw38_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 52.217);
+tl.fromTo("#cw38_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 52.697);
+tl.fromTo("#cw38_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 52.697);
+tl.fromTo("#cw38_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 53.097);
+tl.fromTo("#cw38_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 53.177);
+tl.fromTo("#cw38_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 53.577);
+tl.fromTo("#cw38_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 53.577);
+tl.fromTo("#cw38_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 53.897);
+tl.fromTo("#cap39", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 54.085);
+tl.fromTo("#cap39", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 54.807);
+tl.fromTo("#cw39_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 54.135);
+tl.fromTo("#cw39_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 54.297);
+tl.fromTo("#cw39_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 54.297);
+tl.fromTo("#cw39_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 54.537);
+tl.fromTo("#cw39_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 54.537);
+tl.fromTo("#cw39_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 54.697);
+tl.fromTo("#cw39_3", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 54.697);
+tl.fromTo("#cw39_3", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 54.857);
+tl.fromTo("#cap40", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power3.out" }, 54.807);
+tl.fromTo("#cap40", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 55.977);
+tl.fromTo("#cw40_0", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 54.857);
+tl.fromTo("#cw40_0", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 54.937);
+tl.fromTo("#cw40_1", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 55.017);
+tl.fromTo("#cw40_1", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 55.017);
+tl.fromTo("#cw40_2", { color: "#FFFFFF" }, { color: "#F59E0B", duration: 0.06, immediateRender: false }, 55.017);
+tl.fromTo("#cw40_2", { color: "#F59E0B" }, { color: "#FFFFFF", duration: 0.08, immediateRender: false }, 55.577);
+      tl.fromTo("#cta", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 56.077);
+      for (let k = 0; k < 6; k++) tl.fromTo("#cta-arr", { y: 0 }, { y: 8, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 56.077 + 0.4 + k * 0.5);
+    
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    })();
+  </script>
+</template>
