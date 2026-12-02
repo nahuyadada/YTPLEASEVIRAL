@@ -1,0 +1,349 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #181A1F; overflow: hidden; }
+.layer { position: absolute; inset: 0; overflow: hidden; }
+.paper { background: #F5F0E6; }
+.bp { background: #0F172A; color: #F1F5F9; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 2600px; }
+.paper .grid { background-image: radial-gradient(circle, rgba(24,26,31,0.08) 1.4px, transparent 1.6px); background-size: 40px 40px; }
+.bp .grid { background-image: linear-gradient(#1E293B 1px, transparent 1px), linear-gradient(90deg, #1E293B 1px, transparent 1px);
+            background-size: 40px 40px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.prop { position: absolute; background: #E2D9C8; }
+.sm { position: absolute; overflow: visible; }
+.sm-label { position: absolute; text-align: center; font-size: 32px; font-weight: 800; }
+.hd { position: absolute; font-size: 120px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+.pillh { position: absolute; font-size: 84px; font-weight: 900; line-height: 1; padding: 14px 36px 16px; border-radius: 60px;
+          white-space: nowrap; letter-spacing: -0.01em; }
+.hud { position: absolute; z-index: 5; color: #181A1F; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hpill { font-size: 34px; padding: 10px 26px; border: 3.5px solid currentColor; border-radius: 40px; }
+.watch { font-size: 64px; font-weight: 900; display: flex; align-items: center; gap: 16px; }
+.watch svg { width: 58px; height: 58px; }
+.status { font-size: 30px; padding: 8px 22px; border-radius: 30px; color: #FFFFFF; }
+.tagi { position: absolute; z-index: 5; font-size: 28px; color: #64748B; font-weight: 600; }
+.callout { position: absolute; font-size: 40px; font-weight: 600; letter-spacing: 0.04em; color: #F1F5F9; white-space: nowrap; }
+.tele { position: absolute; border: 2px solid #334155; border-radius: 6px; background: rgba(15,23,42,0.88); overflow: hidden; }
+.tele .tl { position: absolute; left: 16px; top: 10px; font-size: 24px; font-weight: 700; letter-spacing: 0.06em; color: #F1F5F9; }
+.cmp { position: absolute; font-size: 30px; font-weight: 700; letter-spacing: 0.04em; color: #F1F5F9; white-space: nowrap; }
+.cbar { position: absolute; height: 44px; border-radius: 6px; clip-path: inset(0 100% 0 0 round 6px); }
+.hide { opacity: 0; }
+.w { display: inline-block; }
+
+.pl { position: absolute; font-size: 36px; font-weight: 900; padding: 10px 26px 12px; border-radius: 40px; white-space: nowrap;
+       letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.card { position: absolute; background: #FBF8F1; border: 4px solid #181A1F; border-radius: 26px;
+         box-shadow: 0 18px 40px rgba(24,26,31,0.16); }
+.ct { position: absolute; font-size: 34px; font-weight: 800; color: #181A1F; white-space: nowrap; }
+.lab { position: absolute; font-size: 30px; font-weight: 800; letter-spacing: 0.05em; white-space: nowrap; }
+.big { position: absolute; font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.03em;
+        font-variant-numeric: tabular-nums; white-space: nowrap; }
+.src { position: absolute; z-index: 5; left: 70px; top: 1020px; font-size: 28px; color: #64748B; font-weight: 600; white-space: nowrap; }
+.dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; }
+.amber { background: #F59E0B; box-shadow: 0 0 14px 3px rgba(245,158,11,0.55); }
+.black { position: absolute; inset: 0; background: #08090B; }
+</style>
+  <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+    <div class="layer paper" id="s7-a" data-layout-ignore>
+      <div class="grid" id="s7-a-grid" data-layout-ignore></div>
+      <div class="cam" id="s7-a-cam" style="width:1920px;height:1080px" data-layout-allow-overflow>
+
+      </div>
+    </div>
+    <div class="layer bp" id="s7-b" style="clip-path:circle(0px at 960px 540px)" data-layout-ignore>
+      <div class="grid" id="s7-b-grid" data-layout-ignore></div>
+      <div class="cam" id="s7-b-cam" style="width:1920px;height:1080px" data-layout-allow-overflow>
+<div id="dp0" style="position:absolute;left:672px;top:681px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp1" style="position:absolute;left:868px;top:723px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp2" style="position:absolute;left:1246px;top:346px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp3" style="position:absolute;left:339px;top:886px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp4" style="position:absolute;left:704px;top:464px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp5" style="position:absolute;left:1794px;top:629px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp6" style="position:absolute;left:1558px;top:633px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp7" style="position:absolute;left:1266px;top:405px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp8" style="position:absolute;left:1260px;top:908px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp9" style="position:absolute;left:1094px;top:819px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp10" style="position:absolute;left:1314px;top:345px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp11" style="position:absolute;left:1442px;top:714px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp12" style="position:absolute;left:766px;top:322px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp13" style="position:absolute;left:1601px;top:631px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp14" style="position:absolute;left:1384px;top:915px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp15" style="position:absolute;left:1377px;top:945px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp16" style="position:absolute;left:905px;top:861px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp17" style="position:absolute;left:978px;top:955px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp18" style="position:absolute;left:1621px;top:368px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp19" style="position:absolute;left:521px;top:452px;width:11px;height:11px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp20" style="position:absolute;left:1749px;top:605px;width:14px;height:14px;border-radius:50%;background:#38BDF8;opacity:0.35"></div><div id="dp21" style="position:absolute;left:1247px;top:511px;width:8px;height:8px;border-radius:50%;background:#38BDF8;opacity:0.35"></div>
+      <div id="dark7" style="position:absolute;left:-400px;top:-300px;width:2800px;height:1700px;background:#020617;opacity:0"></div>
+      <div id="band" style="position:absolute;left:140px;top:380px;width:40px;height:560px;border-radius:20px;
+           background:linear-gradient(180deg,#38BDF8 0%,#1E3A8A 30%,#0B1430 60%,#000000 100%)"></div>
+      <svg style="position:absolute;left:180px;top:380px;width:60px;height:560px;overflow:visible"><path d="M30 0 V560" stroke="#F1F5F9" stroke-width="3"/><path d="M18 28 H42" stroke="#F1F5F9" stroke-width="3"/><path d="M18 252 H42" stroke="#F1F5F9" stroke-width="3"/><path d="M18 560 H42" stroke="#F1F5F9" stroke-width="3"/></svg><div class="lab hide" id="dr0" style="left:236px;top:390px;color:#F1F5F9;font-size:28px">30 FT · NO RED</div><div class="lab hide" id="dr1" style="left:236px;top:614px;color:#F1F5F9;font-size:28px">650 FT · TWILIGHT</div><div class="lab hide" id="dr2" style="left:236px;top:922px;color:#F1F5F9;font-size:28px">3,300 FT · PITCH BLACK</div><div id="drm" style="position:absolute;left:196px;top:366px;width:28px;height:28px;border-radius:50%;background:#EF4444"></div>
+      <svg id="headtop" style="position:absolute;left:990px;top:400px;width:320px;height:320px;overflow:visible;opacity:0" viewBox="0 0 320 320">
+        <circle cx="160" cy="160" r="120" fill="rgba(241,245,249,0.05)" stroke="#F1F5F9" stroke-width="4"/>
+        <ellipse cx="36" cy="160" rx="16" ry="34" fill="none" stroke="#F59E0B" stroke-width="4"/>
+        <ellipse cx="284" cy="160" rx="16" ry="34" fill="none" stroke="#F59E0B" stroke-width="4"/>
+        <path d="M140 46 L160 20 L180 46" fill="none" stroke="#F1F5F9" stroke-width="4" stroke-linejoin="round"/>
+        <circle id="skullv" cx="160" cy="160" r="60" fill="none" stroke="#EF4444" stroke-width="3" opacity="0"/></svg>
+      <div class="lab hide" id="lL" style="left:900px;top:700px;color:#F59E0B">LEFT EAR</div>
+      <div class="lab hide" id="lR" style="left:1270px;top:700px;color:#F59E0B">RIGHT EAR</div>
+      <div class="ring" id="rg0" style="position:absolute;left:500px;top:500px;width:120px;height:120px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div><div class="ring" id="rg1" style="position:absolute;left:500px;top:500px;width:120px;height:120px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div><div class="ring" id="rg2" style="position:absolute;left:500px;top:500px;width:120px;height:120px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div><div class="ring" id="rg3" style="position:absolute;left:500px;top:500px;width:120px;height:120px;border-radius:50%;border:4px solid #38BDF8;opacity:0"></div>
+      <div id="src7" style="position:absolute;left:540px;top:540px;width:40px;height:40px;border-radius:50%;background:#38BDF8;opacity:0"></div>
+      <div class="pl hide" id="pdt" style="left:760px;top:820px;background:#10B981;color:#181A1F;font-size:34px" data-layout-allow-overlap>Δt: BRAIN FINDS THE DIRECTION</div>
+      <div class="pl hide" id="pzero" style="left:760px;top:820px;background:#EF4444;color:#FFFFFF;font-size:34px" data-layout-allow-overlap>Δt ≈ 0: DIRECTION LOST</div>
+      <div class="hide qm" id="qm0" style="position:absolute;left:1305px;top:594px;font-size:72px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm1" style="position:absolute;left:1153px;top:709px;font-size:72px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm2" style="position:absolute;left:978px;top:635px;font-size:72px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm3" style="position:absolute;left:955px;top:446px;font-size:72px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm4" style="position:absolute;left:1107px;top:331px;font-size:72px;font-weight:900;color:#EF4444">?</div><div class="hide qm" id="qm5" style="position:absolute;left:1282px;top:405px;font-size:72px;font-weight:900;color:#EF4444">?</div>
+      <svg id="fin" style="position:absolute;left:1500px;top:820px;width:200px;height:90px;overflow:visible;opacity:0" viewBox="0 0 200 90">
+        <path d="M10 80 Q60 76 90 10 Q110 50 190 80 Z" fill="none" stroke="#94A3B8" stroke-width="4" stroke-linejoin="round"/></svg>
+      <div class="cmp hide" id="cbT" style="left:130px;top:150px;font-size:26px;color:#94A3B8">SPEED OF SOUND</div><div class="cmp hide" id="cbL0" style="left:130px;top:202px;font-size:30px;color:#F1F5F9">AIR</div><div class="cbar" id="cbB0" style="left:280px;top:194px;width:110px;height:48px;background:#94A3B8"></div><div class="cmp hide" id="cbV0" style="left:406px;top:202px;font-size:30px;color:#94A3B8">760 MPH</div><div class="cmp hide" id="cbL1" style="left:130px;top:268px;font-size:30px;color:#38BDF8">WATER</div><div class="cbar" id="cbB1" style="left:280px;top:260px;width:400px;height:48px;background:#38BDF8"></div><div class="cmp hide" id="cbV1" style="left:696px;top:268px;font-size:30px;color:#38BDF8">3,300 MPH · 4.3×</div>
+
+      </div>
+    </div>
+<div class="hud hpill" id="hud-step" style="left:70px;top:58px">DEEP OCEAN</div><div class="hud watch" id="hud-watch" style="right:70px;top:46px"><svg viewBox="0 0 48 48"><circle cx="24" cy="27" r="17" fill="none" stroke="currentColor" stroke-width="4.5"/><path d="M24 27 L24 17 M19 5 H29 M24 5 V10 M38 12 L41 9" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg><span id="hud-time">00:00.00</span></div><div class="hud status" id="hud-status" style="right:70px;top:130px;background:#EF4444;color:#FFFFFF" data-layout-allow-overlap>SKIN: FAILING</div><div class="hud status hide" id="st-dir" style="right:70px;top:130px;background:#EF4444;color:#FFFFFF" data-layout-allow-overlap>DIRECTION: LOST</div><div class="src" id="s7-src">Sunlit zone ≈ 200 m (650 ft) · sound: air ≈ 343 m/s (767 mph), seawater ≈ 1,500 m/s (3,355 mph)</div>
+  </div>
+  <script>
+    (function () {
+      const SID = "s7";
+      const SCREEN_W = 1920, SCREEN_H = 1080, IR = 1150;
+      const T = {"swim": 0.566, "red": 7.678, "twilight": 13.77, "midnight": 18.012, "ears": 20.17, "broken": 23.61, "air": 25.767, "left": 31.05, "delay": 37.61, "faster": 42.57, "both": 47.93, "skull": 52.25, "result": 53.356, "center": 58.41, "predator": 60.41, "behind": 64.73};
+      const PARALLAX = 0.35;
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a";
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false }, t);
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Camera: one state {x, y, s} drives the world wrapper and the parallax grid together
+function camera(sid, start) {
+  const cam = document.getElementById(sid + "-cam"), grid = document.getElementById(sid + "-grid");
+  const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
+  let prev = { ...c }, first = true;
+  const paint = () => {
+    // the screen centre looks at world point (x + W/2, y + H/2), zoomed by s (W x H = 1920 x 1080 unless SCREEN_W/H set)
+    const HW = (typeof SCREEN_W !== "undefined" ? SCREEN_W : 1920) / 2, HH = (typeof SCREEN_H !== "undefined" ? SCREEN_H : 1080) / 2;
+    cam.style.transform = "translate(" + (HW - (c.x + HW) * c.s).toFixed(2) + "px," + (HH - (c.y + HH) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
+  };
+  paint();
+  return { to(t, q, d, ease) {   // q: {x, y, s}; x/y = world point at the screen's top-left
+    const next = { x: q.x ?? prev.x, y: q.y ?? prev.y, s: q.s ?? prev.s };
+    tl.fromTo(c, { ...prev }, { ...next, duration: d, ease: ease || "power2.inOut", immediateRender: first, onUpdate: paint }, t);
+    prev = next; first = false; return this; } };
+}
+// A money packet (+ trailing dots) moving along any path function f(u) -> [x, y], u in [0, 1]
+function packet(id, f, w, h) {   // w, h: the packet's own size (fixed, never measured per frame)
+  const el = document.getElementById(id), tr = Q("." + id + "-tr");
+  return val(0, (u) => {
+    const [x, y] = f(u); el.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px)";
+    tr.forEach((d, i) => { const [tx, ty] = f(Math.max(0, u - (i + 1) * 0.012)); d.style.transform = "translate(" + (tx - 7).toFixed(1) + "px," + (ty - 7).toFixed(1) + "px)"; d.style.opacity = (0.55 - i * 0.12).toFixed(2); });
+  });
+}
+
+
+const EDGE = "#3a3b3f", NOGLOW = "0 0 0 0 rgba(0,0,0,0)";
+const GLOWS = { [INK]: "0 0 28px 2px rgba(236,232,223,0.22)", [RED]: "0 0 28px 2px rgba(229,72,77,0.32)", [GREEN]: "0 0 28px 2px rgba(76,195,138,0.32)" };
+const hl = (sel, t, d) => tl.fromTo(sel, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: d || 0.7, ease: "power2.inOut" }, t);
+const glow = (sel, t, c) => tl.fromTo(sel, { borderColor: EDGE, boxShadow: NOGLOW }, { borderColor: c, boxShadow: GLOWS[c], duration: 0.2, ease: "none", immediateRender: false }, t);
+const unglow = (sel, t, c) => tl.fromTo(sel, { borderColor: c, boxShadow: GLOWS[c] }, { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.4, ease: "power2.inOut", immediateRender: false }, t);
+const tint = (sel, t, a, b, d) => tl.fromTo(sel, { color: a }, { color: b, duration: d || 0.3, immediateRender: false }, t);
+// Horizontal bar of full width W revealed to w px; a value label rides the edge
+function grow(barSel, W, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (w) => { b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); } });
+}
+// Vertical bar (bottom anchored, full height H) revealed to h px; label rides the top
+function growUp(barSel, H, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (h) => { b.style.clipPath = "inset(" + Math.max(0, H - h).toFixed(1) + "px 0 0 0 round 12px)";
+    if (l) { l.style.transform = "translateY(" + (-h).toFixed(1) + "px)"; if (fmt) l.textContent = fmt(h * perPx); } });
+}
+const counter = (el, fmt) => { const e = document.querySelector(el); return val(0, (v) => e.textContent = fmt(v)); };
+// A packet riding an SVG path (world coordinates), with trailing dots
+function pathPacket(pid, pathSel, w, h) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength();
+  return packet(pid, (u) => { const q = p.getPointAtLength(Math.max(0, Math.min(1, u)) * L); return [q.x, q.y]; }, w, h);
+}
+// Draw a flow path on; it (and its arrowheads) stay invisible until it starts drawing
+const draw = (sel, t, d) => {
+  tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+  tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.8, ease: "power2.inOut" }, t);
+};
+
+
+// Story -> X-Ray: the blueprint layer opens as a circle from screen point (cx, cy)
+const iris = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(0px at " + cx + "px " + cy + "px)" },
+  { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in", immediateRender: false }, t);
+// The world a scene opens in: startMode(sel, true) = X-Ray already open, false = Story (call once, first)
+const startMode = (sel, open) => { const c = "px at " + SCREEN_W / 2 + "px " + SCREEN_H / 2 + "px)";
+  return tl.fromTo(sel, { clipPath: "circle(" + (open ? IR : 0) + c }, { clipPath: "circle(" + (open ? IR : 0) + c, duration: 0.001 }, 0); };
+// X-Ray -> Story: the blueprint layer closes back to a point
+const irisClose = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)" },
+  { clipPath: "circle(0px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.inOut", immediateRender: false }, t);
+// Stopwatch: shows scene time (scaled) as mm:ss.cc
+function stopwatch(sel, t0, t1, rate) {
+  const e = document.querySelector(sel), o = { v: 0 };
+  const f = (s) => { const m = Math.floor(s / 60), r = s - m * 60; return String(m).padStart(2, "0") + ":" + r.toFixed(2).padStart(5, "0"); };
+  e.textContent = f(0);
+  tl.fromTo(o, { v: 0 }, { v: (t1 - t0) * (rate || 1), duration: t1 - t0, ease: "none", onUpdate: () => e.textContent = f(o.v) }, t0);
+}
+
+
+function rig(p) {
+  const G = {"sA": [93, 130], "sB": [147, 130], "hA": [110, 246], "hB": [130, 246], "upper": 56, "fore": 50, "arm": 10, "thigh": 60, "shin": 56, "ol": 5, "leg": 11};
+  const st = { aA: 20, eA: -8, aB: -20, eB: 8, lA: 2, kA: 0, lB: -2, kB: 0, lean: 0 };
+  const el = (id) => document.getElementById(p + "-" + id);
+  const root = el("svg").querySelector("#" + p);
+  const dir = (a) => { const r = a * Math.PI / 180; return [-Math.sin(r), Math.cos(r)]; };
+  const f1 = (v) => v.toFixed(1);
+  function draw() {
+    ["A", "B"].forEach((s) => {
+      const sh = G["s" + s], a = st["a" + s], e = st["e" + s];
+      const d1 = dir(a), d2 = dir(a + e);
+      const elb = [sh[0] + G.upper * d1[0], sh[1] + G.upper * d1[1]];
+      const wr = [elb[0] + G.fore * d2[0], elb[1] + G.fore * d2[1]];
+      const P = (q) => f1(q[0]) + " " + f1(q[1]);
+      el("o" + s).setAttribute("d", "M" + P(sh) + " L" + P(elb) + " L" + P(wr));
+      el("h" + s).setAttribute("transform", "translate(" + f1(wr[0]) + " " + f1(wr[1]) + ") rotate(" + f1(a + e) + ")");
+      const hp = G["h" + s], l = st["l" + s], k = st["k" + s];
+      const t1 = dir(l), t2 = dir(l + k);
+      const kn = [hp[0] + G.thigh * t1[0], hp[1] + G.thigh * t1[1]];
+      const ft = [kn[0] + G.shin * t2[0], kn[1] + G.shin * t2[1]];
+      el("g" + s).setAttribute("d", "M" + f1(hp[0]) + " " + f1(hp[1] - 6) + " L" + f1(kn[0]) + " " + f1(kn[1]) + " L" + f1(ft[0]) + " " + f1(ft[1]));
+      const sa = (l + k) * 0.6;
+      el("s" + s).setAttribute("transform", "translate(" + f1(ft[0]) + " " + f1(ft[1]) + ") rotate(" + f1(sa) + ") translate(" + (s === "A" ? -4 : 7) + " 3)");
+    });
+    root.setAttribute("transform", "rotate(" + f1(st.lean) + " 120 362)");
+  }
+  draw();
+  const prev = { ...st, x: 0, y: 0 }, first = {};
+  const rot = (k, v, t, d, e) => {
+    const o = { v: prev[k] };
+    tl.fromTo(o, { v: prev[k] }, { v, duration: d, ease: e, immediateRender: !first[k],
+      onUpdate: () => { st[k] = o.v; draw(); } }, t);
+    first[k] = true; prev[k] = v;
+  };
+  Object.keys(st).forEach((k) => rot(k, st[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      ["A", "B"].forEach((s) => {
+        if (q["a" + s]) {
+          // guard: arms and hands never swing in across the body (the bunched-hands / crossed-lines look)
+          // unless the pose asks for it with cross: true (e.g. grabbing a foot, pointing across)
+          let [sa, se] = q["a" + s];
+          if (!q.cross) {
+            const sg = s === "A" ? 1 : -1;            // A swings out with +, B with -
+            if (sa * sg < 3) sa = 3 * sg;
+            if ((sa + se) * sg < 0) se = -sa;
+          }
+          rot("a" + s, sa, t, d, e); rot("e" + s, se, t, d, e);
+        }
+        if (q["l" + s]) { rot("l" + s, q["l" + s][0], t, d, e); rot("k" + s, q["l" + s][1], t, d, e); }
+      });
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      ["x", "y"].forEach((k) => {
+        if (q[k] === undefined) return;
+        tl.fromTo("#" + p + "-svg", { [k]: prev[k] }, { [k]: q[k], duration: d, ease: e, immediateRender: !first[k] }, t);
+        first[k] = true; prev[k] = q[k];
+      });
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {
+      for (let t = t0; t < t1 - 0.5; t += 0.7)
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 1 }, { y: 120, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+      return api;
+    },
+    shake(t, d, deg) {
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+  };
+  return api;
+}
+
+
+const pop = (sel, t, from) => { inn(sel, t);
+  tl.fromTo(sel, { scale: from || 0.6 }, { scale: 1, duration: 0.4, ease: "back.out(2.6)", immediateRender: false }, t); };
+const swap = (a, b, t) => { tl.fromTo(a, { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, t); pop(b, t, 0.75); };
+const show = (sel, t, d) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d || 0.3, ease: "power2.out" }, t);
+const hide = (sel, t, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: 0, duration: d || 0.3, ease: "power2.in", immediateRender: false }, t);
+const hudTo = (t, col) => tl.fromTo(["#hud-step", "#hud-watch"], { color: col === "#F1F5F9" ? "#181A1F" : "#F1F5F9" },
+  { color: col, duration: 0.3, immediateRender: false }, t);
+function watchFmt(s) { const m = Math.floor(s / 60), r = s - m * 60; return String(m).padStart(2, "0") + ":" + r.toFixed(2).padStart(5, "0"); }
+function hudWatch(segs) {          // segs: [[t, value, dur]] tweened in order (value in seconds)
+  const e = document.getElementById("hud-time");
+  const w = val(segs[0][1], (v) => e.textContent = watchFmt(Math.max(0, v)));
+  segs.slice(1).forEach(([t, v, d]) => w.to(t, v, d, "none"));
+}
+// a word-by-word line: each .w child of sel appears at its spoken time
+const sayLine = (sel, times) => Q(sel + " .w").forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+// a dot that rides a path between u0 and u1 (0..1), looping n times, then holds (frozen)
+function rideLoop(id, pathSel, t0, t1, period, phase) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength(), el = document.getElementById(id);
+  const o = { u: phase };
+  const paint = () => { const u = o.u % 1, q = p.getPointAtLength(u * L); el.style.transform = "translate(" + (q.x - 7).toFixed(1) + "px," + (q.y - 7).toFixed(1) + "px)"; };
+  paint();
+  const n = (t1 - t0) / period;
+  tl.fromTo(o, { u: phase }, { u: phase + n, duration: t1 - t0, ease: "none", immediateRender: false, onUpdate: paint }, t0);
+}
+
+// elapsed underwater clock, H:MM:SS (value in seconds), tweened between milestones
+function clock(segs) {
+  const e = document.getElementById("hud-time");
+  const f = (s) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0"); };
+  const w = val(segs[0][1], (v) => e.textContent = f(v));
+  segs.slice(1).forEach(([t, v, d]) => w.to(t, v, d, "power1.inOut"));
+}
+// seabed life: seaweed sway, fish cross, bubble columns rise (t0..t1)
+function seaLife(p, t0, t1) {
+  for (let i = 0; i < 6; i++) for (let t = t0 + i * 0.3; t < t1 - 1.2; t += 2.4)
+    tl.fromTo("#" + p + "sw" + i, { rotation: -6, transformOrigin: "50% 100%" }, { rotation: 6, duration: 1.2, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
+  [0, 1].forEach((i) => tl.fromTo("#" + p + "fish" + i, { x: 0 }, { x: -2300 + i * 200, duration: (t1 - t0) * (i ? 0.8 : 1.0), ease: "none" }, t0));
+  for (let i = 0; i < 8; i++) for (let t = t0 + i * 0.55; t < t1 - 3; t += 4.4)
+    tl.fromTo("#" + p + "bc" + i, { y: 0, opacity: 0.8 }, { y: -700, opacity: 0, duration: 3.0, ease: "none", immediateRender: false }, t);
+}
+// drifting water particles (x-ray), frame 0 on
+function driftAnim(p, n, t0, t1) {
+  for (let i = 0; i < n; i++) { const a = 10 + (i % 4) * 5, per = 1.6 + (i % 3) * 0.5;
+    for (let t = t0 + (i % 5) * 0.3; t < t1 - per * 2; t += per * 2)
+      tl.fromTo("#" + p + i, { x: -a, y: a / 2 }, { x: a, y: -a / 2, duration: per, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t); }
+}
+const cal = (id, t) => { tl.fromTo("#" + id + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.15 }, t);
+  tl.fromTo("#" + id + "-ln", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, t); inn("#" + id, t + 0.3); };
+// bubbles rising in a loop from (x, y)
+function bubbles(prefix, n, t0, t1, rise) {
+  for (let i = 0; i < n; i++) for (let t = t0 + i * 0.35; t < t1 - 1.2; t += n * 0.35)
+    tl.fromTo("#" + prefix + i, { y: 0, opacity: 0.9, x: 0 }, { y: -rise, x: (i % 2 ? 14 : -14), opacity: 0, duration: 1.2, ease: "power1.out", immediateRender: false }, t);
+}
+
+      startMode("#" + SID + "-b", true); hudTo(0, "#F1F5F9");
+      clock([[0, 10800]]);
+      const B = camera(SID + "-b", { x: 0, y: 0, s: 1.04 });
+      B.to(0, { s: 1.0 }, 1.0, "power3.out").to(1.0, { s: 1.03, x: 10 }, T.behind + 3, "sine.inOut");
+      driftAnim("dp", 22, 0, 69.18);
+      const mk = val(0, (v) => document.getElementById("drm").style.transform = "translateY(" + (v * 560).toFixed(1) + "px)");
+      [0, 1, 2].forEach((i) => inn("#dr" + i, [T.red, T.twilight, T.midnight][i]));
+      mk.to(T.swim, 0.3, 1.5).to(T.red, 0.05, 0.6).to(T.twilight, 0.45, 1.4).to(T.midnight, 1.0, 1.6);
+      tl.fromTo("#dark7", { opacity: 0 }, { opacity: 0.55, duration: T.midnight - T.swim + 1.5, ease: "power1.in", immediateRender: false }, T.swim);
+      tl.fromTo("#headtop", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", immediateRender: false }, T.ears);
+      inn("#lL", T.ears + 0.4); inn("#lR", T.ears + 0.6);
+      // in air: rings from the left reach the left ear first
+      show("#src7", T.left, 0.2);
+      [0, 1, 2, 3].forEach((i) => { for (let t = T.left + i * 0.3; t < T.faster - 0.4; t += 1.6)
+        tl.fromTo("#rg" + i, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 7, duration: 1.5, ease: "none", immediateRender: false }, t); });
+      pop("#pdt", T.delay);
+      // in water: 4.3x faster, both ears at once, the skull rings too
+      [0, 1, 2, 3].forEach((i) => { for (let t = T.faster + i * 0.12; t < T.behind + 3; t += 0.5)
+        tl.fromTo("#rg" + i, { opacity: 0.9, scale: 0.3 }, { opacity: 0, scale: 9, duration: 0.45, ease: "none", immediateRender: false }, t); });
+      swap("#pdt", "#pzero", T.both);
+      for (let t = T.skull; t < T.behind + 3; t += 0.5) tl.fromTo("#skullv", { opacity: 0.9, attr: { r: 20 } }, { opacity: 0, attr: { r: 110 }, duration: 0.45, ease: "none", immediateRender: false }, t);
+      swap("#hud-status", "#st-dir", T.center);
+      tl.fromTo(".qm", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.3, stagger: 0.12, ease: "back.out(2.5)", immediateRender: false }, T.center + 0.3);
+      for (let t = T.center + 1.4; t < T.behind + 3; t += 1.2) tl.fromTo(".qm", { y: 0 }, { y: -10, duration: 0.6, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t);
+      tl.fromTo("#fin", { opacity: 0, x: 0 }, { opacity: 0.9, x: -260, duration: 4, ease: "sine.inOut", immediateRender: false }, T.predator);
+      inn("#cbT", 25.467);inn("#cbL0", 25.567); grow("#cbB0", 110).to(25.767, 110, 0.6, "power3.out");inn("#cbV0", 26.217);inn("#cbL1", 42.370); grow("#cbB1", 400).to(42.570, 400, 0.6, "power3.out");inn("#cbV1", 43.020);
+    
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s7"] = tl;
+    })();
+  </script>
+</template>

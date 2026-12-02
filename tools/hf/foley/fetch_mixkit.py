@@ -55,6 +55,16 @@ SOUNDS = {
     "glass_ring":  (2936, "Wine glass clink (glass)", 0.0, 1.5, -16),
     "sip":         (153, "Mouth sipping a hot small drink (glass)", 0.0, 1.5, -14),
     "end_swoosh":  (1482, "Ending wind swoosh (wind)", 0.0, 2.0, -16),
+    # Episode 2 (breathe underwater)
+    "splash_in":   (1180, "Jump into the water (water)", 0.0, 2.2, -8),
+    "splash":      (1311, "Water splash (water)", 0.0, 1.5, -10),
+    "sea_splash":  (1198, "Sea water splash (water)", 0.0, 2.0, -10),
+    "bubbles":     (1321, "Deep water bubbles (water)", 0.0, 2.5, -16),
+    "bubble":      (1317, "Water bubble (water)", 0.0, 0.8, -14),
+    "water_rush":  (3126, "Water flowing ambience loop (water)", 0.0, 3.0, -16),
+    "under_hum":   (2135, "Underwater transmitter hum (water)", 0.0, 4.0, -18),
+    "rumble":      (2297, "Bass rumble hum (transition)", 0.0, 3.0, -10),
+    "deep_hum":    (1177, "Deep cinematic wind hum (wind)", 0.0, 4.0, -16),
 }
 
 # Gaps Mixkit has no good match for: rendered by earshot (named design id + fixed seed; ours to use)
@@ -62,6 +72,10 @@ SOUNDS = {
 EARSHOT = {
     "breath": ("gasp/breath", "a strained gasp, trying to breathe in", 0.8, -14),
     "steam":  ("swell/air", "a rush of air or steam swelling", 2.8, -18),
+    "chatter": ("teeth/chatter", "teeth chattering from the cold", 2.5, -16),
+    "tear":    ("cloth/tear", "a piece of cloth torn apart", 1.0, -14),
+    "snorkel": ("straw/bubbles", "bubbles blown through a straw into water", 1.6, -16),
+    "plop":    ("water/plop", "something dipped into water, heard from under the surface", 1.2, -14),
 }
 
 

@@ -1,0 +1,7921 @@
+{
+ "voice_id": "ef191366-f52f-447a-a398-ed8c0f2943a1",
+ "model_id": "sonic-3.6",
+ "speed": 0.93,
+ "duration": 512.94,
+ "beats": [
+  {
+   "beat": 1,
+   "title": "The dive",
+   "start": 0.3,
+   "end": 49.66,
+   "words": 134
+  },
+  {
+   "beat": 2,
+   "title": "Trap one: the oxygen problem",
+   "start": 51.16,
+   "end": 121.24,
+   "words": 188
+  },
+  {
+   "beat": 3,
+   "title": "Trap two: freezing in warm water",
+   "start": 122.74,
+   "end": 194.34,
+   "words": 179
+  },
+  {
+   "beat": 4,
+   "title": "Trap three: pressure and blind eyes",
+   "start": 195.84,
+   "end": 269.12,
+   "words": 195
+  },
+  {
+   "beat": 5,
+   "title": "Trap four: your skin and salt",
+   "start": 270.62,
+   "end": 328.14,
+   "words": 149
+  },
+  {
+   "beat": 6,
+   "title": "Scorecard: survival so far",
+   "start": 329.64,
+   "end": 365.88,
+   "words": 97
+  },
+  {
+   "beat": 7,
+   "title": "Darkness and broken sound",
+   "start": 367.38,
+   "end": 435.06,
+   "words": 178
+  },
+  {
+   "beat": 8,
+   "title": "How nature actually solved it",
+   "start": 436.56,
+   "end": 496.72,
+   "words": 152
+  },
+  {
+   "beat": 9,
+   "title": "Final verdict",
+   "start": 498.22,
+   "end": 512.94,
+   "words": 36
+  }
+ ],
+ "words": [
+  {
+   "beat": 1,
+   "word": "Imagine",
+   "start": 0.412,
+   "end": 0.82
+  },
+  {
+   "beat": 1,
+   "word": "you",
+   "start": 0.82,
+   "end": 0.98
+  },
+  {
+   "beat": 1,
+   "word": "dive",
+   "start": 0.98,
+   "end": 1.38
+  },
+  {
+   "beat": 1,
+   "word": "off",
+   "start": 1.38,
+   "end": 1.54
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 1.62,
+   "end": 1.62
+  },
+  {
+   "beat": 1,
+   "word": "wooden",
+   "start": 1.62,
+   "end": 1.94
+  },
+  {
+   "beat": 1,
+   "word": "pier,",
+   "start": 1.94,
+   "end": 2.5
+  },
+  {
+   "beat": 1,
+   "word": "sink",
+   "start": 2.6,
+   "end": 2.98
+  },
+  {
+   "beat": 1,
+   "word": "ten",
+   "start": 2.981,
+   "end": 3.38
+  },
+  {
+   "beat": 1,
+   "word": "feet",
+   "start": 3.38,
+   "end": 3.7
+  },
+  {
+   "beat": 1,
+   "word": "under",
+   "start": 3.7,
+   "end": 3.86
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 3.86,
+   "end": 4.02
+  },
+  {
+   "beat": 1,
+   "word": "ocean,",
+   "start": 4.02,
+   "end": 4.58
+  },
+  {
+   "beat": 1,
+   "word": "and",
+   "start": 5.055,
+   "end": 5.22
+  },
+  {
+   "beat": 1,
+   "word": "instead",
+   "start": 5.22,
+   "end": 5.54
+  },
+  {
+   "beat": 1,
+   "word": "of",
+   "start": 5.62,
+   "end": 5.62
+  },
+  {
+   "beat": 1,
+   "word": "holding",
+   "start": 5.62,
+   "end": 6.02
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 6.02,
+   "end": 6.18
+  },
+  {
+   "beat": 1,
+   "word": "breath,",
+   "start": 6.18,
+   "end": 6.82
+  },
+  {
+   "beat": 1,
+   "word": "you",
+   "start": 6.976,
+   "end": 7.14
+  },
+  {
+   "beat": 1,
+   "word": "just",
+   "start": 7.14,
+   "end": 7.38
+  },
+  {
+   "beat": 1,
+   "word": "inhale.",
+   "start": 7.38,
+   "end": 8.1
+  },
+  {
+   "beat": 1,
+   "word": "No",
+   "start": 8.412,
+   "end": 8.66
+  },
+  {
+   "beat": 1,
+   "word": "choking.",
+   "start": 8.66,
+   "end": 9.3
+  },
+  {
+   "beat": 1,
+   "word": "No",
+   "start": 9.468,
+   "end": 9.7
+  },
+  {
+   "beat": 1,
+   "word": "panic.",
+   "start": 9.7,
+   "end": 10.26
+  },
+  {
+   "beat": 1,
+   "word": "Cool",
+   "start": 10.744,
+   "end": 11.14
+  },
+  {
+   "beat": 1,
+   "word": "water",
+   "start": 11.14,
+   "end": 11.54
+  },
+  {
+   "beat": 1,
+   "word": "flows",
+   "start": 11.54,
+   "end": 12.02
+  },
+  {
+   "beat": 1,
+   "word": "cleanly",
+   "start": 12.02,
+   "end": 12.66
+  },
+  {
+   "beat": 1,
+   "word": "through",
+   "start": 12.66,
+   "end": 12.9
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 12.9,
+   "end": 12.98
+  },
+  {
+   "beat": 1,
+   "word": "brand-new",
+   "start": 12.98,
+   "end": 13.54
+  },
+  {
+   "beat": 1,
+   "word": "pair",
+   "start": 13.54,
+   "end": 13.86
+  },
+  {
+   "beat": 1,
+   "word": "of",
+   "start": 13.86,
+   "end": 13.94
+  },
+  {
+   "beat": 1,
+   "word": "gills",
+   "start": 13.94,
+   "end": 14.26
+  },
+  {
+   "beat": 1,
+   "word": "on",
+   "start": 14.26,
+   "end": 14.42
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 14.42,
+   "end": 14.58
+  },
+  {
+   "beat": 1,
+   "word": "neck,",
+   "start": 14.58,
+   "end": 14.98
+  },
+  {
+   "beat": 1,
+   "word": "and",
+   "start": 15.443,
+   "end": 15.54
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 15.54,
+   "end": 15.7
+  },
+  {
+   "beat": 1,
+   "word": "lungs",
+   "start": 15.7,
+   "end": 16.1
+  },
+  {
+   "beat": 1,
+   "word": "feel",
+   "start": 16.1,
+   "end": 16.34
+  },
+  {
+   "beat": 1,
+   "word": "completely",
+   "start": 16.34,
+   "end": 17.14
+  },
+  {
+   "beat": 1,
+   "word": "full.",
+   "start": 17.14,
+   "end": 17.62
+  },
+  {
+   "beat": 1,
+   "word": "You",
+   "start": 18.178,
+   "end": 18.26
+  },
+  {
+   "beat": 1,
+   "word": "can",
+   "start": 18.26,
+   "end": 18.5
+  },
+  {
+   "beat": 1,
+   "word": "breathe",
+   "start": 18.5,
+   "end": 18.82
+  },
+  {
+   "beat": 1,
+   "word": "underwater",
+   "start": 18.82,
+   "end": 19.46
+  },
+  {
+   "beat": 1,
+   "word": "forever.",
+   "start": 19.46,
+   "end": 20.02
+  },
+  {
+   "beat": 1,
+   "word": "You",
+   "start": 20.306,
+   "end": 20.42
+  },
+  {
+   "beat": 1,
+   "word": "could",
+   "start": 20.42,
+   "end": 20.58
+  },
+  {
+   "beat": 1,
+   "word": "explore",
+   "start": 20.58,
+   "end": 21.06
+  },
+  {
+   "beat": 1,
+   "word": "sunken",
+   "start": 21.06,
+   "end": 21.62
+  },
+  {
+   "beat": 1,
+   "word": "ships,",
+   "start": 21.62,
+   "end": 22.26
+  },
+  {
+   "beat": 1,
+   "word": "swim",
+   "start": 22.52,
+   "end": 22.98
+  },
+  {
+   "beat": 1,
+   "word": "past",
+   "start": 22.98,
+   "end": 23.38
+  },
+  {
+   "beat": 1,
+   "word": "coral",
+   "start": 23.38,
+   "end": 23.78
+  },
+  {
+   "beat": 1,
+   "word": "reefs,",
+   "start": 23.78,
+   "end": 24.34
+  },
+  {
+   "beat": 1,
+   "word": "or",
+   "start": 24.718,
+   "end": 24.9
+  },
+  {
+   "beat": 1,
+   "word": "build",
+   "start": 24.9,
+   "end": 25.06
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 25.06,
+   "end": 25.14
+  },
+  {
+   "beat": 1,
+   "word": "house",
+   "start": 25.14,
+   "end": 25.54
+  },
+  {
+   "beat": 1,
+   "word": "on",
+   "start": 25.54,
+   "end": 25.7
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 25.7,
+   "end": 25.78
+  },
+  {
+   "beat": 1,
+   "word": "ocean",
+   "start": 25.78,
+   "end": 26.1
+  },
+  {
+   "beat": 1,
+   "word": "floor",
+   "start": 26.1,
+   "end": 26.5
+  },
+  {
+   "beat": 1,
+   "word": "and",
+   "start": 26.58,
+   "end": 26.58
+  },
+  {
+   "beat": 1,
+   "word": "never",
+   "start": 26.58,
+   "end": 26.98
+  },
+  {
+   "beat": 1,
+   "word": "come",
+   "start": 26.98,
+   "end": 27.22
+  },
+  {
+   "beat": 1,
+   "word": "up",
+   "start": 27.3,
+   "end": 27.3
+  },
+  {
+   "beat": 1,
+   "word": "for",
+   "start": 27.3,
+   "end": 27.54
+  },
+  {
+   "beat": 1,
+   "word": "air",
+   "start": 27.54,
+   "end": 27.7
+  },
+  {
+   "beat": 1,
+   "word": "again.",
+   "start": 27.7,
+   "end": 28.1
+  },
+  {
+   "beat": 1,
+   "word": "It",
+   "start": 28.724,
+   "end": 28.9
+  },
+  {
+   "beat": 1,
+   "word": "sounds",
+   "start": 28.9,
+   "end": 29.14
+  },
+  {
+   "beat": 1,
+   "word": "like",
+   "start": 29.14,
+   "end": 29.3
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 29.3,
+   "end": 29.54
+  },
+  {
+   "beat": 1,
+   "word": "ultimate",
+   "start": 29.54,
+   "end": 29.94
+  },
+  {
+   "beat": 1,
+   "word": "superpower.",
+   "start": 29.94,
+   "end": 30.74
+  },
+  {
+   "beat": 1,
+   "word": "Except",
+   "start": 31.375,
+   "end": 31.94
+  },
+  {
+   "beat": 1,
+   "word": "there",
+   "start": 31.94,
+   "end": 32.1
+  },
+  {
+   "beat": 1,
+   "word": "is",
+   "start": 32.1,
+   "end": 32.18
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 32.26,
+   "end": 32.26
+  },
+  {
+   "beat": 1,
+   "word": "catch.",
+   "start": 32.26,
+   "end": 32.82
+  },
+  {
+   "beat": 1,
+   "word": "Being",
+   "start": 33.454,
+   "end": 33.7
+  },
+  {
+   "beat": 1,
+   "word": "able",
+   "start": 33.7,
+   "end": 33.86
+  },
+  {
+   "beat": 1,
+   "word": "to",
+   "start": 33.86,
+   "end": 34.02
+  },
+  {
+   "beat": 1,
+   "word": "breathe",
+   "start": 34.02,
+   "end": 34.34
+  },
+  {
+   "beat": 1,
+   "word": "water",
+   "start": 34.34,
+   "end": 34.82
+  },
+  {
+   "beat": 1,
+   "word": "doesn't",
+   "start": 34.82,
+   "end": 35.06
+  },
+  {
+   "beat": 1,
+   "word": "mean",
+   "start": 35.06,
+   "end": 35.3
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 35.3,
+   "end": 35.46
+  },
+  {
+   "beat": 1,
+   "word": "human",
+   "start": 35.46,
+   "end": 35.78
+  },
+  {
+   "beat": 1,
+   "word": "body",
+   "start": 35.78,
+   "end": 36.1
+  },
+  {
+   "beat": 1,
+   "word": "can",
+   "start": 36.1,
+   "end": 36.26
+  },
+  {
+   "beat": 1,
+   "word": "actually",
+   "start": 36.26,
+   "end": 36.66
+  },
+  {
+   "beat": 1,
+   "word": "survive",
+   "start": 36.66,
+   "end": 37.14
+  },
+  {
+   "beat": 1,
+   "word": "in",
+   "start": 37.22,
+   "end": 37.22
+  },
+  {
+   "beat": 1,
+   "word": "it.",
+   "start": 37.22,
+   "end": 37.38
+  },
+  {
+   "beat": 1,
+   "word": "Even",
+   "start": 38.057,
+   "end": 38.34
+  },
+  {
+   "beat": 1,
+   "word": "with",
+   "start": 38.34,
+   "end": 38.5
+  },
+  {
+   "beat": 1,
+   "word": "working",
+   "start": 38.5,
+   "end": 38.98
+  },
+  {
+   "beat": 1,
+   "word": "gills,",
+   "start": 38.98,
+   "end": 39.38
+  },
+  {
+   "beat": 1,
+   "word": "real",
+   "start": 39.62,
+   "end": 40.02
+  },
+  {
+   "beat": 1,
+   "word": "physics",
+   "start": 40.02,
+   "end": 40.5
+  },
+  {
+   "beat": 1,
+   "word": "turns",
+   "start": 40.5,
+   "end": 40.82
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 40.82,
+   "end": 40.98
+  },
+  {
+   "beat": 1,
+   "word": "dream",
+   "start": 40.98,
+   "end": 41.38
+  },
+  {
+   "beat": 1,
+   "word": "ocean",
+   "start": 41.38,
+   "end": 41.78
+  },
+  {
+   "beat": 1,
+   "word": "life",
+   "start": 41.78,
+   "end": 42.1
+  },
+  {
+   "beat": 1,
+   "word": "into",
+   "start": 42.1,
+   "end": 42.34
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 42.34,
+   "end": 42.42
+  },
+  {
+   "beat": 1,
+   "word": "medical",
+   "start": 42.42,
+   "end": 42.82
+  },
+  {
+   "beat": 1,
+   "word": "emergency",
+   "start": 42.82,
+   "end": 43.54
+  },
+  {
+   "beat": 1,
+   "word": "in",
+   "start": 43.62,
+   "end": 43.62
+  },
+  {
+   "beat": 1,
+   "word": "less",
+   "start": 43.62,
+   "end": 43.86
+  },
+  {
+   "beat": 1,
+   "word": "than",
+   "start": 43.86,
+   "end": 44.1
+  },
+  {
+   "beat": 1,
+   "word": "three",
+   "start": 44.1,
+   "end": 44.42
+  },
+  {
+   "beat": 1,
+   "word": "hours.",
+   "start": 44.42,
+   "end": 44.9
+  },
+  {
+   "beat": 1,
+   "word": "Let's",
+   "start": 45.297,
+   "end": 45.62
+  },
+  {
+   "beat": 1,
+   "word": "dive",
+   "start": 45.62,
+   "end": 45.94
+  },
+  {
+   "beat": 1,
+   "word": "in",
+   "start": 45.94,
+   "end": 46.18
+  },
+  {
+   "beat": 1,
+   "word": "and",
+   "start": 46.18,
+   "end": 46.26
+  },
+  {
+   "beat": 1,
+   "word": "watch",
+   "start": 46.26,
+   "end": 46.58
+  },
+  {
+   "beat": 1,
+   "word": "what",
+   "start": 46.58,
+   "end": 46.74
+  },
+  {
+   "beat": 1,
+   "word": "actually",
+   "start": 46.808,
+   "end": 47.3
+  },
+  {
+   "beat": 1,
+   "word": "happens",
+   "start": 47.3,
+   "end": 47.78
+  },
+  {
+   "beat": 1,
+   "word": "to",
+   "start": 47.86,
+   "end": 47.86
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 47.86,
+   "end": 48.02
+  },
+  {
+   "beat": 1,
+   "word": "body,",
+   "start": 48.02,
+   "end": 48.5
+  },
+  {
+   "beat": 1,
+   "word": "minute",
+   "start": 48.58,
+   "end": 48.98
+  },
+  {
+   "beat": 1,
+   "word": "by",
+   "start": 49.06,
+   "end": 49.14
+  },
+  {
+   "beat": 1,
+   "word": "minute.",
+   "start": 49.14,
+   "end": 49.54
+  },
+  {
+   "beat": 2,
+   "word": "Within",
+   "start": 51.279,
+   "end": 51.52
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 51.52,
+   "end": 51.6
+  },
+  {
+   "beat": 2,
+   "word": "first",
+   "start": 51.6,
+   "end": 52.0
+  },
+  {
+   "beat": 2,
+   "word": "five",
+   "start": 52.0,
+   "end": 52.32
+  },
+  {
+   "beat": 2,
+   "word": "minutes,",
+   "start": 52.32,
+   "end": 52.88
+  },
+  {
+   "beat": 2,
+   "word": "you",
+   "start": 53.019,
+   "end": 53.12
+  },
+  {
+   "beat": 2,
+   "word": "notice",
+   "start": 53.12,
+   "end": 53.52
+  },
+  {
+   "beat": 2,
+   "word": "something",
+   "start": 53.52,
+   "end": 53.84
+  },
+  {
+   "beat": 2,
+   "word": "exhausting.",
+   "start": 53.84,
+   "end": 54.72
+  },
+  {
+   "beat": 2,
+   "word": "You",
+   "start": 55.102,
+   "end": 55.28
+  },
+  {
+   "beat": 2,
+   "word": "are",
+   "start": 55.28,
+   "end": 55.36
+  },
+  {
+   "beat": 2,
+   "word": "breathing",
+   "start": 55.36,
+   "end": 55.76
+  },
+  {
+   "beat": 2,
+   "word": "as",
+   "start": 55.76,
+   "end": 55.92
+  },
+  {
+   "beat": 2,
+   "word": "hard",
+   "start": 55.92,
+   "end": 56.32
+  },
+  {
+   "beat": 2,
+   "word": "as",
+   "start": 56.32,
+   "end": 56.48
+  },
+  {
+   "beat": 2,
+   "word": "you",
+   "start": 56.48,
+   "end": 56.56
+  },
+  {
+   "beat": 2,
+   "word": "can,",
+   "start": 56.56,
+   "end": 57.04
+  },
+  {
+   "beat": 2,
+   "word": "and",
+   "start": 57.591,
+   "end": 57.68
+  },
+  {
+   "beat": 2,
+   "word": "you",
+   "start": 57.68,
+   "end": 57.76
+  },
+  {
+   "beat": 2,
+   "word": "still",
+   "start": 57.76,
+   "end": 58.08
+  },
+  {
+   "beat": 2,
+   "word": "feel",
+   "start": 58.08,
+   "end": 58.32
+  },
+  {
+   "beat": 2,
+   "word": "like",
+   "start": 58.32,
+   "end": 58.48
+  },
+  {
+   "beat": 2,
+   "word": "you",
+   "start": 58.56,
+   "end": 58.56
+  },
+  {
+   "beat": 2,
+   "word": "just",
+   "start": 58.56,
+   "end": 58.8
+  },
+  {
+   "beat": 2,
+   "word": "sprinted",
+   "start": 58.8,
+   "end": 59.2
+  },
+  {
+   "beat": 2,
+   "word": "up",
+   "start": 59.2,
+   "end": 59.44
+  },
+  {
+   "beat": 2,
+   "word": "ten",
+   "start": 59.44,
+   "end": 59.68
+  },
+  {
+   "beat": 2,
+   "word": "flights",
+   "start": 59.68,
+   "end": 60.08
+  },
+  {
+   "beat": 2,
+   "word": "of",
+   "start": 60.16,
+   "end": 60.16
+  },
+  {
+   "beat": 2,
+   "word": "stairs.",
+   "start": 60.16,
+   "end": 60.8
+  },
+  {
+   "beat": 2,
+   "word": "Here's",
+   "start": 61.261,
+   "end": 61.52
+  },
+  {
+   "beat": 2,
+   "word": "why.",
+   "start": 61.52,
+   "end": 61.84
+  },
+  {
+   "beat": 2,
+   "word": "Air",
+   "start": 62.237,
+   "end": 62.56
+  },
+  {
+   "beat": 2,
+   "word": "is",
+   "start": 62.56,
+   "end": 62.72
+  },
+  {
+   "beat": 2,
+   "word": "packed",
+   "start": 62.721,
+   "end": 63.2
+  },
+  {
+   "beat": 2,
+   "word": "with",
+   "start": 63.2,
+   "end": 63.28
+  },
+  {
+   "beat": 2,
+   "word": "oxygen.",
+   "start": 63.28,
+   "end": 63.92
+  },
+  {
+   "beat": 2,
+   "word": "Every",
+   "start": 64.317,
+   "end": 64.64
+  },
+  {
+   "beat": 2,
+   "word": "liter",
+   "start": 64.64,
+   "end": 65.04
+  },
+  {
+   "beat": 2,
+   "word": "of",
+   "start": 65.04,
+   "end": 65.12
+  },
+  {
+   "beat": 2,
+   "word": "normal",
+   "start": 65.12,
+   "end": 65.52
+  },
+  {
+   "beat": 2,
+   "word": "air",
+   "start": 65.52,
+   "end": 65.84
+  },
+  {
+   "beat": 2,
+   "word": "holds",
+   "start": 65.84,
+   "end": 66.16
+  },
+  {
+   "beat": 2,
+   "word": "about",
+   "start": 66.16,
+   "end": 66.4
+  },
+  {
+   "beat": 2,
+   "word": "two",
+   "start": 66.4,
+   "end": 66.72
+  },
+  {
+   "beat": 2,
+   "word": "hundred",
+   "start": 66.72,
+   "end": 66.96
+  },
+  {
+   "beat": 2,
+   "word": "ten",
+   "start": 66.96,
+   "end": 67.28
+  },
+  {
+   "beat": 2,
+   "word": "milliliters",
+   "start": 67.28,
+   "end": 67.92
+  },
+  {
+   "beat": 2,
+   "word": "of",
+   "start": 68.0,
+   "end": 68.0
+  },
+  {
+   "beat": 2,
+   "word": "oxygen.",
+   "start": 68.0,
+   "end": 68.56
+  },
+  {
+   "beat": 2,
+   "word": "Seawater?",
+   "start": 68.801,
+   "end": 69.44
+  },
+  {
+   "beat": 2,
+   "word": "Roughly",
+   "start": 69.919,
+   "end": 70.4
+  },
+  {
+   "beat": 2,
+   "word": "six",
+   "start": 70.4,
+   "end": 70.72
+  },
+  {
+   "beat": 2,
+   "word": "to",
+   "start": 70.72,
+   "end": 70.8
+  },
+  {
+   "beat": 2,
+   "word": "seven",
+   "start": 70.8,
+   "end": 71.2
+  },
+  {
+   "beat": 2,
+   "word": "milliliters",
+   "start": 71.2,
+   "end": 71.76
+  },
+  {
+   "beat": 2,
+   "word": "per",
+   "start": 71.76,
+   "end": 71.92
+  },
+  {
+   "beat": 2,
+   "word": "liter.",
+   "start": 71.92,
+   "end": 72.32
+  },
+  {
+   "beat": 2,
+   "word": "That",
+   "start": 72.623,
+   "end": 72.8
+  },
+  {
+   "beat": 2,
+   "word": "means",
+   "start": 72.8,
+   "end": 73.12
+  },
+  {
+   "beat": 2,
+   "word": "water",
+   "start": 73.12,
+   "end": 73.52
+  },
+  {
+   "beat": 2,
+   "word": "holds",
+   "start": 73.52,
+   "end": 73.92
+  },
+  {
+   "beat": 2,
+   "word": "about",
+   "start": 73.92,
+   "end": 74.24
+  },
+  {
+   "beat": 2,
+   "word": "thirty",
+   "start": 74.24,
+   "end": 74.72
+  },
+  {
+   "beat": 2,
+   "word": "times",
+   "start": 74.72,
+   "end": 75.2
+  },
+  {
+   "beat": 2,
+   "word": "less",
+   "start": 75.2,
+   "end": 75.52
+  },
+  {
+   "beat": 2,
+   "word": "oxygen",
+   "start": 75.52,
+   "end": 76.0
+  },
+  {
+   "beat": 2,
+   "word": "than",
+   "start": 76.0,
+   "end": 76.16
+  },
+  {
+   "beat": 2,
+   "word": "air.",
+   "start": 76.16,
+   "end": 76.48
+  },
+  {
+   "beat": 2,
+   "word": "Now",
+   "start": 77.001,
+   "end": 77.36
+  },
+  {
+   "beat": 2,
+   "word": "add",
+   "start": 77.36,
+   "end": 77.52
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 77.6,
+   "end": 77.6
+  },
+  {
+   "beat": 2,
+   "word": "second",
+   "start": 77.6,
+   "end": 77.92
+  },
+  {
+   "beat": 2,
+   "word": "problem:",
+   "start": 77.92,
+   "end": 78.4
+  },
+  {
+   "beat": 2,
+   "word": "water",
+   "start": 78.658,
+   "end": 79.28
+  },
+  {
+   "beat": 2,
+   "word": "is",
+   "start": 79.28,
+   "end": 79.44
+  },
+  {
+   "beat": 2,
+   "word": "roughly",
+   "start": 79.44,
+   "end": 80.0
+  },
+  {
+   "beat": 2,
+   "word": "eight",
+   "start": 80.0,
+   "end": 80.32
+  },
+  {
+   "beat": 2,
+   "word": "hundred",
+   "start": 80.32,
+   "end": 80.8
+  },
+  {
+   "beat": 2,
+   "word": "times",
+   "start": 80.8,
+   "end": 81.28
+  },
+  {
+   "beat": 2,
+   "word": "denser",
+   "start": 81.28,
+   "end": 81.76
+  },
+  {
+   "beat": 2,
+   "word": "than",
+   "start": 81.76,
+   "end": 81.92
+  },
+  {
+   "beat": 2,
+   "word": "air.",
+   "start": 81.92,
+   "end": 82.16
+  },
+  {
+   "beat": 2,
+   "word": "Pulling",
+   "start": 82.61,
+   "end": 82.88
+  },
+  {
+   "beat": 2,
+   "word": "air",
+   "start": 82.88,
+   "end": 83.12
+  },
+  {
+   "beat": 2,
+   "word": "into",
+   "start": 83.12,
+   "end": 83.36
+  },
+  {
+   "beat": 2,
+   "word": "your",
+   "start": 83.36,
+   "end": 83.44
+  },
+  {
+   "beat": 2,
+   "word": "chest",
+   "start": 83.44,
+   "end": 83.84
+  },
+  {
+   "beat": 2,
+   "word": "takes",
+   "start": 83.84,
+   "end": 84.08
+  },
+  {
+   "beat": 2,
+   "word": "almost",
+   "start": 84.08,
+   "end": 84.48
+  },
+  {
+   "beat": 2,
+   "word": "no",
+   "start": 84.48,
+   "end": 84.72
+  },
+  {
+   "beat": 2,
+   "word": "effort.",
+   "start": 84.72,
+   "end": 85.2
+  },
+  {
+   "beat": 2,
+   "word": "Pumping",
+   "start": 85.6,
+   "end": 86.08
+  },
+  {
+   "beat": 2,
+   "word": "heavy,",
+   "start": 86.08,
+   "end": 86.72
+  },
+  {
+   "beat": 2,
+   "word": "syrupy",
+   "start": 86.8,
+   "end": 87.44
+  },
+  {
+   "beat": 2,
+   "word": "water",
+   "start": 87.44,
+   "end": 87.84
+  },
+  {
+   "beat": 2,
+   "word": "across",
+   "start": 87.84,
+   "end": 88.24
+  },
+  {
+   "beat": 2,
+   "word": "gills",
+   "start": 88.24,
+   "end": 88.72
+  },
+  {
+   "beat": 2,
+   "word": "takes",
+   "start": 88.72,
+   "end": 89.04
+  },
+  {
+   "beat": 2,
+   "word": "massive",
+   "start": 89.04,
+   "end": 89.68
+  },
+  {
+   "beat": 2,
+   "word": "muscle",
+   "start": 89.68,
+   "end": 90.0
+  },
+  {
+   "beat": 2,
+   "word": "power.",
+   "start": 90.0,
+   "end": 90.4
+  },
+  {
+   "beat": 2,
+   "word": "To",
+   "start": 90.703,
+   "end": 90.8
+  },
+  {
+   "beat": 2,
+   "word": "get",
+   "start": 90.8,
+   "end": 91.04
+  },
+  {
+   "beat": 2,
+   "word": "enough",
+   "start": 91.04,
+   "end": 91.2
+  },
+  {
+   "beat": 2,
+   "word": "oxygen",
+   "start": 91.2,
+   "end": 91.76
+  },
+  {
+   "beat": 2,
+   "word": "just",
+   "start": 91.76,
+   "end": 92.08
+  },
+  {
+   "beat": 2,
+   "word": "to",
+   "start": 92.08,
+   "end": 92.16
+  },
+  {
+   "beat": 2,
+   "word": "keep",
+   "start": 92.16,
+   "end": 92.4
+  },
+  {
+   "beat": 2,
+   "word": "your",
+   "start": 92.4,
+   "end": 92.56
+  },
+  {
+   "beat": 2,
+   "word": "warm-blooded",
+   "start": 92.56,
+   "end": 93.44
+  },
+  {
+   "beat": 2,
+   "word": "human",
+   "start": 93.44,
+   "end": 93.84
+  },
+  {
+   "beat": 2,
+   "word": "brain",
+   "start": 93.84,
+   "end": 94.08
+  },
+  {
+   "beat": 2,
+   "word": "awake,",
+   "start": 94.08,
+   "end": 94.64
+  },
+  {
+   "beat": 2,
+   "word": "your",
+   "start": 94.956,
+   "end": 95.2
+  },
+  {
+   "beat": 2,
+   "word": "body",
+   "start": 95.2,
+   "end": 95.44
+  },
+  {
+   "beat": 2,
+   "word": "would",
+   "start": 95.44,
+   "end": 95.6
+  },
+  {
+   "beat": 2,
+   "word": "have",
+   "start": 95.6,
+   "end": 95.76
+  },
+  {
+   "beat": 2,
+   "word": "to",
+   "start": 95.76,
+   "end": 95.84
+  },
+  {
+   "beat": 2,
+   "word": "pump",
+   "start": 95.84,
+   "end": 96.16
+  },
+  {
+   "beat": 2,
+   "word": "nearly",
+   "start": 96.16,
+   "end": 96.4
+  },
+  {
+   "beat": 2,
+   "word": "fifty",
+   "start": 96.4,
+   "end": 96.96
+  },
+  {
+   "beat": 2,
+   "word": "gallons",
+   "start": 96.96,
+   "end": 97.44
+  },
+  {
+   "beat": 2,
+   "word": "of",
+   "start": 97.44,
+   "end": 97.52
+  },
+  {
+   "beat": 2,
+   "word": "water",
+   "start": 97.52,
+   "end": 98.0
+  },
+  {
+   "beat": 2,
+   "word": "every",
+   "start": 98.001,
+   "end": 98.4
+  },
+  {
+   "beat": 2,
+   "word": "single",
+   "start": 98.4,
+   "end": 98.8
+  },
+  {
+   "beat": 2,
+   "word": "minute.",
+   "start": 98.8,
+   "end": 99.28
+  },
+  {
+   "beat": 2,
+   "word": "That's",
+   "start": 99.757,
+   "end": 99.92
+  },
+  {
+   "beat": 2,
+   "word": "like",
+   "start": 99.92,
+   "end": 100.08
+  },
+  {
+   "beat": 2,
+   "word": "filling",
+   "start": 100.08,
+   "end": 100.32
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 100.32,
+   "end": 100.4
+  },
+  {
+   "beat": 2,
+   "word": "whole",
+   "start": 100.4,
+   "end": 100.72
+  },
+  {
+   "beat": 2,
+   "word": "bathtub",
+   "start": 100.72,
+   "end": 101.36
+  },
+  {
+   "beat": 2,
+   "word": "every",
+   "start": 101.36,
+   "end": 101.6
+  },
+  {
+   "beat": 2,
+   "word": "sixty",
+   "start": 101.6,
+   "end": 102.0
+  },
+  {
+   "beat": 2,
+   "word": "seconds,",
+   "start": 102.0,
+   "end": 102.64
+  },
+  {
+   "beat": 2,
+   "word": "using",
+   "start": 102.8,
+   "end": 103.2
+  },
+  {
+   "beat": 2,
+   "word": "nothing",
+   "start": 103.2,
+   "end": 103.6
+  },
+  {
+   "beat": 2,
+   "word": "but",
+   "start": 103.6,
+   "end": 103.68
+  },
+  {
+   "beat": 2,
+   "word": "your",
+   "start": 103.68,
+   "end": 103.84
+  },
+  {
+   "beat": 2,
+   "word": "chest",
+   "start": 103.84,
+   "end": 104.16
+  },
+  {
+   "beat": 2,
+   "word": "muscles.",
+   "start": 104.16,
+   "end": 104.64
+  },
+  {
+   "beat": 2,
+   "word": "Fish",
+   "start": 105.224,
+   "end": 105.6
+  },
+  {
+   "beat": 2,
+   "word": "pull",
+   "start": 105.6,
+   "end": 105.76
+  },
+  {
+   "beat": 2,
+   "word": "this",
+   "start": 105.76,
+   "end": 106.0
+  },
+  {
+   "beat": 2,
+   "word": "off",
+   "start": 106.0,
+   "end": 106.24
+  },
+  {
+   "beat": 2,
+   "word": "because",
+   "start": 106.289,
+   "end": 106.72
+  },
+  {
+   "beat": 2,
+   "word": "they",
+   "start": 106.8,
+   "end": 106.8
+  },
+  {
+   "beat": 2,
+   "word": "are",
+   "start": 106.8,
+   "end": 106.88
+  },
+  {
+   "beat": 2,
+   "word": "cold-blooded",
+   "start": 106.915,
+   "end": 107.76
+  },
+  {
+   "beat": 2,
+   "word": "and",
+   "start": 108.067,
+   "end": 108.32
+  },
+  {
+   "beat": 2,
+   "word": "burn",
+   "start": 108.32,
+   "end": 108.56
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 108.56,
+   "end": 108.64
+  },
+  {
+   "beat": 2,
+   "word": "tiny",
+   "start": 108.64,
+   "end": 109.04
+  },
+  {
+   "beat": 2,
+   "word": "fraction",
+   "start": 109.04,
+   "end": 109.52
+  },
+  {
+   "beat": 2,
+   "word": "of",
+   "start": 109.52,
+   "end": 109.68
+  },
+  {
+   "beat": 2,
+   "word": "our",
+   "start": 109.68,
+   "end": 109.76
+  },
+  {
+   "beat": 2,
+   "word": "energy.",
+   "start": 109.76,
+   "end": 110.24
+  },
+  {
+   "beat": 2,
+   "word": "A",
+   "start": 110.795,
+   "end": 110.88
+  },
+  {
+   "beat": 2,
+   "word": "human",
+   "start": 110.88,
+   "end": 111.28
+  },
+  {
+   "beat": 2,
+   "word": "brain",
+   "start": 111.28,
+   "end": 111.6
+  },
+  {
+   "beat": 2,
+   "word": "alone",
+   "start": 111.6,
+   "end": 112.08
+  },
+  {
+   "beat": 2,
+   "word": "burns",
+   "start": 112.08,
+   "end": 112.48
+  },
+  {
+   "beat": 2,
+   "word": "twenty",
+   "start": 112.48,
+   "end": 112.88
+  },
+  {
+   "beat": 2,
+   "word": "percent",
+   "start": 112.88,
+   "end": 113.28
+  },
+  {
+   "beat": 2,
+   "word": "of",
+   "start": 113.28,
+   "end": 113.36
+  },
+  {
+   "beat": 2,
+   "word": "your",
+   "start": 113.36,
+   "end": 113.52
+  },
+  {
+   "beat": 2,
+   "word": "calories.",
+   "start": 113.52,
+   "end": 114.16
+  },
+  {
+   "beat": 2,
+   "word": "Even",
+   "start": 114.556,
+   "end": 114.88
+  },
+  {
+   "beat": 2,
+   "word": "sitting",
+   "start": 114.88,
+   "end": 115.28
+  },
+  {
+   "beat": 2,
+   "word": "completely",
+   "start": 115.28,
+   "end": 116.0
+  },
+  {
+   "beat": 2,
+   "word": "still",
+   "start": 116.0,
+   "end": 116.32
+  },
+  {
+   "beat": 2,
+   "word": "on",
+   "start": 116.32,
+   "end": 116.4
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 116.4,
+   "end": 116.56
+  },
+  {
+   "beat": 2,
+   "word": "ocean",
+   "start": 116.56,
+   "end": 116.88
+  },
+  {
+   "beat": 2,
+   "word": "floor,",
+   "start": 116.88,
+   "end": 117.36
+  },
+  {
+   "beat": 2,
+   "word": "breathing",
+   "start": 117.758,
+   "end": 118.16
+  },
+  {
+   "beat": 2,
+   "word": "water",
+   "start": 118.16,
+   "end": 118.56
+  },
+  {
+   "beat": 2,
+   "word": "would",
+   "start": 118.56,
+   "end": 118.72
+  },
+  {
+   "beat": 2,
+   "word": "feel",
+   "start": 118.72,
+   "end": 118.96
+  },
+  {
+   "beat": 2,
+   "word": "like",
+   "start": 118.96,
+   "end": 119.12
+  },
+  {
+   "beat": 2,
+   "word": "running",
+   "start": 119.12,
+   "end": 119.44
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 119.44,
+   "end": 119.52
+  },
+  {
+   "beat": 2,
+   "word": "marathon",
+   "start": 119.52,
+   "end": 120.08
+  },
+  {
+   "beat": 2,
+   "word": "that",
+   "start": 120.08,
+   "end": 120.24
+  },
+  {
+   "beat": 2,
+   "word": "never",
+   "start": 120.24,
+   "end": 120.56
+  },
+  {
+   "beat": 2,
+   "word": "ends.",
+   "start": 120.56,
+   "end": 121.12
+  },
+  {
+   "beat": 3,
+   "word": "Even",
+   "start": 122.86,
+   "end": 123.18
+  },
+  {
+   "beat": 3,
+   "word": "if",
+   "start": 123.18,
+   "end": 123.26
+  },
+  {
+   "beat": 3,
+   "word": "we",
+   "start": 123.26,
+   "end": 123.34
+  },
+  {
+   "beat": 3,
+   "word": "give",
+   "start": 123.34,
+   "end": 123.58
+  },
+  {
+   "beat": 3,
+   "word": "you",
+   "start": 123.58,
+   "end": 123.74
+  },
+  {
+   "beat": 3,
+   "word": "superhuman",
+   "start": 123.74,
+   "end": 124.54
+  },
+  {
+   "beat": 3,
+   "word": "gills",
+   "start": 124.54,
+   "end": 125.02
+  },
+  {
+   "beat": 3,
+   "word": "that",
+   "start": 125.02,
+   "end": 125.18
+  },
+  {
+   "beat": 3,
+   "word": "pull",
+   "start": 125.18,
+   "end": 125.42
+  },
+  {
+   "beat": 3,
+   "word": "oxygen",
+   "start": 125.42,
+   "end": 125.98
+  },
+  {
+   "beat": 3,
+   "word": "effortlessly,",
+   "start": 125.98,
+   "end": 126.86
+  },
+  {
+   "beat": 3,
+   "word": "trap",
+   "start": 126.946,
+   "end": 127.26
+  },
+  {
+   "beat": 3,
+   "word": "number",
+   "start": 127.26,
+   "end": 127.5
+  },
+  {
+   "beat": 3,
+   "word": "two",
+   "start": 127.5,
+   "end": 127.82
+  },
+  {
+   "beat": 3,
+   "word": "hits",
+   "start": 127.82,
+   "end": 128.14
+  },
+  {
+   "beat": 3,
+   "word": "within",
+   "start": 128.14,
+   "end": 128.38
+  },
+  {
+   "beat": 3,
+   "word": "an",
+   "start": 128.46,
+   "end": 128.46
+  },
+  {
+   "beat": 3,
+   "word": "hour.",
+   "start": 128.46,
+   "end": 128.86
+  },
+  {
+   "beat": 3,
+   "word": "You",
+   "start": 129.416,
+   "end": 129.5
+  },
+  {
+   "beat": 3,
+   "word": "start",
+   "start": 129.5,
+   "end": 129.82
+  },
+  {
+   "beat": 3,
+   "word": "shivering",
+   "start": 129.82,
+   "end": 130.46
+  },
+  {
+   "beat": 3,
+   "word": "uncontrollably\u2014even",
+   "start": 130.46,
+   "end": 132.06
+  },
+  {
+   "beat": 3,
+   "word": "in",
+   "start": 132.06,
+   "end": 132.22
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 132.22,
+   "end": 132.3
+  },
+  {
+   "beat": 3,
+   "word": "sunny,",
+   "start": 132.3,
+   "end": 132.94
+  },
+  {
+   "beat": 3,
+   "word": "seventy-five",
+   "start": 133.1,
+   "end": 133.82
+  },
+  {
+   "beat": 3,
+   "word": "degree",
+   "start": 133.82,
+   "end": 134.14
+  },
+  {
+   "beat": 3,
+   "word": "tropical",
+   "start": 134.14,
+   "end": 134.62
+  },
+  {
+   "beat": 3,
+   "word": "ocean.",
+   "start": 134.62,
+   "end": 135.02
+  },
+  {
+   "beat": 3,
+   "word": "Wait.",
+   "start": 135.474,
+   "end": 135.82
+  },
+  {
+   "beat": 3,
+   "word": "Seventy-five",
+   "start": 136.349,
+   "end": 136.94
+  },
+  {
+   "beat": 3,
+   "word": "degrees",
+   "start": 136.94,
+   "end": 137.42
+  },
+  {
+   "beat": 3,
+   "word": "feels",
+   "start": 137.42,
+   "end": 137.74
+  },
+  {
+   "beat": 3,
+   "word": "super",
+   "start": 137.74,
+   "end": 138.14
+  },
+  {
+   "beat": 3,
+   "word": "comfortable",
+   "start": 138.14,
+   "end": 138.62
+  },
+  {
+   "beat": 3,
+   "word": "on",
+   "start": 138.7,
+   "end": 138.78
+  },
+  {
+   "beat": 3,
+   "word": "land.",
+   "start": 138.78,
+   "end": 139.26
+  },
+  {
+   "beat": 3,
+   "word": "Why",
+   "start": 139.83,
+   "end": 140.06
+  },
+  {
+   "beat": 3,
+   "word": "are",
+   "start": 140.06,
+   "end": 140.14
+  },
+  {
+   "beat": 3,
+   "word": "you",
+   "start": 140.14,
+   "end": 140.22
+  },
+  {
+   "beat": 3,
+   "word": "freezing",
+   "start": 140.22,
+   "end": 140.62
+  },
+  {
+   "beat": 3,
+   "word": "underwater?",
+   "start": 140.62,
+   "end": 141.18
+  },
+  {
+   "beat": 3,
+   "word": "Because",
+   "start": 141.733,
+   "end": 142.06
+  },
+  {
+   "beat": 3,
+   "word": "water",
+   "start": 142.06,
+   "end": 142.46
+  },
+  {
+   "beat": 3,
+   "word": "steals",
+   "start": 142.46,
+   "end": 142.86
+  },
+  {
+   "beat": 3,
+   "word": "body",
+   "start": 142.86,
+   "end": 143.18
+  },
+  {
+   "beat": 3,
+   "word": "heat",
+   "start": 143.18,
+   "end": 143.5
+  },
+  {
+   "beat": 3,
+   "word": "about",
+   "start": 143.5,
+   "end": 143.82
+  },
+  {
+   "beat": 3,
+   "word": "twenty-five",
+   "start": 143.82,
+   "end": 144.62
+  },
+  {
+   "beat": 3,
+   "word": "times",
+   "start": 144.62,
+   "end": 145.02
+  },
+  {
+   "beat": 3,
+   "word": "faster",
+   "start": 145.02,
+   "end": 145.42
+  },
+  {
+   "beat": 3,
+   "word": "than",
+   "start": 145.42,
+   "end": 145.58
+  },
+  {
+   "beat": 3,
+   "word": "air.",
+   "start": 145.58,
+   "end": 145.9
+  },
+  {
+   "beat": 3,
+   "word": "On",
+   "start": 146.26,
+   "end": 146.46
+  },
+  {
+   "beat": 3,
+   "word": "land,",
+   "start": 146.46,
+   "end": 147.1
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 147.18,
+   "end": 147.26
+  },
+  {
+   "beat": 3,
+   "word": "thin",
+   "start": 147.26,
+   "end": 147.66
+  },
+  {
+   "beat": 3,
+   "word": "layer",
+   "start": 147.66,
+   "end": 148.14
+  },
+  {
+   "beat": 3,
+   "word": "of",
+   "start": 148.14,
+   "end": 148.22
+  },
+  {
+   "beat": 3,
+   "word": "warm",
+   "start": 148.22,
+   "end": 148.62
+  },
+  {
+   "beat": 3,
+   "word": "air",
+   "start": 148.62,
+   "end": 148.94
+  },
+  {
+   "beat": 3,
+   "word": "clings",
+   "start": 148.94,
+   "end": 149.42
+  },
+  {
+   "beat": 3,
+   "word": "to",
+   "start": 149.42,
+   "end": 149.58
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 149.58,
+   "end": 149.74
+  },
+  {
+   "beat": 3,
+   "word": "skin",
+   "start": 149.74,
+   "end": 150.14
+  },
+  {
+   "beat": 3,
+   "word": "like",
+   "start": 150.14,
+   "end": 150.38
+  },
+  {
+   "beat": 3,
+   "word": "an",
+   "start": 150.38,
+   "end": 150.46
+  },
+  {
+   "beat": 3,
+   "word": "invisible",
+   "start": 150.46,
+   "end": 151.02
+  },
+  {
+   "beat": 3,
+   "word": "blanket.",
+   "start": 151.02,
+   "end": 151.66
+  },
+  {
+   "beat": 3,
+   "word": "Underwater,",
+   "start": 152.132,
+   "end": 152.86
+  },
+  {
+   "beat": 3,
+   "word": "dense",
+   "start": 153.192,
+   "end": 153.66
+  },
+  {
+   "beat": 3,
+   "word": "water",
+   "start": 153.66,
+   "end": 153.98
+  },
+  {
+   "beat": 3,
+   "word": "molecules",
+   "start": 153.98,
+   "end": 154.7
+  },
+  {
+   "beat": 3,
+   "word": "constantly",
+   "start": 154.7,
+   "end": 155.34
+  },
+  {
+   "beat": 3,
+   "word": "crash",
+   "start": 155.34,
+   "end": 155.74
+  },
+  {
+   "beat": 3,
+   "word": "against",
+   "start": 155.74,
+   "end": 156.14
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 156.14,
+   "end": 156.22
+  },
+  {
+   "beat": 3,
+   "word": "skin,",
+   "start": 156.22,
+   "end": 156.78
+  },
+  {
+   "beat": 3,
+   "word": "rip",
+   "start": 157.019,
+   "end": 157.34
+  },
+  {
+   "beat": 3,
+   "word": "away",
+   "start": 157.34,
+   "end": 157.58
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 157.66,
+   "end": 157.74
+  },
+  {
+   "beat": 3,
+   "word": "body",
+   "start": 157.74,
+   "end": 158.06
+  },
+  {
+   "beat": 3,
+   "word": "heat,",
+   "start": 158.06,
+   "end": 158.38
+  },
+  {
+   "beat": 3,
+   "word": "and",
+   "start": 158.698,
+   "end": 158.86
+  },
+  {
+   "beat": 3,
+   "word": "carry",
+   "start": 158.86,
+   "end": 159.26
+  },
+  {
+   "beat": 3,
+   "word": "it",
+   "start": 159.26,
+   "end": 159.34
+  },
+  {
+   "beat": 3,
+   "word": "off",
+   "start": 159.34,
+   "end": 159.58
+  },
+  {
+   "beat": 3,
+   "word": "into",
+   "start": 159.58,
+   "end": 159.74
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 159.74,
+   "end": 159.9
+  },
+  {
+   "beat": 3,
+   "word": "ocean.",
+   "start": 159.9,
+   "end": 160.38
+  },
+  {
+   "beat": 3,
+   "word": "Your",
+   "start": 160.916,
+   "end": 161.1
+  },
+  {
+   "beat": 3,
+   "word": "body",
+   "start": 161.1,
+   "end": 161.58
+  },
+  {
+   "beat": 3,
+   "word": "is",
+   "start": 161.58,
+   "end": 161.74
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 161.74,
+   "end": 161.82
+  },
+  {
+   "beat": 3,
+   "word": "one-hundred-watt",
+   "start": 161.82,
+   "end": 162.78
+  },
+  {
+   "beat": 3,
+   "word": "furnace,",
+   "start": 162.78,
+   "end": 163.42
+  },
+  {
+   "beat": 3,
+   "word": "desperately",
+   "start": 163.801,
+   "end": 164.38
+  },
+  {
+   "beat": 3,
+   "word": "trying",
+   "start": 164.38,
+   "end": 164.7
+  },
+  {
+   "beat": 3,
+   "word": "to",
+   "start": 164.78,
+   "end": 164.78
+  },
+  {
+   "beat": 3,
+   "word": "hold",
+   "start": 164.78,
+   "end": 165.1
+  },
+  {
+   "beat": 3,
+   "word": "ninety-eight",
+   "start": 165.1,
+   "end": 165.74
+  },
+  {
+   "beat": 3,
+   "word": "point",
+   "start": 165.74,
+   "end": 165.98
+  },
+  {
+   "beat": 3,
+   "word": "six",
+   "start": 165.98,
+   "end": 166.3
+  },
+  {
+   "beat": 3,
+   "word": "degrees",
+   "start": 166.3,
+   "end": 166.7
+  },
+  {
+   "beat": 3,
+   "word": "Fahrenheit.",
+   "start": 166.7,
+   "end": 167.42
+  },
+  {
+   "beat": 3,
+   "word": "In",
+   "start": 167.801,
+   "end": 167.9
+  },
+  {
+   "beat": 3,
+   "word": "seventy-five",
+   "start": 167.9,
+   "end": 168.54
+  },
+  {
+   "beat": 3,
+   "word": "degree",
+   "start": 168.54,
+   "end": 168.86
+  },
+  {
+   "beat": 3,
+   "word": "water,",
+   "start": 168.86,
+   "end": 169.42
+  },
+  {
+   "beat": 3,
+   "word": "you",
+   "start": 169.659,
+   "end": 169.82
+  },
+  {
+   "beat": 3,
+   "word": "lose",
+   "start": 169.82,
+   "end": 170.14
+  },
+  {
+   "beat": 3,
+   "word": "heat",
+   "start": 170.14,
+   "end": 170.38
+  },
+  {
+   "beat": 3,
+   "word": "much",
+   "start": 170.381,
+   "end": 170.78
+  },
+  {
+   "beat": 3,
+   "word": "faster",
+   "start": 170.78,
+   "end": 171.18
+  },
+  {
+   "beat": 3,
+   "word": "than",
+   "start": 171.18,
+   "end": 171.34
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 171.34,
+   "end": 171.5
+  },
+  {
+   "beat": 3,
+   "word": "furnace",
+   "start": 171.5,
+   "end": 171.9
+  },
+  {
+   "beat": 3,
+   "word": "can",
+   "start": 171.9,
+   "end": 172.06
+  },
+  {
+   "beat": 3,
+   "word": "replace",
+   "start": 172.06,
+   "end": 172.46
+  },
+  {
+   "beat": 3,
+   "word": "it.",
+   "start": 172.46,
+   "end": 172.62
+  },
+  {
+   "beat": 3,
+   "word": "After",
+   "start": 172.936,
+   "end": 173.18
+  },
+  {
+   "beat": 3,
+   "word": "one",
+   "start": 173.18,
+   "end": 173.42
+  },
+  {
+   "beat": 3,
+   "word": "hour,",
+   "start": 173.42,
+   "end": 173.74
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 174.041,
+   "end": 174.22
+  },
+  {
+   "beat": 3,
+   "word": "fingers",
+   "start": 174.22,
+   "end": 174.62
+  },
+  {
+   "beat": 3,
+   "word": "go",
+   "start": 174.62,
+   "end": 174.78
+  },
+  {
+   "beat": 3,
+   "word": "numb",
+   "start": 174.78,
+   "end": 175.26
+  },
+  {
+   "beat": 3,
+   "word": "as",
+   "start": 175.26,
+   "end": 175.42
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 175.42,
+   "end": 175.58
+  },
+  {
+   "beat": 3,
+   "word": "blood",
+   "start": 175.58,
+   "end": 175.9
+  },
+  {
+   "beat": 3,
+   "word": "retreats",
+   "start": 175.9,
+   "end": 176.38
+  },
+  {
+   "beat": 3,
+   "word": "to",
+   "start": 176.38,
+   "end": 176.46
+  },
+  {
+   "beat": 3,
+   "word": "protect",
+   "start": 176.46,
+   "end": 176.86
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 176.86,
+   "end": 177.02
+  },
+  {
+   "beat": 3,
+   "word": "core.",
+   "start": 177.02,
+   "end": 177.5
+  },
+  {
+   "beat": 3,
+   "word": "After",
+   "start": 177.824,
+   "end": 178.14
+  },
+  {
+   "beat": 3,
+   "word": "two",
+   "start": 178.14,
+   "end": 178.38
+  },
+  {
+   "beat": 3,
+   "word": "hours,",
+   "start": 178.38,
+   "end": 178.86
+  },
+  {
+   "beat": 3,
+   "word": "your",
+   "start": 179.099,
+   "end": 179.34
+  },
+  {
+   "beat": 3,
+   "word": "core",
+   "start": 179.34,
+   "end": 179.66
+  },
+  {
+   "beat": 3,
+   "word": "temperature",
+   "start": 179.66,
+   "end": 180.14
+  },
+  {
+   "beat": 3,
+   "word": "drops",
+   "start": 180.14,
+   "end": 180.46
+  },
+  {
+   "beat": 3,
+   "word": "below",
+   "start": 180.46,
+   "end": 180.78
+  },
+  {
+   "beat": 3,
+   "word": "ninety-five",
+   "start": 180.78,
+   "end": 181.42
+  },
+  {
+   "beat": 3,
+   "word": "degrees.",
+   "start": 181.42,
+   "end": 182.06
+  },
+  {
+   "beat": 3,
+   "word": "Mild",
+   "start": 182.388,
+   "end": 182.94
+  },
+  {
+   "beat": 3,
+   "word": "hypothermia",
+   "start": 182.94,
+   "end": 183.66
+  },
+  {
+   "beat": 3,
+   "word": "sets",
+   "start": 183.66,
+   "end": 183.98
+  },
+  {
+   "beat": 3,
+   "word": "in.",
+   "start": 183.98,
+   "end": 184.3
+  },
+  {
+   "beat": 3,
+   "word": "Your",
+   "start": 184.698,
+   "end": 184.94
+  },
+  {
+   "beat": 3,
+   "word": "thoughts",
+   "start": 184.94,
+   "end": 185.34
+  },
+  {
+   "beat": 3,
+   "word": "slow",
+   "start": 185.34,
+   "end": 185.74
+  },
+  {
+   "beat": 3,
+   "word": "down.",
+   "start": 185.74,
+   "end": 186.22
+  },
+  {
+   "beat": 3,
+   "word": "Your",
+   "start": 186.457,
+   "end": 186.62
+  },
+  {
+   "beat": 3,
+   "word": "muscles",
+   "start": 186.62,
+   "end": 187.18
+  },
+  {
+   "beat": 3,
+   "word": "stiffen.",
+   "start": 187.18,
+   "end": 187.66
+  },
+  {
+   "beat": 3,
+   "word": "You",
+   "start": 188.182,
+   "end": 188.3
+  },
+  {
+   "beat": 3,
+   "word": "don't",
+   "start": 188.38,
+   "end": 188.46
+  },
+  {
+   "beat": 3,
+   "word": "need",
+   "start": 188.46,
+   "end": 188.7
+  },
+  {
+   "beat": 3,
+   "word": "icy",
+   "start": 188.703,
+   "end": 189.1
+  },
+  {
+   "beat": 3,
+   "word": "Arctic",
+   "start": 189.1,
+   "end": 189.58
+  },
+  {
+   "beat": 3,
+   "word": "water",
+   "start": 189.58,
+   "end": 189.9
+  },
+  {
+   "beat": 3,
+   "word": "to",
+   "start": 189.9,
+   "end": 189.98
+  },
+  {
+   "beat": 3,
+   "word": "freeze",
+   "start": 189.98,
+   "end": 190.38
+  },
+  {
+   "beat": 3,
+   "word": "to",
+   "start": 190.38,
+   "end": 190.46
+  },
+  {
+   "beat": 3,
+   "word": "death.",
+   "start": 190.46,
+   "end": 190.86
+  },
+  {
+   "beat": 3,
+   "word": "A",
+   "start": 191.167,
+   "end": 191.26
+  },
+  {
+   "beat": 3,
+   "word": "regular",
+   "start": 191.26,
+   "end": 191.66
+  },
+  {
+   "beat": 3,
+   "word": "summer",
+   "start": 191.66,
+   "end": 191.98
+  },
+  {
+   "beat": 3,
+   "word": "beach",
+   "start": 191.98,
+   "end": 192.3
+  },
+  {
+   "beat": 3,
+   "word": "will",
+   "start": 192.3,
+   "end": 192.46
+  },
+  {
+   "beat": 3,
+   "word": "do",
+   "start": 192.46,
+   "end": 192.62
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 192.62,
+   "end": 192.78
+  },
+  {
+   "beat": 3,
+   "word": "job",
+   "start": 192.78,
+   "end": 193.1
+  },
+  {
+   "beat": 3,
+   "word": "in",
+   "start": 193.1,
+   "end": 193.26
+  },
+  {
+   "beat": 3,
+   "word": "just",
+   "start": 193.26,
+   "end": 193.5
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 193.5,
+   "end": 193.58
+  },
+  {
+   "beat": 3,
+   "word": "few",
+   "start": 193.58,
+   "end": 193.82
+  },
+  {
+   "beat": 3,
+   "word": "hours.",
+   "start": 193.82,
+   "end": 194.3
+  },
+  {
+   "beat": 4,
+   "word": "Okay,",
+   "start": 195.931,
+   "end": 196.36
+  },
+  {
+   "beat": 4,
+   "word": "let's",
+   "start": 196.448,
+   "end": 196.76
+  },
+  {
+   "beat": 4,
+   "word": "say",
+   "start": 196.76,
+   "end": 196.92
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 196.92,
+   "end": 197.08
+  },
+  {
+   "beat": 4,
+   "word": "wear",
+   "start": 197.08,
+   "end": 197.24
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 197.32,
+   "end": 197.32
+  },
+  {
+   "beat": 4,
+   "word": "thick",
+   "start": 197.32,
+   "end": 197.72
+  },
+  {
+   "beat": 4,
+   "word": "wetsuit",
+   "start": 197.72,
+   "end": 198.28
+  },
+  {
+   "beat": 4,
+   "word": "to",
+   "start": 198.28,
+   "end": 198.36
+  },
+  {
+   "beat": 4,
+   "word": "stay",
+   "start": 198.36,
+   "end": 198.6
+  },
+  {
+   "beat": 4,
+   "word": "warm,",
+   "start": 198.6,
+   "end": 199.16
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 199.309,
+   "end": 199.48
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 199.48,
+   "end": 199.56
+  },
+  {
+   "beat": 4,
+   "word": "decide",
+   "start": 199.56,
+   "end": 199.96
+  },
+  {
+   "beat": 4,
+   "word": "to",
+   "start": 199.96,
+   "end": 200.04
+  },
+  {
+   "beat": 4,
+   "word": "dive",
+   "start": 200.04,
+   "end": 200.44
+  },
+  {
+   "beat": 4,
+   "word": "deeper",
+   "start": 200.44,
+   "end": 200.84
+  },
+  {
+   "beat": 4,
+   "word": "to",
+   "start": 200.84,
+   "end": 200.92
+  },
+  {
+   "beat": 4,
+   "word": "see",
+   "start": 200.92,
+   "end": 201.08
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 201.08,
+   "end": 201.16
+  },
+  {
+   "beat": 4,
+   "word": "shipwreck.",
+   "start": 201.16,
+   "end": 201.8
+  },
+  {
+   "beat": 4,
+   "word": "At",
+   "start": 202.183,
+   "end": 202.36
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 202.36,
+   "end": 202.44
+  },
+  {
+   "beat": 4,
+   "word": "surface,",
+   "start": 202.44,
+   "end": 203.08
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 203.398,
+   "end": 203.48
+  },
+  {
+   "beat": 4,
+   "word": "weight",
+   "start": 203.48,
+   "end": 203.88
+  },
+  {
+   "beat": 4,
+   "word": "of",
+   "start": 203.88,
+   "end": 204.04
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 204.04,
+   "end": 204.12
+  },
+  {
+   "beat": 4,
+   "word": "atmosphere",
+   "start": 204.12,
+   "end": 204.6
+  },
+  {
+   "beat": 4,
+   "word": "presses",
+   "start": 204.601,
+   "end": 205.08
+  },
+  {
+   "beat": 4,
+   "word": "on",
+   "start": 205.08,
+   "end": 205.24
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 205.24,
+   "end": 205.4
+  },
+  {
+   "beat": 4,
+   "word": "with",
+   "start": 205.4,
+   "end": 205.64
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 205.64,
+   "end": 205.96
+  },
+  {
+   "beat": 4,
+   "word": "atmosphere",
+   "start": 205.96,
+   "end": 206.44
+  },
+  {
+   "beat": 4,
+   "word": "of",
+   "start": 206.52,
+   "end": 206.52
+  },
+  {
+   "beat": 4,
+   "word": "pressure.",
+   "start": 206.52,
+   "end": 207.08
+  },
+  {
+   "beat": 4,
+   "word": "Every",
+   "start": 207.56,
+   "end": 207.88
+  },
+  {
+   "beat": 4,
+   "word": "thirty-three",
+   "start": 207.88,
+   "end": 208.44
+  },
+  {
+   "beat": 4,
+   "word": "feet",
+   "start": 208.44,
+   "end": 208.84
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 208.84,
+   "end": 208.92
+  },
+  {
+   "beat": 4,
+   "word": "swim",
+   "start": 208.92,
+   "end": 209.24
+  },
+  {
+   "beat": 4,
+   "word": "down",
+   "start": 209.24,
+   "end": 209.72
+  },
+  {
+   "beat": 4,
+   "word": "adds",
+   "start": 209.72,
+   "end": 209.96
+  },
+  {
+   "beat": 4,
+   "word": "another",
+   "start": 209.96,
+   "end": 210.36
+  },
+  {
+   "beat": 4,
+   "word": "full",
+   "start": 210.36,
+   "end": 210.68
+  },
+  {
+   "beat": 4,
+   "word": "atmosphere.",
+   "start": 210.68,
+   "end": 211.32
+  },
+  {
+   "beat": 4,
+   "word": "At",
+   "start": 211.8,
+   "end": 211.96
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 211.96,
+   "end": 212.12
+  },
+  {
+   "beat": 4,
+   "word": "hundred",
+   "start": 212.12,
+   "end": 212.52
+  },
+  {
+   "beat": 4,
+   "word": "feet",
+   "start": 212.52,
+   "end": 212.76
+  },
+  {
+   "beat": 4,
+   "word": "down,",
+   "start": 212.76,
+   "end": 213.24
+  },
+  {
+   "beat": 4,
+   "word": "four",
+   "start": 213.478,
+   "end": 213.96
+  },
+  {
+   "beat": 4,
+   "word": "times",
+   "start": 213.96,
+   "end": 214.36
+  },
+  {
+   "beat": 4,
+   "word": "normal",
+   "start": 214.36,
+   "end": 214.76
+  },
+  {
+   "beat": 4,
+   "word": "pressure",
+   "start": 214.76,
+   "end": 215.16
+  },
+  {
+   "beat": 4,
+   "word": "is",
+   "start": 215.16,
+   "end": 215.32
+  },
+  {
+   "beat": 4,
+   "word": "squeezing",
+   "start": 215.32,
+   "end": 215.8
+  },
+  {
+   "beat": 4,
+   "word": "every",
+   "start": 215.874,
+   "end": 216.36
+  },
+  {
+   "beat": 4,
+   "word": "air",
+   "start": 216.36,
+   "end": 216.52
+  },
+  {
+   "beat": 4,
+   "word": "pocket",
+   "start": 216.52,
+   "end": 216.92
+  },
+  {
+   "beat": 4,
+   "word": "inside",
+   "start": 216.92,
+   "end": 217.32
+  },
+  {
+   "beat": 4,
+   "word": "your",
+   "start": 217.32,
+   "end": 217.48
+  },
+  {
+   "beat": 4,
+   "word": "head",
+   "start": 217.48,
+   "end": 217.8
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 217.8,
+   "end": 217.88
+  },
+  {
+   "beat": 4,
+   "word": "chest.",
+   "start": 217.88,
+   "end": 218.44
+  },
+  {
+   "beat": 4,
+   "word": "Your",
+   "start": 218.742,
+   "end": 218.92
+  },
+  {
+   "beat": 4,
+   "word": "eardrums",
+   "start": 218.92,
+   "end": 219.48
+  },
+  {
+   "beat": 4,
+   "word": "bow",
+   "start": 219.48,
+   "end": 219.88
+  },
+  {
+   "beat": 4,
+   "word": "inward",
+   "start": 219.88,
+   "end": 220.36
+  },
+  {
+   "beat": 4,
+   "word": "until",
+   "start": 220.36,
+   "end": 220.6
+  },
+  {
+   "beat": 4,
+   "word": "they",
+   "start": 220.6,
+   "end": 220.84
+  },
+  {
+   "beat": 4,
+   "word": "rupture",
+   "start": 220.84,
+   "end": 221.4
+  },
+  {
+   "beat": 4,
+   "word": "unless",
+   "start": 221.4,
+   "end": 221.72
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 221.72,
+   "end": 221.8
+  },
+  {
+   "beat": 4,
+   "word": "constantly",
+   "start": 221.802,
+   "end": 222.52
+  },
+  {
+   "beat": 4,
+   "word": "equalize",
+   "start": 222.52,
+   "end": 223.08
+  },
+  {
+   "beat": 4,
+   "word": "them.",
+   "start": 223.08,
+   "end": 223.32
+  },
+  {
+   "beat": 4,
+   "word": "Your",
+   "start": 223.776,
+   "end": 223.96
+  },
+  {
+   "beat": 4,
+   "word": "sinuses",
+   "start": 223.96,
+   "end": 224.6
+  },
+  {
+   "beat": 4,
+   "word": "ache",
+   "start": 224.656,
+   "end": 225.0
+  },
+  {
+   "beat": 4,
+   "word": "like",
+   "start": 225.0,
+   "end": 225.16
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 225.16,
+   "end": 225.24
+  },
+  {
+   "beat": 4,
+   "word": "vice",
+   "start": 225.24,
+   "end": 225.64
+  },
+  {
+   "beat": 4,
+   "word": "grip.",
+   "start": 225.64,
+   "end": 226.04
+  },
+  {
+   "beat": 4,
+   "word": "Even",
+   "start": 226.498,
+   "end": 226.76
+  },
+  {
+   "beat": 4,
+   "word": "worse,",
+   "start": 226.76,
+   "end": 227.32
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 227.545,
+   "end": 227.64
+  },
+  {
+   "beat": 4,
+   "word": "extra",
+   "start": 227.64,
+   "end": 227.96
+  },
+  {
+   "beat": 4,
+   "word": "pressure",
+   "start": 227.96,
+   "end": 228.36
+  },
+  {
+   "beat": 4,
+   "word": "forces",
+   "start": 228.36,
+   "end": 228.84
+  },
+  {
+   "beat": 4,
+   "word": "dissolved",
+   "start": 228.84,
+   "end": 229.32
+  },
+  {
+   "beat": 4,
+   "word": "nitrogen",
+   "start": 229.32,
+   "end": 229.88
+  },
+  {
+   "beat": 4,
+   "word": "straight",
+   "start": 229.88,
+   "end": 230.36
+  },
+  {
+   "beat": 4,
+   "word": "into",
+   "start": 230.36,
+   "end": 230.6
+  },
+  {
+   "beat": 4,
+   "word": "your",
+   "start": 230.6,
+   "end": 230.68
+  },
+  {
+   "beat": 4,
+   "word": "bloodstream",
+   "start": 230.68,
+   "end": 231.32
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 231.4,
+   "end": 231.4
+  },
+  {
+   "beat": 4,
+   "word": "brain.",
+   "start": 231.4,
+   "end": 231.88
+  },
+  {
+   "beat": 4,
+   "word": "Divers",
+   "start": 232.535,
+   "end": 233.0
+  },
+  {
+   "beat": 4,
+   "word": "call",
+   "start": 233.0,
+   "end": 233.24
+  },
+  {
+   "beat": 4,
+   "word": "this",
+   "start": 233.24,
+   "end": 233.48
+  },
+  {
+   "beat": 4,
+   "word": "nitrogen",
+   "start": 233.48,
+   "end": 234.04
+  },
+  {
+   "beat": 4,
+   "word": "narcosis\u2014it",
+   "start": 234.04,
+   "end": 235.4
+  },
+  {
+   "beat": 4,
+   "word": "hits",
+   "start": 235.4,
+   "end": 235.56
+  },
+  {
+   "beat": 4,
+   "word": "like",
+   "start": 235.56,
+   "end": 235.8
+  },
+  {
+   "beat": 4,
+   "word": "drinking",
+   "start": 235.8,
+   "end": 236.2
+  },
+  {
+   "beat": 4,
+   "word": "three",
+   "start": 236.2,
+   "end": 236.52
+  },
+  {
+   "beat": 4,
+   "word": "strong",
+   "start": 236.52,
+   "end": 236.92
+  },
+  {
+   "beat": 4,
+   "word": "martinis",
+   "start": 236.92,
+   "end": 237.48
+  },
+  {
+   "beat": 4,
+   "word": "at",
+   "start": 237.56,
+   "end": 237.56
+  },
+  {
+   "beat": 4,
+   "word": "once.",
+   "start": 237.56,
+   "end": 238.04
+  },
+  {
+   "beat": 4,
+   "word": "Your",
+   "start": 238.593,
+   "end": 238.76
+  },
+  {
+   "beat": 4,
+   "word": "judgment",
+   "start": 238.76,
+   "end": 239.24
+  },
+  {
+   "beat": 4,
+   "word": "vanishes,",
+   "start": 239.24,
+   "end": 240.04
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 240.161,
+   "end": 240.28
+  },
+  {
+   "beat": 4,
+   "word": "feel",
+   "start": 240.28,
+   "end": 240.52
+  },
+  {
+   "beat": 4,
+   "word": "weirdly",
+   "start": 240.52,
+   "end": 241.08
+  },
+  {
+   "beat": 4,
+   "word": "euphoric,",
+   "start": 241.08,
+   "end": 241.72
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 242.067,
+   "end": 242.2
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 242.2,
+   "end": 242.28
+  },
+  {
+   "beat": 4,
+   "word": "might",
+   "start": 242.28,
+   "end": 242.44
+  },
+  {
+   "beat": 4,
+   "word": "swim",
+   "start": 242.44,
+   "end": 242.76
+  },
+  {
+   "beat": 4,
+   "word": "deeper",
+   "start": 242.76,
+   "end": 243.16
+  },
+  {
+   "beat": 4,
+   "word": "instead",
+   "start": 243.16,
+   "end": 243.48
+  },
+  {
+   "beat": 4,
+   "word": "of",
+   "start": 243.48,
+   "end": 243.56
+  },
+  {
+   "beat": 4,
+   "word": "up.",
+   "start": 243.56,
+   "end": 243.96
+  },
+  {
+   "beat": 4,
+   "word": "And",
+   "start": 244.188,
+   "end": 244.36
+  },
+  {
+   "beat": 4,
+   "word": "on",
+   "start": 244.36,
+   "end": 244.52
+  },
+  {
+   "beat": 4,
+   "word": "top",
+   "start": 244.52,
+   "end": 244.68
+  },
+  {
+   "beat": 4,
+   "word": "of",
+   "start": 244.68,
+   "end": 244.84
+  },
+  {
+   "beat": 4,
+   "word": "all",
+   "start": 244.84,
+   "end": 244.92
+  },
+  {
+   "beat": 4,
+   "word": "that,",
+   "start": 244.92,
+   "end": 245.48
+  },
+  {
+   "beat": 4,
+   "word": "look",
+   "start": 245.838,
+   "end": 246.12
+  },
+  {
+   "beat": 4,
+   "word": "around",
+   "start": 246.12,
+   "end": 246.52
+  },
+  {
+   "beat": 4,
+   "word": "you.",
+   "start": 246.52,
+   "end": 246.76
+  },
+  {
+   "beat": 4,
+   "word": "You",
+   "start": 247.412,
+   "end": 247.56
+  },
+  {
+   "beat": 4,
+   "word": "can",
+   "start": 247.56,
+   "end": 247.8
+  },
+  {
+   "beat": 4,
+   "word": "barely",
+   "start": 247.8,
+   "end": 248.2
+  },
+  {
+   "beat": 4,
+   "word": "see",
+   "start": 248.2,
+   "end": 248.52
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 248.52,
+   "end": 248.6
+  },
+  {
+   "beat": 4,
+   "word": "thing.",
+   "start": 248.6,
+   "end": 249.0
+  },
+  {
+   "beat": 4,
+   "word": "Human",
+   "start": 249.551,
+   "end": 249.96
+  },
+  {
+   "beat": 4,
+   "word": "eyes",
+   "start": 249.96,
+   "end": 250.28
+  },
+  {
+   "beat": 4,
+   "word": "are",
+   "start": 250.36,
+   "end": 250.36
+  },
+  {
+   "beat": 4,
+   "word": "curved",
+   "start": 250.36,
+   "end": 250.92
+  },
+  {
+   "beat": 4,
+   "word": "to",
+   "start": 250.92,
+   "end": 251.08
+  },
+  {
+   "beat": 4,
+   "word": "bend",
+   "start": 251.08,
+   "end": 251.48
+  },
+  {
+   "beat": 4,
+   "word": "light",
+   "start": 251.48,
+   "end": 251.8
+  },
+  {
+   "beat": 4,
+   "word": "traveling",
+   "start": 251.8,
+   "end": 252.28
+  },
+  {
+   "beat": 4,
+   "word": "through",
+   "start": 252.28,
+   "end": 252.6
+  },
+  {
+   "beat": 4,
+   "word": "air.",
+   "start": 252.6,
+   "end": 252.92
+  },
+  {
+   "beat": 4,
+   "word": "Water",
+   "start": 253.477,
+   "end": 253.96
+  },
+  {
+   "beat": 4,
+   "word": "has",
+   "start": 253.96,
+   "end": 254.12
+  },
+  {
+   "beat": 4,
+   "word": "almost",
+   "start": 254.12,
+   "end": 254.36
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 254.36,
+   "end": 254.52
+  },
+  {
+   "beat": 4,
+   "word": "exact",
+   "start": 254.52,
+   "end": 255.0
+  },
+  {
+   "beat": 4,
+   "word": "same",
+   "start": 255.0,
+   "end": 255.24
+  },
+  {
+   "beat": 4,
+   "word": "optical",
+   "start": 255.24,
+   "end": 255.72
+  },
+  {
+   "beat": 4,
+   "word": "density",
+   "start": 255.72,
+   "end": 256.12
+  },
+  {
+   "beat": 4,
+   "word": "as",
+   "start": 256.12,
+   "end": 256.28
+  },
+  {
+   "beat": 4,
+   "word": "your",
+   "start": 256.28,
+   "end": 256.44
+  },
+  {
+   "beat": 4,
+   "word": "cornea,",
+   "start": 256.44,
+   "end": 257.0
+  },
+  {
+   "beat": 4,
+   "word": "so",
+   "start": 257.314,
+   "end": 257.48
+  },
+  {
+   "beat": 4,
+   "word": "your",
+   "start": 257.48,
+   "end": 257.64
+  },
+  {
+   "beat": 4,
+   "word": "eyes",
+   "start": 257.64,
+   "end": 257.88
+  },
+  {
+   "beat": 4,
+   "word": "completely",
+   "start": 257.88,
+   "end": 258.6
+  },
+  {
+   "beat": 4,
+   "word": "lose",
+   "start": 258.6,
+   "end": 258.84
+  },
+  {
+   "beat": 4,
+   "word": "their",
+   "start": 258.84,
+   "end": 259.0
+  },
+  {
+   "beat": 4,
+   "word": "focusing",
+   "start": 259.0,
+   "end": 259.56
+  },
+  {
+   "beat": 4,
+   "word": "power.",
+   "start": 259.56,
+   "end": 259.96
+  },
+  {
+   "beat": 4,
+   "word": "Without",
+   "start": 260.59,
+   "end": 260.92
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 260.92,
+   "end": 261.0
+  },
+  {
+   "beat": 4,
+   "word": "dive",
+   "start": 261.0,
+   "end": 261.32
+  },
+  {
+   "beat": 4,
+   "word": "mask",
+   "start": 261.32,
+   "end": 261.8
+  },
+  {
+   "beat": 4,
+   "word": "trapping",
+   "start": 261.8,
+   "end": 262.12
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 262.12,
+   "end": 262.2
+  },
+  {
+   "beat": 4,
+   "word": "pocket",
+   "start": 262.2,
+   "end": 262.6
+  },
+  {
+   "beat": 4,
+   "word": "of",
+   "start": 262.68,
+   "end": 262.68
+  },
+  {
+   "beat": 4,
+   "word": "air",
+   "start": 262.68,
+   "end": 262.92
+  },
+  {
+   "beat": 4,
+   "word": "in",
+   "start": 262.92,
+   "end": 263.08
+  },
+  {
+   "beat": 4,
+   "word": "front",
+   "start": 263.08,
+   "end": 263.32
+  },
+  {
+   "beat": 4,
+   "word": "of",
+   "start": 263.32,
+   "end": 263.4
+  },
+  {
+   "beat": 4,
+   "word": "your",
+   "start": 263.48,
+   "end": 263.48
+  },
+  {
+   "beat": 4,
+   "word": "face,",
+   "start": 263.48,
+   "end": 263.96
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 264.359,
+   "end": 264.52
+  },
+  {
+   "beat": 4,
+   "word": "entire",
+   "start": 264.52,
+   "end": 265.16
+  },
+  {
+   "beat": 4,
+   "word": "underwater",
+   "start": 265.16,
+   "end": 265.72
+  },
+  {
+   "beat": 4,
+   "word": "world",
+   "start": 265.72,
+   "end": 266.28
+  },
+  {
+   "beat": 4,
+   "word": "turns",
+   "start": 266.28,
+   "end": 266.6
+  },
+  {
+   "beat": 4,
+   "word": "into",
+   "start": 266.6,
+   "end": 266.76
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 266.84,
+   "end": 266.84
+  },
+  {
+   "beat": 4,
+   "word": "smeared,",
+   "start": 266.84,
+   "end": 267.8
+  },
+  {
+   "beat": 4,
+   "word": "blurry",
+   "start": 267.888,
+   "end": 268.44
+  },
+  {
+   "beat": 4,
+   "word": "soup.",
+   "start": 268.44,
+   "end": 269.0
+  },
+  {
+   "beat": 5,
+   "word": "Suppose",
+   "start": 270.74,
+   "end": 271.14
+  },
+  {
+   "beat": 5,
+   "word": "you",
+   "start": 271.22,
+   "end": 271.22
+  },
+  {
+   "beat": 5,
+   "word": "stay",
+   "start": 271.22,
+   "end": 271.54
+  },
+  {
+   "beat": 5,
+   "word": "shallow,",
+   "start": 271.54,
+   "end": 272.26
+  },
+  {
+   "beat": 5,
+   "word": "wear",
+   "start": 272.405,
+   "end": 272.66
+  },
+  {
+   "beat": 5,
+   "word": "a",
+   "start": 272.66,
+   "end": 272.74
+  },
+  {
+   "beat": 5,
+   "word": "mask,",
+   "start": 272.74,
+   "end": 273.38
+  },
+  {
+   "beat": 5,
+   "word": "and",
+   "start": 273.46,
+   "end": 273.54
+  },
+  {
+   "beat": 5,
+   "word": "somehow",
+   "start": 273.54,
+   "end": 273.94
+  },
+  {
+   "beat": 5,
+   "word": "stay",
+   "start": 273.94,
+   "end": 274.26
+  },
+  {
+   "beat": 5,
+   "word": "warm",
+   "start": 274.26,
+   "end": 274.74
+  },
+  {
+   "beat": 5,
+   "word": "for",
+   "start": 274.74,
+   "end": 274.9
+  },
+  {
+   "beat": 5,
+   "word": "a",
+   "start": 274.9,
+   "end": 274.98
+  },
+  {
+   "beat": 5,
+   "word": "full",
+   "start": 274.98,
+   "end": 275.22
+  },
+  {
+   "beat": 5,
+   "word": "twenty-four",
+   "start": 275.22,
+   "end": 275.7
+  },
+  {
+   "beat": 5,
+   "word": "hours.",
+   "start": 275.7,
+   "end": 276.1
+  },
+  {
+   "beat": 5,
+   "word": "Now",
+   "start": 276.739,
+   "end": 276.9
+  },
+  {
+   "beat": 5,
+   "word": "your",
+   "start": 276.9,
+   "end": 277.14
+  },
+  {
+   "beat": 5,
+   "word": "own",
+   "start": 277.14,
+   "end": 277.38
+  },
+  {
+   "beat": 5,
+   "word": "skin",
+   "start": 277.38,
+   "end": 277.7
+  },
+  {
+   "beat": 5,
+   "word": "starts",
+   "start": 277.7,
+   "end": 278.1
+  },
+  {
+   "beat": 5,
+   "word": "giving",
+   "start": 278.1,
+   "end": 278.34
+  },
+  {
+   "beat": 5,
+   "word": "up.",
+   "start": 278.34,
+   "end": 278.66
+  },
+  {
+   "beat": 5,
+   "word": "You",
+   "start": 279.225,
+   "end": 279.38
+  },
+  {
+   "beat": 5,
+   "word": "know",
+   "start": 279.38,
+   "end": 279.46
+  },
+  {
+   "beat": 5,
+   "word": "how",
+   "start": 279.54,
+   "end": 279.54
+  },
+  {
+   "beat": 5,
+   "word": "your",
+   "start": 279.54,
+   "end": 279.7
+  },
+  {
+   "beat": 5,
+   "word": "fingers",
+   "start": 279.7,
+   "end": 280.18
+  },
+  {
+   "beat": 5,
+   "word": "get",
+   "start": 280.18,
+   "end": 280.34
+  },
+  {
+   "beat": 5,
+   "word": "wrinkly",
+   "start": 280.34,
+   "end": 280.9
+  },
+  {
+   "beat": 5,
+   "word": "after",
+   "start": 280.9,
+   "end": 281.14
+  },
+  {
+   "beat": 5,
+   "word": "twenty",
+   "start": 281.14,
+   "end": 281.38
+  },
+  {
+   "beat": 5,
+   "word": "minutes",
+   "start": 281.38,
+   "end": 281.7
+  },
+  {
+   "beat": 5,
+   "word": "in",
+   "start": 281.78,
+   "end": 281.78
+  },
+  {
+   "beat": 5,
+   "word": "a",
+   "start": 281.78,
+   "end": 281.86
+  },
+  {
+   "beat": 5,
+   "word": "bathtub?",
+   "start": 281.86,
+   "end": 282.42
+  },
+  {
+   "beat": 5,
+   "word": "That's",
+   "start": 282.914,
+   "end": 283.22
+  },
+  {
+   "beat": 5,
+   "word": "harmless",
+   "start": 283.22,
+   "end": 283.7
+  },
+  {
+   "beat": 5,
+   "word": "for",
+   "start": 283.7,
+   "end": 283.78
+  },
+  {
+   "beat": 5,
+   "word": "an",
+   "start": 283.78,
+   "end": 283.94
+  },
+  {
+   "beat": 5,
+   "word": "hour.",
+   "start": 283.94,
+   "end": 284.26
+  },
+  {
+   "beat": 5,
+   "word": "After",
+   "start": 284.881,
+   "end": 285.14
+  },
+  {
+   "beat": 5,
+   "word": "twenty-four",
+   "start": 285.14,
+   "end": 285.7
+  },
+  {
+   "beat": 5,
+   "word": "to",
+   "start": 285.7,
+   "end": 285.86
+  },
+  {
+   "beat": 5,
+   "word": "seventy-two",
+   "start": 285.86,
+   "end": 286.42
+  },
+  {
+   "beat": 5,
+   "word": "hours",
+   "start": 286.42,
+   "end": 286.66
+  },
+  {
+   "beat": 5,
+   "word": "underwater,",
+   "start": 286.66,
+   "end": 287.38
+  },
+  {
+   "beat": 5,
+   "word": "water",
+   "start": 287.66,
+   "end": 288.18
+  },
+  {
+   "beat": 5,
+   "word": "saturates",
+   "start": 288.18,
+   "end": 288.9
+  },
+  {
+   "beat": 5,
+   "word": "your",
+   "start": 288.9,
+   "end": 289.06
+  },
+  {
+   "beat": 5,
+   "word": "outer",
+   "start": 289.061,
+   "end": 289.38
+  },
+  {
+   "beat": 5,
+   "word": "skin",
+   "start": 289.38,
+   "end": 289.7
+  },
+  {
+   "beat": 5,
+   "word": "layer\u2014a",
+   "start": 289.7,
+   "end": 290.5
+  },
+  {
+   "beat": 5,
+   "word": "process",
+   "start": 290.5,
+   "end": 290.98
+  },
+  {
+   "beat": 5,
+   "word": "doctors",
+   "start": 290.98,
+   "end": 291.46
+  },
+  {
+   "beat": 5,
+   "word": "call",
+   "start": 291.46,
+   "end": 291.78
+  },
+  {
+   "beat": 5,
+   "word": "maceration.",
+   "start": 291.858,
+   "end": 292.74
+  },
+  {
+   "beat": 5,
+   "word": "Your",
+   "start": 292.987,
+   "end": 293.22
+  },
+  {
+   "beat": 5,
+   "word": "skin",
+   "start": 293.22,
+   "end": 293.62
+  },
+  {
+   "beat": 5,
+   "word": "swells,",
+   "start": 293.62,
+   "end": 294.42
+  },
+  {
+   "beat": 5,
+   "word": "turns",
+   "start": 294.444,
+   "end": 294.9
+  },
+  {
+   "beat": 5,
+   "word": "pale",
+   "start": 294.9,
+   "end": 295.38
+  },
+  {
+   "beat": 5,
+   "word": "and",
+   "start": 295.38,
+   "end": 295.54
+  },
+  {
+   "beat": 5,
+   "word": "rubbery,",
+   "start": 295.54,
+   "end": 296.18
+  },
+  {
+   "beat": 5,
+   "word": "and",
+   "start": 296.416,
+   "end": 296.58
+  },
+  {
+   "beat": 5,
+   "word": "loses",
+   "start": 296.58,
+   "end": 296.98
+  },
+  {
+   "beat": 5,
+   "word": "its",
+   "start": 296.98,
+   "end": 297.22
+  },
+  {
+   "beat": 5,
+   "word": "toughness.",
+   "start": 297.22,
+   "end": 297.78
+  },
+  {
+   "beat": 5,
+   "word": "Simple",
+   "start": 298.252,
+   "end": 298.66
+  },
+  {
+   "beat": 5,
+   "word": "scrapes",
+   "start": 298.66,
+   "end": 299.22
+  },
+  {
+   "beat": 5,
+   "word": "split",
+   "start": 299.22,
+   "end": 299.54
+  },
+  {
+   "beat": 5,
+   "word": "open",
+   "start": 299.62,
+   "end": 299.78
+  },
+  {
+   "beat": 5,
+   "word": "easily,",
+   "start": 299.78,
+   "end": 300.34
+  },
+  {
+   "beat": 5,
+   "word": "salt",
+   "start": 300.573,
+   "end": 300.98
+  },
+  {
+   "beat": 5,
+   "word": "water",
+   "start": 300.98,
+   "end": 301.3
+  },
+  {
+   "beat": 5,
+   "word": "stings",
+   "start": 301.3,
+   "end": 301.78
+  },
+  {
+   "beat": 5,
+   "word": "like",
+   "start": 301.78,
+   "end": 302.02
+  },
+  {
+   "beat": 5,
+   "word": "fire,",
+   "start": 302.02,
+   "end": 302.5
+  },
+  {
+   "beat": 5,
+   "word": "and",
+   "start": 302.813,
+   "end": 303.06
+  },
+  {
+   "beat": 5,
+   "word": "ocean",
+   "start": 303.06,
+   "end": 303.38
+  },
+  {
+   "beat": 5,
+   "word": "bacteria",
+   "start": 303.38,
+   "end": 304.02
+  },
+  {
+   "beat": 5,
+   "word": "flood",
+   "start": 304.02,
+   "end": 304.5
+  },
+  {
+   "beat": 5,
+   "word": "straight",
+   "start": 304.5,
+   "end": 304.98
+  },
+  {
+   "beat": 5,
+   "word": "into",
+   "start": 304.98,
+   "end": 305.14
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 305.14,
+   "end": 305.3
+  },
+  {
+   "beat": 5,
+   "word": "cracks.",
+   "start": 305.3,
+   "end": 305.86
+  },
+  {
+   "beat": 5,
+   "word": "And",
+   "start": 306.484,
+   "end": 306.58
+  },
+  {
+   "beat": 5,
+   "word": "here",
+   "start": 306.58,
+   "end": 306.82
+  },
+  {
+   "beat": 5,
+   "word": "is",
+   "start": 306.82,
+   "end": 306.98
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 306.98,
+   "end": 307.06
+  },
+  {
+   "beat": 5,
+   "word": "cruelest",
+   "start": 307.06,
+   "end": 307.78
+  },
+  {
+   "beat": 5,
+   "word": "irony",
+   "start": 307.78,
+   "end": 308.26
+  },
+  {
+   "beat": 5,
+   "word": "of",
+   "start": 308.34,
+   "end": 308.34
+  },
+  {
+   "beat": 5,
+   "word": "living",
+   "start": 308.34,
+   "end": 308.58
+  },
+  {
+   "beat": 5,
+   "word": "in",
+   "start": 308.58,
+   "end": 308.74
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 308.82,
+   "end": 308.82
+  },
+  {
+   "beat": 5,
+   "word": "sea:",
+   "start": 308.82,
+   "end": 309.22
+  },
+  {
+   "beat": 5,
+   "word": "you",
+   "start": 309.666,
+   "end": 309.86
+  },
+  {
+   "beat": 5,
+   "word": "are",
+   "start": 309.86,
+   "end": 310.02
+  },
+  {
+   "beat": 5,
+   "word": "dying",
+   "start": 310.047,
+   "end": 310.66
+  },
+  {
+   "beat": 5,
+   "word": "of",
+   "start": 310.66,
+   "end": 310.82
+  },
+  {
+   "beat": 5,
+   "word": "thirst.",
+   "start": 310.82,
+   "end": 311.46
+  },
+  {
+   "beat": 5,
+   "word": "Seawater",
+   "start": 311.988,
+   "end": 312.66
+  },
+  {
+   "beat": 5,
+   "word": "is",
+   "start": 312.66,
+   "end": 312.82
+  },
+  {
+   "beat": 5,
+   "word": "about",
+   "start": 312.82,
+   "end": 313.06
+  },
+  {
+   "beat": 5,
+   "word": "three",
+   "start": 313.06,
+   "end": 313.38
+  },
+  {
+   "beat": 5,
+   "word": "and",
+   "start": 313.46,
+   "end": 313.46
+  },
+  {
+   "beat": 5,
+   "word": "a",
+   "start": 313.46,
+   "end": 313.54
+  },
+  {
+   "beat": 5,
+   "word": "half",
+   "start": 313.54,
+   "end": 313.78
+  },
+  {
+   "beat": 5,
+   "word": "percent",
+   "start": 313.78,
+   "end": 314.18
+  },
+  {
+   "beat": 5,
+   "word": "salt\u2014nearly",
+   "start": 314.18,
+   "end": 315.14
+  },
+  {
+   "beat": 5,
+   "word": "four",
+   "start": 315.14,
+   "end": 315.54
+  },
+  {
+   "beat": 5,
+   "word": "times",
+   "start": 315.54,
+   "end": 315.94
+  },
+  {
+   "beat": 5,
+   "word": "saltier",
+   "start": 315.94,
+   "end": 316.42
+  },
+  {
+   "beat": 5,
+   "word": "than",
+   "start": 316.42,
+   "end": 316.58
+  },
+  {
+   "beat": 5,
+   "word": "your",
+   "start": 316.58,
+   "end": 316.74
+  },
+  {
+   "beat": 5,
+   "word": "blood.",
+   "start": 316.74,
+   "end": 317.14
+  },
+  {
+   "beat": 5,
+   "word": "Drink",
+   "start": 317.378,
+   "end": 317.78
+  },
+  {
+   "beat": 5,
+   "word": "it,",
+   "start": 317.78,
+   "end": 318.1
+  },
+  {
+   "beat": 5,
+   "word": "and",
+   "start": 318.201,
+   "end": 318.34
+  },
+  {
+   "beat": 5,
+   "word": "your",
+   "start": 318.34,
+   "end": 318.5
+  },
+  {
+   "beat": 5,
+   "word": "kidneys",
+   "start": 318.5,
+   "end": 318.98
+  },
+  {
+   "beat": 5,
+   "word": "have",
+   "start": 318.98,
+   "end": 319.14
+  },
+  {
+   "beat": 5,
+   "word": "to",
+   "start": 319.14,
+   "end": 319.22
+  },
+  {
+   "beat": 5,
+   "word": "dump",
+   "start": 319.22,
+   "end": 319.54
+  },
+  {
+   "beat": 5,
+   "word": "even",
+   "start": 319.613,
+   "end": 319.94
+  },
+  {
+   "beat": 5,
+   "word": "more",
+   "start": 319.94,
+   "end": 320.34
+  },
+  {
+   "beat": 5,
+   "word": "fresh",
+   "start": 320.34,
+   "end": 320.74
+  },
+  {
+   "beat": 5,
+   "word": "water",
+   "start": 320.74,
+   "end": 321.06
+  },
+  {
+   "beat": 5,
+   "word": "just",
+   "start": 321.06,
+   "end": 321.46
+  },
+  {
+   "beat": 5,
+   "word": "to",
+   "start": 321.46,
+   "end": 321.54
+  },
+  {
+   "beat": 5,
+   "word": "flush",
+   "start": 321.54,
+   "end": 321.86
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 321.86,
+   "end": 322.02
+  },
+  {
+   "beat": 5,
+   "word": "salt",
+   "start": 322.02,
+   "end": 322.34
+  },
+  {
+   "beat": 5,
+   "word": "out.",
+   "start": 322.34,
+   "end": 322.66
+  },
+  {
+   "beat": 5,
+   "word": "Surrounded",
+   "start": 323.205,
+   "end": 323.7
+  },
+  {
+   "beat": 5,
+   "word": "by",
+   "start": 323.7,
+   "end": 323.86
+  },
+  {
+   "beat": 5,
+   "word": "billions",
+   "start": 323.867,
+   "end": 324.5
+  },
+  {
+   "beat": 5,
+   "word": "of",
+   "start": 324.5,
+   "end": 324.66
+  },
+  {
+   "beat": 5,
+   "word": "gallons",
+   "start": 324.66,
+   "end": 325.06
+  },
+  {
+   "beat": 5,
+   "word": "of",
+   "start": 325.06,
+   "end": 325.22
+  },
+  {
+   "beat": 5,
+   "word": "water,",
+   "start": 325.22,
+   "end": 325.7
+  },
+  {
+   "beat": 5,
+   "word": "your",
+   "start": 326.011,
+   "end": 326.18
+  },
+  {
+   "beat": 5,
+   "word": "body",
+   "start": 326.18,
+   "end": 326.5
+  },
+  {
+   "beat": 5,
+   "word": "dries",
+   "start": 326.5,
+   "end": 326.82
+  },
+  {
+   "beat": 5,
+   "word": "out",
+   "start": 326.82,
+   "end": 327.06
+  },
+  {
+   "beat": 5,
+   "word": "from",
+   "start": 327.06,
+   "end": 327.22
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 327.3,
+   "end": 327.3
+  },
+  {
+   "beat": 5,
+   "word": "inside.",
+   "start": 327.3,
+   "end": 328.02
+  },
+  {
+   "beat": 6,
+   "word": "Let's",
+   "start": 329.76,
+   "end": 330.08
+  },
+  {
+   "beat": 6,
+   "word": "pause",
+   "start": 330.08,
+   "end": 330.4
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 330.48,
+   "end": 330.48
+  },
+  {
+   "beat": 6,
+   "word": "check",
+   "start": 330.48,
+   "end": 330.8
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 330.88,
+   "end": 330.88
+  },
+  {
+   "beat": 6,
+   "word": "scorecard.",
+   "start": 330.88,
+   "end": 331.52
+  },
+  {
+   "beat": 6,
+   "word": "Give",
+   "start": 331.911,
+   "end": 332.08
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 332.08,
+   "end": 332.16
+  },
+  {
+   "beat": 6,
+   "word": "regular",
+   "start": 332.16,
+   "end": 332.64
+  },
+  {
+   "beat": 6,
+   "word": "human",
+   "start": 332.64,
+   "end": 332.96
+  },
+  {
+   "beat": 6,
+   "word": "gills",
+   "start": 332.96,
+   "end": 333.44
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 333.44,
+   "end": 333.6
+  },
+  {
+   "beat": 6,
+   "word": "drop",
+   "start": 333.6,
+   "end": 333.92
+  },
+  {
+   "beat": 6,
+   "word": "them",
+   "start": 333.92,
+   "end": 334.0
+  },
+  {
+   "beat": 6,
+   "word": "into",
+   "start": 334.0,
+   "end": 334.24
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 334.24,
+   "end": 334.32
+  },
+  {
+   "beat": 6,
+   "word": "warm",
+   "start": 334.32,
+   "end": 334.64
+  },
+  {
+   "beat": 6,
+   "word": "ocean,",
+   "start": 334.64,
+   "end": 335.2
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 335.595,
+   "end": 335.76
+  },
+  {
+   "beat": 6,
+   "word": "you",
+   "start": 335.76,
+   "end": 335.84
+  },
+  {
+   "beat": 6,
+   "word": "face",
+   "start": 335.84,
+   "end": 336.16
+  },
+  {
+   "beat": 6,
+   "word": "marathon-level",
+   "start": 336.16,
+   "end": 337.04
+  },
+  {
+   "beat": 6,
+   "word": "oxygen",
+   "start": 337.04,
+   "end": 337.52
+  },
+  {
+   "beat": 6,
+   "word": "exhaustion,",
+   "start": 337.52,
+   "end": 338.24
+  },
+  {
+   "beat": 6,
+   "word": "hypothermia",
+   "start": 338.33,
+   "end": 339.28
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 339.28,
+   "end": 339.36
+  },
+  {
+   "beat": 6,
+   "word": "two",
+   "start": 339.36,
+   "end": 339.6
+  },
+  {
+   "beat": 6,
+   "word": "to",
+   "start": 339.6,
+   "end": 339.76
+  },
+  {
+   "beat": 6,
+   "word": "three",
+   "start": 339.76,
+   "end": 340.0
+  },
+  {
+   "beat": 6,
+   "word": "hours,",
+   "start": 340.0,
+   "end": 340.56
+  },
+  {
+   "beat": 6,
+   "word": "blurry",
+   "start": 340.657,
+   "end": 341.12
+  },
+  {
+   "beat": 6,
+   "word": "vision,",
+   "start": 341.12,
+   "end": 341.68
+  },
+  {
+   "beat": 6,
+   "word": "crushing",
+   "start": 341.76,
+   "end": 342.32
+  },
+  {
+   "beat": 6,
+   "word": "pressure",
+   "start": 342.32,
+   "end": 342.72
+  },
+  {
+   "beat": 6,
+   "word": "below",
+   "start": 342.72,
+   "end": 342.96
+  },
+  {
+   "beat": 6,
+   "word": "thirty",
+   "start": 342.96,
+   "end": 343.36
+  },
+  {
+   "beat": 6,
+   "word": "feet,",
+   "start": 343.36,
+   "end": 343.76
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 344.16,
+   "end": 344.24
+  },
+  {
+   "beat": 6,
+   "word": "failing",
+   "start": 344.24,
+   "end": 344.72
+  },
+  {
+   "beat": 6,
+   "word": "skin",
+   "start": 344.72,
+   "end": 345.12
+  },
+  {
+   "beat": 6,
+   "word": "by",
+   "start": 345.2,
+   "end": 345.28
+  },
+  {
+   "beat": 6,
+   "word": "day",
+   "start": 345.28,
+   "end": 345.6
+  },
+  {
+   "beat": 6,
+   "word": "two.",
+   "start": 345.6,
+   "end": 346.0
+  },
+  {
+   "beat": 6,
+   "word": "Realistic",
+   "start": 346.558,
+   "end": 347.12
+  },
+  {
+   "beat": 6,
+   "word": "survival",
+   "start": 347.12,
+   "end": 347.6
+  },
+  {
+   "beat": 6,
+   "word": "time:",
+   "start": 347.6,
+   "end": 348.08
+  },
+  {
+   "beat": 6,
+   "word": "roughly",
+   "start": 348.16,
+   "end": 348.56
+  },
+  {
+   "beat": 6,
+   "word": "three",
+   "start": 348.56,
+   "end": 348.8
+  },
+  {
+   "beat": 6,
+   "word": "hours\u2014and",
+   "start": 348.8,
+   "end": 349.84
+  },
+  {
+   "beat": 6,
+   "word": "you",
+   "start": 349.92,
+   "end": 349.92
+  },
+  {
+   "beat": 6,
+   "word": "spent",
+   "start": 349.92,
+   "end": 350.16
+  },
+  {
+   "beat": 6,
+   "word": "all",
+   "start": 350.161,
+   "end": 350.4
+  },
+  {
+   "beat": 6,
+   "word": "three",
+   "start": 350.4,
+   "end": 350.72
+  },
+  {
+   "beat": 6,
+   "word": "of",
+   "start": 350.8,
+   "end": 350.8
+  },
+  {
+   "beat": 6,
+   "word": "them",
+   "start": 350.8,
+   "end": 350.96
+  },
+  {
+   "beat": 6,
+   "word": "shivering",
+   "start": 350.96,
+   "end": 351.6
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 351.6,
+   "end": 351.68
+  },
+  {
+   "beat": 6,
+   "word": "out",
+   "start": 351.68,
+   "end": 351.84
+  },
+  {
+   "beat": 6,
+   "word": "of",
+   "start": 351.84,
+   "end": 352.0
+  },
+  {
+   "beat": 6,
+   "word": "breath.",
+   "start": 352.0,
+   "end": 352.4
+  },
+  {
+   "beat": 6,
+   "word": "Okay,",
+   "start": 352.634,
+   "end": 353.04
+  },
+  {
+   "beat": 6,
+   "word": "what",
+   "start": 353.195,
+   "end": 353.44
+  },
+  {
+   "beat": 6,
+   "word": "if",
+   "start": 353.52,
+   "end": 353.52
+  },
+  {
+   "beat": 6,
+   "word": "we",
+   "start": 353.52,
+   "end": 353.68
+  },
+  {
+   "beat": 6,
+   "word": "upgrade",
+   "start": 353.68,
+   "end": 354.16
+  },
+  {
+   "beat": 6,
+   "word": "your",
+   "start": 354.16,
+   "end": 354.32
+  },
+  {
+   "beat": 6,
+   "word": "whole",
+   "start": 354.32,
+   "end": 354.64
+  },
+  {
+   "beat": 6,
+   "word": "body",
+   "start": 354.64,
+   "end": 355.04
+  },
+  {
+   "beat": 6,
+   "word": "with",
+   "start": 355.04,
+   "end": 355.28
+  },
+  {
+   "beat": 6,
+   "word": "thick",
+   "start": 355.28,
+   "end": 355.68
+  },
+  {
+   "beat": 6,
+   "word": "blubber,",
+   "start": 355.68,
+   "end": 356.32
+  },
+  {
+   "beat": 6,
+   "word": "giant",
+   "start": 356.45,
+   "end": 356.88
+  },
+  {
+   "beat": 6,
+   "word": "super-gills,",
+   "start": 356.88,
+   "end": 357.76
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 358.079,
+   "end": 358.24
+  },
+  {
+   "beat": 6,
+   "word": "waterproof",
+   "start": 358.24,
+   "end": 358.8
+  },
+  {
+   "beat": 6,
+   "word": "skin",
+   "start": 358.8,
+   "end": 359.28
+  },
+  {
+   "beat": 6,
+   "word": "so",
+   "start": 359.28,
+   "end": 359.44
+  },
+  {
+   "beat": 6,
+   "word": "you",
+   "start": 359.44,
+   "end": 359.52
+  },
+  {
+   "beat": 6,
+   "word": "can",
+   "start": 359.52,
+   "end": 359.68
+  },
+  {
+   "beat": 6,
+   "word": "actually",
+   "start": 359.68,
+   "end": 360.08
+  },
+  {
+   "beat": 6,
+   "word": "explore",
+   "start": 360.08,
+   "end": 360.56
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 360.56,
+   "end": 360.72
+  },
+  {
+   "beat": 6,
+   "word": "deep",
+   "start": 360.72,
+   "end": 360.96
+  },
+  {
+   "beat": 6,
+   "word": "ocean?",
+   "start": 360.96,
+   "end": 361.52
+  },
+  {
+   "beat": 6,
+   "word": "You",
+   "start": 362.071,
+   "end": 362.16
+  },
+  {
+   "beat": 6,
+   "word": "still",
+   "start": 362.16,
+   "end": 362.48
+  },
+  {
+   "beat": 6,
+   "word": "hit",
+   "start": 362.48,
+   "end": 362.64
+  },
+  {
+   "beat": 6,
+   "word": "two",
+   "start": 362.661,
+   "end": 363.04
+  },
+  {
+   "beat": 6,
+   "word": "bizarre",
+   "start": 363.04,
+   "end": 363.44
+  },
+  {
+   "beat": 6,
+   "word": "physics",
+   "start": 363.44,
+   "end": 363.92
+  },
+  {
+   "beat": 6,
+   "word": "walls",
+   "start": 363.92,
+   "end": 364.24
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 364.24,
+   "end": 364.4
+  },
+  {
+   "beat": 6,
+   "word": "moment",
+   "start": 364.4,
+   "end": 364.8
+  },
+  {
+   "beat": 6,
+   "word": "you",
+   "start": 364.8,
+   "end": 364.88
+  },
+  {
+   "beat": 6,
+   "word": "leave",
+   "start": 364.88,
+   "end": 365.12
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 365.2,
+   "end": 365.2
+  },
+  {
+   "beat": 6,
+   "word": "sunlight.",
+   "start": 365.2,
+   "end": 365.76
+  },
+  {
+   "beat": 7,
+   "word": "Swim",
+   "start": 367.496,
+   "end": 367.9
+  },
+  {
+   "beat": 7,
+   "word": "past",
+   "start": 367.9,
+   "end": 368.46
+  },
+  {
+   "beat": 7,
+   "word": "six",
+   "start": 368.46,
+   "end": 368.86
+  },
+  {
+   "beat": 7,
+   "word": "hundred",
+   "start": 368.86,
+   "end": 369.18
+  },
+  {
+   "beat": 7,
+   "word": "fifty",
+   "start": 369.18,
+   "end": 369.58
+  },
+  {
+   "beat": 7,
+   "word": "feet\u2014the",
+   "start": 369.58,
+   "end": 370.38
+  },
+  {
+   "beat": 7,
+   "word": "edge",
+   "start": 370.38,
+   "end": 370.7
+  },
+  {
+   "beat": 7,
+   "word": "of",
+   "start": 370.7,
+   "end": 370.86
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 370.94,
+   "end": 370.94
+  },
+  {
+   "beat": 7,
+   "word": "sunlit",
+   "start": 370.94,
+   "end": 371.34
+  },
+  {
+   "beat": 7,
+   "word": "ocean\u2014and",
+   "start": 371.34,
+   "end": 372.54
+  },
+  {
+   "beat": 7,
+   "word": "every",
+   "start": 372.54,
+   "end": 372.86
+  },
+  {
+   "beat": 7,
+   "word": "color",
+   "start": 372.86,
+   "end": 373.26
+  },
+  {
+   "beat": 7,
+   "word": "disappears.",
+   "start": 373.26,
+   "end": 374.06
+  },
+  {
+   "beat": 7,
+   "word": "Red",
+   "start": 374.608,
+   "end": 374.94
+  },
+  {
+   "beat": 7,
+   "word": "light",
+   "start": 374.94,
+   "end": 375.26
+  },
+  {
+   "beat": 7,
+   "word": "vanishes",
+   "start": 375.26,
+   "end": 375.74
+  },
+  {
+   "beat": 7,
+   "word": "first,",
+   "start": 375.74,
+   "end": 376.3
+  },
+  {
+   "beat": 7,
+   "word": "just",
+   "start": 376.383,
+   "end": 376.7
+  },
+  {
+   "beat": 7,
+   "word": "thirty",
+   "start": 376.7,
+   "end": 377.02
+  },
+  {
+   "beat": 7,
+   "word": "feet",
+   "start": 377.02,
+   "end": 377.34
+  },
+  {
+   "beat": 7,
+   "word": "down.",
+   "start": 377.34,
+   "end": 377.74
+  },
+  {
+   "beat": 7,
+   "word": "By",
+   "start": 378.378,
+   "end": 378.54
+  },
+  {
+   "beat": 7,
+   "word": "six",
+   "start": 378.54,
+   "end": 378.86
+  },
+  {
+   "beat": 7,
+   "word": "hundred",
+   "start": 378.86,
+   "end": 379.18
+  },
+  {
+   "beat": 7,
+   "word": "fifty",
+   "start": 379.18,
+   "end": 379.5
+  },
+  {
+   "beat": 7,
+   "word": "feet,",
+   "start": 379.5,
+   "end": 379.9
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 380.134,
+   "end": 380.3
+  },
+  {
+   "beat": 7,
+   "word": "enter",
+   "start": 380.3,
+   "end": 380.54
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 380.54,
+   "end": 380.7
+  },
+  {
+   "beat": 7,
+   "word": "twilight",
+   "start": 380.7,
+   "end": 381.18
+  },
+  {
+   "beat": 7,
+   "word": "zone,",
+   "start": 381.18,
+   "end": 381.58
+  },
+  {
+   "beat": 7,
+   "word": "and",
+   "start": 382.0,
+   "end": 382.14
+  },
+  {
+   "beat": 7,
+   "word": "by",
+   "start": 382.14,
+   "end": 382.38
+  },
+  {
+   "beat": 7,
+   "word": "three",
+   "start": 382.38,
+   "end": 382.7
+  },
+  {
+   "beat": 7,
+   "word": "thousand",
+   "start": 382.7,
+   "end": 383.1
+  },
+  {
+   "beat": 7,
+   "word": "feet,",
+   "start": 383.1,
+   "end": 383.58
+  },
+  {
+   "beat": 7,
+   "word": "it",
+   "start": 383.802,
+   "end": 383.98
+  },
+  {
+   "beat": 7,
+   "word": "is",
+   "start": 383.98,
+   "end": 384.14
+  },
+  {
+   "beat": 7,
+   "word": "total,",
+   "start": 384.14,
+   "end": 384.86
+  },
+  {
+   "beat": 7,
+   "word": "eternal",
+   "start": 384.942,
+   "end": 385.58
+  },
+  {
+   "beat": 7,
+   "word": "midnight.",
+   "start": 385.58,
+   "end": 386.22
+  },
+  {
+   "beat": 7,
+   "word": "So",
+   "start": 386.777,
+   "end": 386.94
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 386.94,
+   "end": 387.1
+  },
+  {
+   "beat": 7,
+   "word": "rely",
+   "start": 387.1,
+   "end": 387.42
+  },
+  {
+   "beat": 7,
+   "word": "on",
+   "start": 387.5,
+   "end": 387.5
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 387.5,
+   "end": 387.66
+  },
+  {
+   "beat": 7,
+   "word": "ears",
+   "start": 387.66,
+   "end": 388.06
+  },
+  {
+   "beat": 7,
+   "word": "instead.",
+   "start": 388.06,
+   "end": 388.7
+  },
+  {
+   "beat": 7,
+   "word": "Except",
+   "start": 389.259,
+   "end": 389.58
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 389.58,
+   "end": 389.74
+  },
+  {
+   "beat": 7,
+   "word": "human",
+   "start": 389.74,
+   "end": 390.14
+  },
+  {
+   "beat": 7,
+   "word": "ears",
+   "start": 390.14,
+   "end": 390.38
+  },
+  {
+   "beat": 7,
+   "word": "are",
+   "start": 390.38,
+   "end": 390.54
+  },
+  {
+   "beat": 7,
+   "word": "completely",
+   "start": 390.54,
+   "end": 391.26
+  },
+  {
+   "beat": 7,
+   "word": "broken",
+   "start": 391.26,
+   "end": 391.58
+  },
+  {
+   "beat": 7,
+   "word": "underwater.",
+   "start": 391.58,
+   "end": 392.3
+  },
+  {
+   "beat": 7,
+   "word": "In",
+   "start": 392.697,
+   "end": 392.94
+  },
+  {
+   "beat": 7,
+   "word": "air,",
+   "start": 392.94,
+   "end": 393.34
+  },
+  {
+   "beat": 7,
+   "word": "sound",
+   "start": 393.497,
+   "end": 393.9
+  },
+  {
+   "beat": 7,
+   "word": "travels",
+   "start": 393.9,
+   "end": 394.46
+  },
+  {
+   "beat": 7,
+   "word": "at",
+   "start": 394.46,
+   "end": 394.54
+  },
+  {
+   "beat": 7,
+   "word": "about",
+   "start": 394.54,
+   "end": 394.86
+  },
+  {
+   "beat": 7,
+   "word": "seven",
+   "start": 394.86,
+   "end": 395.18
+  },
+  {
+   "beat": 7,
+   "word": "hundred",
+   "start": 395.18,
+   "end": 395.5
+  },
+  {
+   "beat": 7,
+   "word": "sixty",
+   "start": 395.5,
+   "end": 395.82
+  },
+  {
+   "beat": 7,
+   "word": "miles",
+   "start": 395.82,
+   "end": 396.14
+  },
+  {
+   "beat": 7,
+   "word": "per",
+   "start": 396.14,
+   "end": 396.3
+  },
+  {
+   "beat": 7,
+   "word": "hour.",
+   "start": 396.3,
+   "end": 396.62
+  },
+  {
+   "beat": 7,
+   "word": "When",
+   "start": 397.07,
+   "end": 397.26
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 397.26,
+   "end": 397.34
+  },
+  {
+   "beat": 7,
+   "word": "noise",
+   "start": 397.34,
+   "end": 397.66
+  },
+  {
+   "beat": 7,
+   "word": "comes",
+   "start": 397.66,
+   "end": 397.98
+  },
+  {
+   "beat": 7,
+   "word": "from",
+   "start": 397.98,
+   "end": 398.14
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 398.14,
+   "end": 398.3
+  },
+  {
+   "beat": 7,
+   "word": "left,",
+   "start": 398.3,
+   "end": 398.7
+  },
+  {
+   "beat": 7,
+   "word": "it",
+   "start": 399.019,
+   "end": 399.18
+  },
+  {
+   "beat": 7,
+   "word": "hits",
+   "start": 399.18,
+   "end": 399.42
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 399.42,
+   "end": 399.58
+  },
+  {
+   "beat": 7,
+   "word": "left",
+   "start": 399.58,
+   "end": 399.98
+  },
+  {
+   "beat": 7,
+   "word": "ear",
+   "start": 399.98,
+   "end": 400.22
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 400.22,
+   "end": 400.3
+  },
+  {
+   "beat": 7,
+   "word": "tiny",
+   "start": 400.3,
+   "end": 400.78
+  },
+  {
+   "beat": 7,
+   "word": "fraction",
+   "start": 400.78,
+   "end": 401.26
+  },
+  {
+   "beat": 7,
+   "word": "of",
+   "start": 401.34,
+   "end": 401.34
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 401.34,
+   "end": 401.42
+  },
+  {
+   "beat": 7,
+   "word": "second",
+   "start": 401.42,
+   "end": 401.74
+  },
+  {
+   "beat": 7,
+   "word": "before",
+   "start": 401.74,
+   "end": 402.06
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 402.06,
+   "end": 402.22
+  },
+  {
+   "beat": 7,
+   "word": "right",
+   "start": 402.22,
+   "end": 402.54
+  },
+  {
+   "beat": 7,
+   "word": "ear\u2014and",
+   "start": 402.54,
+   "end": 403.42
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 403.42,
+   "end": 403.5
+  },
+  {
+   "beat": 7,
+   "word": "brain",
+   "start": 403.5,
+   "end": 403.9
+  },
+  {
+   "beat": 7,
+   "word": "uses",
+   "start": 403.9,
+   "end": 404.3
+  },
+  {
+   "beat": 7,
+   "word": "that",
+   "start": 404.3,
+   "end": 404.54
+  },
+  {
+   "beat": 7,
+   "word": "tiny",
+   "start": 404.54,
+   "end": 404.94
+  },
+  {
+   "beat": 7,
+   "word": "delay",
+   "start": 404.94,
+   "end": 405.34
+  },
+  {
+   "beat": 7,
+   "word": "to",
+   "start": 405.34,
+   "end": 405.5
+  },
+  {
+   "beat": 7,
+   "word": "tell",
+   "start": 405.5,
+   "end": 405.66
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 405.66,
+   "end": 405.82
+  },
+  {
+   "beat": 7,
+   "word": "which",
+   "start": 405.82,
+   "end": 406.06
+  },
+  {
+   "beat": 7,
+   "word": "direction",
+   "start": 406.06,
+   "end": 406.54
+  },
+  {
+   "beat": 7,
+   "word": "it",
+   "start": 406.62,
+   "end": 406.62
+  },
+  {
+   "beat": 7,
+   "word": "came",
+   "start": 406.62,
+   "end": 406.94
+  },
+  {
+   "beat": 7,
+   "word": "from.",
+   "start": 406.94,
+   "end": 407.26
+  },
+  {
+   "beat": 7,
+   "word": "Underwater,",
+   "start": 407.738,
+   "end": 408.46
+  },
+  {
+   "beat": 7,
+   "word": "sound",
+   "start": 408.698,
+   "end": 409.1
+  },
+  {
+   "beat": 7,
+   "word": "travels",
+   "start": 409.1,
+   "end": 409.5
+  },
+  {
+   "beat": 7,
+   "word": "more",
+   "start": 409.5,
+   "end": 409.66
+  },
+  {
+   "beat": 7,
+   "word": "than",
+   "start": 409.66,
+   "end": 409.9
+  },
+  {
+   "beat": 7,
+   "word": "four",
+   "start": 409.9,
+   "end": 410.3
+  },
+  {
+   "beat": 7,
+   "word": "times",
+   "start": 410.3,
+   "end": 410.7
+  },
+  {
+   "beat": 7,
+   "word": "faster\u2014over",
+   "start": 410.7,
+   "end": 411.82
+  },
+  {
+   "beat": 7,
+   "word": "three",
+   "start": 411.82,
+   "end": 412.14
+  },
+  {
+   "beat": 7,
+   "word": "thousand",
+   "start": 412.14,
+   "end": 412.62
+  },
+  {
+   "beat": 7,
+   "word": "three",
+   "start": 412.62,
+   "end": 412.94
+  },
+  {
+   "beat": 7,
+   "word": "hundred",
+   "start": 412.94,
+   "end": 413.34
+  },
+  {
+   "beat": 7,
+   "word": "miles",
+   "start": 413.34,
+   "end": 413.66
+  },
+  {
+   "beat": 7,
+   "word": "per",
+   "start": 413.66,
+   "end": 413.82
+  },
+  {
+   "beat": 7,
+   "word": "hour.",
+   "start": 413.82,
+   "end": 414.14
+  },
+  {
+   "beat": 7,
+   "word": "It",
+   "start": 414.434,
+   "end": 414.62
+  },
+  {
+   "beat": 7,
+   "word": "hits",
+   "start": 414.62,
+   "end": 414.86
+  },
+  {
+   "beat": 7,
+   "word": "both",
+   "start": 414.86,
+   "end": 415.18
+  },
+  {
+   "beat": 7,
+   "word": "of",
+   "start": 415.18,
+   "end": 415.26
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 415.26,
+   "end": 415.5
+  },
+  {
+   "beat": 7,
+   "word": "ears",
+   "start": 415.5,
+   "end": 415.82
+  },
+  {
+   "beat": 7,
+   "word": "almost",
+   "start": 415.822,
+   "end": 416.22
+  },
+  {
+   "beat": 7,
+   "word": "simultaneously,",
+   "start": 416.22,
+   "end": 417.34
+  },
+  {
+   "beat": 7,
+   "word": "AND",
+   "start": 417.575,
+   "end": 417.74
+  },
+  {
+   "beat": 7,
+   "word": "vibrates",
+   "start": 417.74,
+   "end": 418.3
+  },
+  {
+   "beat": 7,
+   "word": "straight",
+   "start": 418.3,
+   "end": 418.86
+  },
+  {
+   "beat": 7,
+   "word": "through",
+   "start": 418.86,
+   "end": 419.02
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 419.02,
+   "end": 419.18
+  },
+  {
+   "beat": 7,
+   "word": "skull",
+   "start": 419.18,
+   "end": 419.42
+  },
+  {
+   "beat": 7,
+   "word": "bones.",
+   "start": 419.42,
+   "end": 419.9
+  },
+  {
+   "beat": 7,
+   "word": "The",
+   "start": 420.286,
+   "end": 420.38
+  },
+  {
+   "beat": 7,
+   "word": "result?",
+   "start": 420.38,
+   "end": 420.86
+  },
+  {
+   "beat": 7,
+   "word": "Every",
+   "start": 421.473,
+   "end": 421.98
+  },
+  {
+   "beat": 7,
+   "word": "single",
+   "start": 421.98,
+   "end": 422.46
+  },
+  {
+   "beat": 7,
+   "word": "sound",
+   "start": 422.46,
+   "end": 422.94
+  },
+  {
+   "beat": 7,
+   "word": "feels",
+   "start": 422.94,
+   "end": 423.26
+  },
+  {
+   "beat": 7,
+   "word": "like",
+   "start": 423.26,
+   "end": 423.42
+  },
+  {
+   "beat": 7,
+   "word": "it's",
+   "start": 423.42,
+   "end": 423.58
+  },
+  {
+   "beat": 7,
+   "word": "coming",
+   "start": 423.58,
+   "end": 423.82
+  },
+  {
+   "beat": 7,
+   "word": "from",
+   "start": 423.82,
+   "end": 424.06
+  },
+  {
+   "beat": 7,
+   "word": "directly",
+   "start": 424.06,
+   "end": 424.78
+  },
+  {
+   "beat": 7,
+   "word": "inside",
+   "start": 424.78,
+   "end": 425.18
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 425.18,
+   "end": 425.34
+  },
+  {
+   "beat": 7,
+   "word": "center",
+   "start": 425.34,
+   "end": 425.74
+  },
+  {
+   "beat": 7,
+   "word": "of",
+   "start": 425.82,
+   "end": 425.82
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 425.82,
+   "end": 425.98
+  },
+  {
+   "beat": 7,
+   "word": "head.",
+   "start": 425.98,
+   "end": 426.3
+  },
+  {
+   "beat": 7,
+   "word": "You",
+   "start": 426.949,
+   "end": 427.1
+  },
+  {
+   "beat": 7,
+   "word": "hear",
+   "start": 427.1,
+   "end": 427.26
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 427.26,
+   "end": 427.34
+  },
+  {
+   "beat": 7,
+   "word": "giant",
+   "start": 427.34,
+   "end": 427.9
+  },
+  {
+   "beat": 7,
+   "word": "predator",
+   "start": 427.9,
+   "end": 428.38
+  },
+  {
+   "beat": 7,
+   "word": "swimming",
+   "start": 428.38,
+   "end": 428.78
+  },
+  {
+   "beat": 7,
+   "word": "nearby,",
+   "start": 428.78,
+   "end": 429.34
+  },
+  {
+   "beat": 7,
+   "word": "and",
+   "start": 429.672,
+   "end": 429.82
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 429.82,
+   "end": 429.98
+  },
+  {
+   "beat": 7,
+   "word": "brain",
+   "start": 429.98,
+   "end": 430.22
+  },
+  {
+   "beat": 7,
+   "word": "has",
+   "start": 430.22,
+   "end": 430.38
+  },
+  {
+   "beat": 7,
+   "word": "zero",
+   "start": 430.38,
+   "end": 430.86
+  },
+  {
+   "beat": 7,
+   "word": "idea",
+   "start": 430.86,
+   "end": 431.34
+  },
+  {
+   "beat": 7,
+   "word": "whether",
+   "start": 431.34,
+   "end": 431.58
+  },
+  {
+   "beat": 7,
+   "word": "it's",
+   "start": 431.66,
+   "end": 431.66
+  },
+  {
+   "beat": 7,
+   "word": "behind",
+   "start": 431.66,
+   "end": 432.14
+  },
+  {
+   "beat": 7,
+   "word": "you,",
+   "start": 432.14,
+   "end": 432.54
+  },
+  {
+   "beat": 7,
+   "word": "above",
+   "start": 432.62,
+   "end": 433.02
+  },
+  {
+   "beat": 7,
+   "word": "you,",
+   "start": 433.02,
+   "end": 433.34
+  },
+  {
+   "beat": 7,
+   "word": "or",
+   "start": 433.578,
+   "end": 433.74
+  },
+  {
+   "beat": 7,
+   "word": "right",
+   "start": 433.74,
+   "end": 433.98
+  },
+  {
+   "beat": 7,
+   "word": "in",
+   "start": 433.98,
+   "end": 434.14
+  },
+  {
+   "beat": 7,
+   "word": "front",
+   "start": 434.14,
+   "end": 434.3
+  },
+  {
+   "beat": 7,
+   "word": "of",
+   "start": 434.3,
+   "end": 434.38
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 434.46,
+   "end": 434.46
+  },
+  {
+   "beat": 7,
+   "word": "face.",
+   "start": 434.46,
+   "end": 435.02
+  },
+  {
+   "beat": 8,
+   "word": "So",
+   "start": 436.68,
+   "end": 436.92
+  },
+  {
+   "beat": 8,
+   "word": "how",
+   "start": 436.92,
+   "end": 437.08
+  },
+  {
+   "beat": 8,
+   "word": "do",
+   "start": 437.08,
+   "end": 437.24
+  },
+  {
+   "beat": 8,
+   "word": "warm-blooded",
+   "start": 437.24,
+   "end": 438.04
+  },
+  {
+   "beat": 8,
+   "word": "mammals",
+   "start": 438.04,
+   "end": 438.6
+  },
+  {
+   "beat": 8,
+   "word": "like",
+   "start": 438.6,
+   "end": 438.76
+  },
+  {
+   "beat": 8,
+   "word": "whales",
+   "start": 438.76,
+   "end": 439.24
+  },
+  {
+   "beat": 8,
+   "word": "and",
+   "start": 439.24,
+   "end": 439.4
+  },
+  {
+   "beat": 8,
+   "word": "dolphins",
+   "start": 439.4,
+   "end": 440.04
+  },
+  {
+   "beat": 8,
+   "word": "actually",
+   "start": 440.04,
+   "end": 440.44
+  },
+  {
+   "beat": 8,
+   "word": "live",
+   "start": 440.44,
+   "end": 440.76
+  },
+  {
+   "beat": 8,
+   "word": "in",
+   "start": 440.76,
+   "end": 440.84
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 440.92,
+   "end": 440.92
+  },
+  {
+   "beat": 8,
+   "word": "ocean",
+   "start": 440.92,
+   "end": 441.32
+  },
+  {
+   "beat": 8,
+   "word": "forever?",
+   "start": 441.32,
+   "end": 441.88
+  },
+  {
+   "beat": 8,
+   "word": "Notice",
+   "start": 442.677,
+   "end": 443.08
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 443.08,
+   "end": 443.16
+  },
+  {
+   "beat": 8,
+   "word": "biggest",
+   "start": 443.16,
+   "end": 443.64
+  },
+  {
+   "beat": 8,
+   "word": "plot",
+   "start": 443.64,
+   "end": 443.96
+  },
+  {
+   "beat": 8,
+   "word": "twist",
+   "start": 443.96,
+   "end": 444.2
+  },
+  {
+   "beat": 8,
+   "word": "of",
+   "start": 444.2,
+   "end": 444.36
+  },
+  {
+   "beat": 8,
+   "word": "evolution:",
+   "start": 444.36,
+   "end": 445.0
+  },
+  {
+   "beat": 8,
+   "word": "they",
+   "start": 445.31,
+   "end": 445.48
+  },
+  {
+   "beat": 8,
+   "word": "never",
+   "start": 445.48,
+   "end": 445.96
+  },
+  {
+   "beat": 8,
+   "word": "evolved",
+   "start": 445.96,
+   "end": 446.52
+  },
+  {
+   "beat": 8,
+   "word": "gills.",
+   "start": 446.52,
+   "end": 447.08
+  },
+  {
+   "beat": 8,
+   "word": "When",
+   "start": 447.594,
+   "end": 447.88
+  },
+  {
+   "beat": 8,
+   "word": "land",
+   "start": 447.88,
+   "end": 448.2
+  },
+  {
+   "beat": 8,
+   "word": "mammals",
+   "start": 448.2,
+   "end": 448.6
+  },
+  {
+   "beat": 8,
+   "word": "moved",
+   "start": 448.6,
+   "end": 448.92
+  },
+  {
+   "beat": 8,
+   "word": "back",
+   "start": 448.92,
+   "end": 449.24
+  },
+  {
+   "beat": 8,
+   "word": "into",
+   "start": 449.24,
+   "end": 449.4
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 449.4,
+   "end": 449.56
+  },
+  {
+   "beat": 8,
+   "word": "ocean",
+   "start": 449.56,
+   "end": 449.96
+  },
+  {
+   "beat": 8,
+   "word": "fifty",
+   "start": 449.96,
+   "end": 450.36
+  },
+  {
+   "beat": 8,
+   "word": "million",
+   "start": 450.36,
+   "end": 450.68
+  },
+  {
+   "beat": 8,
+   "word": "years",
+   "start": 450.68,
+   "end": 451.0
+  },
+  {
+   "beat": 8,
+   "word": "ago,",
+   "start": 451.0,
+   "end": 451.4
+  },
+  {
+   "beat": 8,
+   "word": "nature",
+   "start": 451.72,
+   "end": 452.2
+  },
+  {
+   "beat": 8,
+   "word": "ran",
+   "start": 452.2,
+   "end": 452.52
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 452.6,
+   "end": 452.6
+  },
+  {
+   "beat": 8,
+   "word": "exact",
+   "start": 452.6,
+   "end": 453.16
+  },
+  {
+   "beat": 8,
+   "word": "same",
+   "start": 453.16,
+   "end": 453.48
+  },
+  {
+   "beat": 8,
+   "word": "physics",
+   "start": 453.48,
+   "end": 453.88
+  },
+  {
+   "beat": 8,
+   "word": "math",
+   "start": 453.88,
+   "end": 454.2
+  },
+  {
+   "beat": 8,
+   "word": "we",
+   "start": 454.2,
+   "end": 454.36
+  },
+  {
+   "beat": 8,
+   "word": "just",
+   "start": 454.36,
+   "end": 454.6
+  },
+  {
+   "beat": 8,
+   "word": "did.",
+   "start": 454.6,
+   "end": 454.92
+  },
+  {
+   "beat": 8,
+   "word": "Air",
+   "start": 455.327,
+   "end": 455.72
+  },
+  {
+   "beat": 8,
+   "word": "has",
+   "start": 455.72,
+   "end": 456.04
+  },
+  {
+   "beat": 8,
+   "word": "thirty",
+   "start": 456.04,
+   "end": 456.44
+  },
+  {
+   "beat": 8,
+   "word": "times",
+   "start": 456.44,
+   "end": 456.84
+  },
+  {
+   "beat": 8,
+   "word": "more",
+   "start": 456.84,
+   "end": 457.08
+  },
+  {
+   "beat": 8,
+   "word": "oxygen",
+   "start": 457.08,
+   "end": 457.64
+  },
+  {
+   "beat": 8,
+   "word": "and",
+   "start": 457.64,
+   "end": 457.8
+  },
+  {
+   "beat": 8,
+   "word": "is",
+   "start": 457.8,
+   "end": 457.96
+  },
+  {
+   "beat": 8,
+   "word": "eight",
+   "start": 457.981,
+   "end": 458.28
+  },
+  {
+   "beat": 8,
+   "word": "hundred",
+   "start": 458.28,
+   "end": 458.68
+  },
+  {
+   "beat": 8,
+   "word": "times",
+   "start": 458.68,
+   "end": 459.0
+  },
+  {
+   "beat": 8,
+   "word": "lighter",
+   "start": 459.0,
+   "end": 459.4
+  },
+  {
+   "beat": 8,
+   "word": "to",
+   "start": 459.4,
+   "end": 459.48
+  },
+  {
+   "beat": 8,
+   "word": "breathe.",
+   "start": 459.48,
+   "end": 459.96
+  },
+  {
+   "beat": 8,
+   "word": "So",
+   "start": 460.363,
+   "end": 460.6
+  },
+  {
+   "beat": 8,
+   "word": "instead",
+   "start": 460.6,
+   "end": 460.92
+  },
+  {
+   "beat": 8,
+   "word": "of",
+   "start": 460.92,
+   "end": 461.0
+  },
+  {
+   "beat": 8,
+   "word": "wasting",
+   "start": 461.0,
+   "end": 461.48
+  },
+  {
+   "beat": 8,
+   "word": "energy",
+   "start": 461.48,
+   "end": 462.04
+  },
+  {
+   "beat": 8,
+   "word": "pumping",
+   "start": 462.072,
+   "end": 462.6
+  },
+  {
+   "beat": 8,
+   "word": "heavy",
+   "start": 462.6,
+   "end": 462.92
+  },
+  {
+   "beat": 8,
+   "word": "water",
+   "start": 462.92,
+   "end": 463.24
+  },
+  {
+   "beat": 8,
+   "word": "through",
+   "start": 463.24,
+   "end": 463.56
+  },
+  {
+   "beat": 8,
+   "word": "gills,",
+   "start": 463.56,
+   "end": 464.04
+  },
+  {
+   "beat": 8,
+   "word": "whales",
+   "start": 464.347,
+   "end": 464.84
+  },
+  {
+   "beat": 8,
+   "word": "kept",
+   "start": 464.84,
+   "end": 465.16
+  },
+  {
+   "beat": 8,
+   "word": "their",
+   "start": 465.16,
+   "end": 465.24
+  },
+  {
+   "beat": 8,
+   "word": "lungs\u2014and",
+   "start": 465.24,
+   "end": 466.12
+  },
+  {
+   "beat": 8,
+   "word": "just",
+   "start": 466.12,
+   "end": 466.36
+  },
+  {
+   "beat": 8,
+   "word": "got",
+   "start": 466.36,
+   "end": 466.52
+  },
+  {
+   "beat": 8,
+   "word": "ridiculously",
+   "start": 466.52,
+   "end": 467.48
+  },
+  {
+   "beat": 8,
+   "word": "good",
+   "start": 467.48,
+   "end": 467.64
+  },
+  {
+   "beat": 8,
+   "word": "at",
+   "start": 467.64,
+   "end": 467.8
+  },
+  {
+   "beat": 8,
+   "word": "holding",
+   "start": 467.8,
+   "end": 468.04
+  },
+  {
+   "beat": 8,
+   "word": "their",
+   "start": 468.04,
+   "end": 468.2
+  },
+  {
+   "beat": 8,
+   "word": "breath.",
+   "start": 468.2,
+   "end": 468.68
+  },
+  {
+   "beat": 8,
+   "word": "A",
+   "start": 469.384,
+   "end": 469.48
+  },
+  {
+   "beat": 8,
+   "word": "Cuvier's",
+   "start": 469.48,
+   "end": 470.04
+  },
+  {
+   "beat": 8,
+   "word": "beaked",
+   "start": 470.04,
+   "end": 470.44
+  },
+  {
+   "beat": 8,
+   "word": "whale",
+   "start": 470.44,
+   "end": 470.76
+  },
+  {
+   "beat": 8,
+   "word": "can",
+   "start": 470.76,
+   "end": 470.92
+  },
+  {
+   "beat": 8,
+   "word": "take",
+   "start": 470.92,
+   "end": 471.16
+  },
+  {
+   "beat": 8,
+   "word": "a",
+   "start": 471.16,
+   "end": 471.24
+  },
+  {
+   "beat": 8,
+   "word": "single",
+   "start": 471.24,
+   "end": 471.72
+  },
+  {
+   "beat": 8,
+   "word": "gulp",
+   "start": 471.72,
+   "end": 472.04
+  },
+  {
+   "beat": 8,
+   "word": "of",
+   "start": 472.12,
+   "end": 472.12
+  },
+  {
+   "beat": 8,
+   "word": "surface",
+   "start": 472.12,
+   "end": 472.6
+  },
+  {
+   "beat": 8,
+   "word": "air,",
+   "start": 472.6,
+   "end": 472.92
+  },
+  {
+   "beat": 8,
+   "word": "dive",
+   "start": 473.159,
+   "end": 473.56
+  },
+  {
+   "beat": 8,
+   "word": "nearly",
+   "start": 473.56,
+   "end": 473.88
+  },
+  {
+   "beat": 8,
+   "word": "two",
+   "start": 473.88,
+   "end": 474.12
+  },
+  {
+   "beat": 8,
+   "word": "miles",
+   "start": 474.12,
+   "end": 474.52
+  },
+  {
+   "beat": 8,
+   "word": "deep,",
+   "start": 474.52,
+   "end": 474.84
+  },
+  {
+   "beat": 8,
+   "word": "and",
+   "start": 475.156,
+   "end": 475.32
+  },
+  {
+   "beat": 8,
+   "word": "stay",
+   "start": 475.32,
+   "end": 475.56
+  },
+  {
+   "beat": 8,
+   "word": "underwater",
+   "start": 475.56,
+   "end": 476.12
+  },
+  {
+   "beat": 8,
+   "word": "for",
+   "start": 476.12,
+   "end": 476.2
+  },
+  {
+   "beat": 8,
+   "word": "over",
+   "start": 476.2,
+   "end": 476.44
+  },
+  {
+   "beat": 8,
+   "word": "three",
+   "start": 476.44,
+   "end": 476.84
+  },
+  {
+   "beat": 8,
+   "word": "hours.",
+   "start": 476.84,
+   "end": 477.4
+  },
+  {
+   "beat": 8,
+   "word": "To",
+   "start": 477.863,
+   "end": 477.96
+  },
+  {
+   "beat": 8,
+   "word": "beat",
+   "start": 477.96,
+   "end": 478.12
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 478.12,
+   "end": 478.28
+  },
+  {
+   "beat": 8,
+   "word": "cold,",
+   "start": 478.28,
+   "end": 478.68
+  },
+  {
+   "beat": 8,
+   "word": "they",
+   "start": 478.92,
+   "end": 479.08
+  },
+  {
+   "beat": 8,
+   "word": "wrapped",
+   "start": 479.08,
+   "end": 479.48
+  },
+  {
+   "beat": 8,
+   "word": "themselves",
+   "start": 479.48,
+   "end": 479.96
+  },
+  {
+   "beat": 8,
+   "word": "in",
+   "start": 479.96,
+   "end": 480.12
+  },
+  {
+   "beat": 8,
+   "word": "a",
+   "start": 480.12,
+   "end": 480.2
+  },
+  {
+   "beat": 8,
+   "word": "foot",
+   "start": 480.2,
+   "end": 480.44
+  },
+  {
+   "beat": 8,
+   "word": "of",
+   "start": 480.44,
+   "end": 480.6
+  },
+  {
+   "beat": 8,
+   "word": "insulating",
+   "start": 480.6,
+   "end": 481.32
+  },
+  {
+   "beat": 8,
+   "word": "blubber.",
+   "start": 481.32,
+   "end": 481.72
+  },
+  {
+   "beat": 8,
+   "word": "To",
+   "start": 482.115,
+   "end": 482.2
+  },
+  {
+   "beat": 8,
+   "word": "beat",
+   "start": 482.2,
+   "end": 482.44
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 482.44,
+   "end": 482.52
+  },
+  {
+   "beat": 8,
+   "word": "darkness",
+   "start": 482.52,
+   "end": 483.16
+  },
+  {
+   "beat": 8,
+   "word": "and",
+   "start": 483.16,
+   "end": 483.24
+  },
+  {
+   "beat": 8,
+   "word": "broken",
+   "start": 483.24,
+   "end": 483.64
+  },
+  {
+   "beat": 8,
+   "word": "sound,",
+   "start": 483.64,
+   "end": 484.2
+  },
+  {
+   "beat": 8,
+   "word": "they",
+   "start": 484.437,
+   "end": 484.6
+  },
+  {
+   "beat": 8,
+   "word": "invented",
+   "start": 484.6,
+   "end": 485.08
+  },
+  {
+   "beat": 8,
+   "word": "biological",
+   "start": 485.08,
+   "end": 485.8
+  },
+  {
+   "beat": 8,
+   "word": "sonar\u2014echolocation\u2014bouncing",
+   "start": 485.8,
+   "end": 488.36
+  },
+  {
+   "beat": 8,
+   "word": "clicks",
+   "start": 488.36,
+   "end": 488.76
+  },
+  {
+   "beat": 8,
+   "word": "off",
+   "start": 488.76,
+   "end": 488.92
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 488.92,
+   "end": 489.08
+  },
+  {
+   "beat": 8,
+   "word": "ocean",
+   "start": 489.08,
+   "end": 489.4
+  },
+  {
+   "beat": 8,
+   "word": "floor",
+   "start": 489.4,
+   "end": 489.8
+  },
+  {
+   "beat": 8,
+   "word": "to",
+   "start": 489.88,
+   "end": 489.96
+  },
+  {
+   "beat": 8,
+   "word": "see",
+   "start": 489.96,
+   "end": 490.2
+  },
+  {
+   "beat": 8,
+   "word": "with",
+   "start": 490.2,
+   "end": 490.44
+  },
+  {
+   "beat": 8,
+   "word": "sound.",
+   "start": 490.44,
+   "end": 491.0
+  },
+  {
+   "beat": 8,
+   "word": "Nature",
+   "start": 491.715,
+   "end": 492.04
+  },
+  {
+   "beat": 8,
+   "word": "didn't",
+   "start": 492.04,
+   "end": 492.28
+  },
+  {
+   "beat": 8,
+   "word": "pick",
+   "start": 492.28,
+   "end": 492.52
+  },
+  {
+   "beat": 8,
+   "word": "gills",
+   "start": 492.52,
+   "end": 493.08
+  },
+  {
+   "beat": 8,
+   "word": "for",
+   "start": 493.08,
+   "end": 493.24
+  },
+  {
+   "beat": 8,
+   "word": "warm-blooded",
+   "start": 493.24,
+   "end": 493.88
+  },
+  {
+   "beat": 8,
+   "word": "brains.",
+   "start": 493.88,
+   "end": 494.52
+  },
+  {
+   "beat": 8,
+   "word": "Nature",
+   "start": 494.919,
+   "end": 495.32
+  },
+  {
+   "beat": 8,
+   "word": "picked",
+   "start": 495.32,
+   "end": 495.64
+  },
+  {
+   "beat": 8,
+   "word": "better",
+   "start": 495.64,
+   "end": 495.96
+  },
+  {
+   "beat": 8,
+   "word": "lungs.",
+   "start": 495.96,
+   "end": 496.6
+  },
+  {
+   "beat": 9,
+   "word": "So",
+   "start": 498.332,
+   "end": 498.58
+  },
+  {
+   "beat": 9,
+   "word": "if",
+   "start": 498.58,
+   "end": 498.66
+  },
+  {
+   "beat": 9,
+   "word": "someone",
+   "start": 498.66,
+   "end": 498.98
+  },
+  {
+   "beat": 9,
+   "word": "offers",
+   "start": 498.98,
+   "end": 499.3
+  },
+  {
+   "beat": 9,
+   "word": "you",
+   "start": 499.3,
+   "end": 499.46
+  },
+  {
+   "beat": 9,
+   "word": "gills,",
+   "start": 499.46,
+   "end": 500.1
+  },
+  {
+   "beat": 9,
+   "word": "think",
+   "start": 500.181,
+   "end": 500.5
+  },
+  {
+   "beat": 9,
+   "word": "twice.",
+   "start": 500.5,
+   "end": 501.06
+  },
+  {
+   "beat": 9,
+   "word": "Breathing",
+   "start": 501.437,
+   "end": 501.86
+  },
+  {
+   "beat": 9,
+   "word": "water",
+   "start": 501.86,
+   "end": 502.26
+  },
+  {
+   "beat": 9,
+   "word": "gives",
+   "start": 502.26,
+   "end": 502.5
+  },
+  {
+   "beat": 9,
+   "word": "you",
+   "start": 502.5,
+   "end": 502.66
+  },
+  {
+   "beat": 9,
+   "word": "three",
+   "start": 502.66,
+   "end": 503.3
+  },
+  {
+   "beat": 9,
+   "word": "freezing,",
+   "start": 503.313,
+   "end": 504.34
+  },
+  {
+   "beat": 9,
+   "word": "exhausting",
+   "start": 504.579,
+   "end": 505.46
+  },
+  {
+   "beat": 9,
+   "word": "hours",
+   "start": 505.46,
+   "end": 505.86
+  },
+  {
+   "beat": 9,
+   "word": "before",
+   "start": 505.86,
+   "end": 506.18
+  },
+  {
+   "beat": 9,
+   "word": "physics",
+   "start": 506.18,
+   "end": 506.66
+  },
+  {
+   "beat": 9,
+   "word": "taps",
+   "start": 506.66,
+   "end": 506.98
+  },
+  {
+   "beat": 9,
+   "word": "you",
+   "start": 506.98,
+   "end": 507.06
+  },
+  {
+   "beat": 9,
+   "word": "out.",
+   "start": 507.06,
+   "end": 507.38
+  },
+  {
+   "beat": 9,
+   "word": "Want",
+   "start": 507.912,
+   "end": 508.1
+  },
+  {
+   "beat": 9,
+   "word": "to",
+   "start": 508.1,
+   "end": 508.18
+  },
+  {
+   "beat": 9,
+   "word": "conquer",
+   "start": 508.18,
+   "end": 508.5
+  },
+  {
+   "beat": 9,
+   "word": "the",
+   "start": 508.58,
+   "end": 508.58
+  },
+  {
+   "beat": 9,
+   "word": "ocean",
+   "start": 508.58,
+   "end": 508.9
+  },
+  {
+   "beat": 9,
+   "word": "for",
+   "start": 508.9,
+   "end": 509.06
+  },
+  {
+   "beat": 9,
+   "word": "real?",
+   "start": 509.06,
+   "end": 509.54
+  },
+  {
+   "beat": 9,
+   "word": "Skip",
+   "start": 509.859,
+   "end": 510.26
+  },
+  {
+   "beat": 9,
+   "word": "the",
+   "start": 510.26,
+   "end": 510.34
+  },
+  {
+   "beat": 9,
+   "word": "gills\u2014and",
+   "start": 510.34,
+   "end": 511.06
+  },
+  {
+   "beat": 9,
+   "word": "ask",
+   "start": 511.06,
+   "end": 511.3
+  },
+  {
+   "beat": 9,
+   "word": "for",
+   "start": 511.3,
+   "end": 511.46
+  },
+  {
+   "beat": 9,
+   "word": "whale",
+   "start": 511.46,
+   "end": 511.86
+  },
+  {
+   "beat": 9,
+   "word": "lungs",
+   "start": 511.86,
+   "end": 512.26
+  },
+  {
+   "beat": 9,
+   "word": "instead.",
+   "start": 512.26,
+   "end": 512.82
+  }
+ ]
+}
