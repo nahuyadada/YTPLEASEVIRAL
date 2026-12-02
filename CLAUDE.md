@@ -119,6 +119,14 @@ implementation: `tools/hf/` (stickman rig, camera, textures, SFX) and
      mixed ~18 dB below Daniel's measured loudness (`amix normalize=0`), with a
      2 s fade-in and 4 s fade-out. You supply the music track.
 
+## Delivery — final MP4s (decided 2026-12-02)
+
+- **Never compress the final render** (no `--crf` re-encode in `tools/mux.py`): deliver the full-quality master,
+  with music muxed in by stream copy.
+- **≤ 100 MB:** commit it to the video folder and push.
+- **> 100 MB:** do not commit it; upload it to **Google Drive** (the Google Drive connector) and give the link.
+  Keep it out of git (`*-master.mp4` and oversized finals are git-ignored).
+
 ## Voiceover — Cartesia (fixed narrator)
 
 - **Narrator voice ID: `47c38ca4-5f35-497b-b1a3-415245fb35e1`** ("Daniel",
