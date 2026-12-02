@@ -188,7 +188,7 @@ DUAL_CSS = f"""
 .layer {{ position: absolute; inset: 0; overflow: hidden; }}
 .paper {{ background: {PAPER}; }}
 .bp {{ background: {NAVY}; color: {LINE}; }}
-.grid {{ position: absolute; left: -400px; top: -300px; width: 8000px; height: 1700px; }}
+.grid {{ position: absolute; left: -400px; top: -300px; width: 8000px; height: 2600px; }}
 .paper .grid {{ background-image: radial-gradient(circle, rgba(24,26,31,0.08) 1.4px, transparent 1.6px); background-size: 40px 40px; }}
 .bp .grid {{ background-image: linear-gradient({NAVY_GRID} 1px, transparent 1px), linear-gradient(90deg, {NAVY_GRID} 1px, transparent 1px);
             background-size: 40px 40px; }}
@@ -257,12 +257,12 @@ def telemetry(tid, x, y, w, h, title, color=ENERGY, calm=6, burst=34, length=240
 IRIS_JS = r"""
 // Story -> X-Ray: the blueprint layer opens as a circle from screen point (cx, cy)
 const iris = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(0px at " + cx + "px " + cy + "px)" },
-  { clipPath: "circle(1150px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in", immediateRender: false }, t);
+  { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in", immediateRender: false }, t);
 // The world a scene opens in: startMode(sel, true) = X-Ray already open, false = Story (call once, first)
-const startMode = (sel, open) => tl.fromTo(sel, { clipPath: open ? "circle(1150px at 960px 540px)" : "circle(0px at 960px 540px)" },
-  { clipPath: open ? "circle(1150px at 960px 540px)" : "circle(0px at 960px 540px)", duration: 0.001 }, 0);
+const startMode = (sel, open) => { const c = "px at " + SCREEN_W / 2 + "px " + SCREEN_H / 2 + "px)";
+  return tl.fromTo(sel, { clipPath: "circle(" + (open ? IR : 0) + c }, { clipPath: "circle(" + (open ? IR : 0) + c, duration: 0.001 }, 0); };
 // X-Ray -> Story: the blueprint layer closes back to a point
-const irisClose = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(1150px at " + cx + "px " + cy + "px)" },
+const irisClose = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)" },
   { clipPath: "circle(0px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.inOut", immediateRender: false }, t);
 // Stopwatch: shows scene time (scaled) as mm:ss.cc
 function stopwatch(sel, t0, t1, rate) {
@@ -274,20 +274,22 @@ function stopwatch(sel, t0, t1, rate) {
 """
 
 
-def dual_scene_doc(sid, css, paper_html, bp_html, hud, js, world_w=1920, cues=None):
+def dual_scene_doc(sid, css, paper_html, bp_html, hud, js, world_w=None, cues=None, w=1920, h=1080):
+    """w x h: the frame (1920x1080 landscape, 1080x1920 for vertical Shorts)."""
+    world_w = world_w or w
     """A scene with both worlds. The blueprint layer starts hidden (clip radius 0)."""
     return f"""<template>
   <style>{DUAL_CSS}{css}</style>
-  <div id="root" data-composition-id="{sid}" data-width="1920" data-height="1080">
+  <div id="root" data-composition-id="{sid}" data-width="{w}" data-height="{h}">
     <div class="layer paper" id="{sid}-a" data-layout-ignore>
       <div class="grid" id="{sid}-a-grid" data-layout-ignore></div>
-      <div class="cam" id="{sid}-a-cam" style="width:{world_w}px" data-layout-allow-overflow>
+      <div class="cam" id="{sid}-a-cam" style="width:{world_w}px;height:{h}px" data-layout-allow-overflow>
 {paper_html}
       </div>
     </div>
-    <div class="layer bp" id="{sid}-b" style="clip-path:circle(0px at 960px 540px)" data-layout-ignore>
+    <div class="layer bp" id="{sid}-b" style="clip-path:circle(0px at {w // 2}px {h // 2}px)" data-layout-ignore>
       <div class="grid" id="{sid}-b-grid" data-layout-ignore></div>
-      <div class="cam" id="{sid}-b-cam" style="width:{world_w}px" data-layout-allow-overflow>
+      <div class="cam" id="{sid}-b-cam" style="width:{world_w}px;height:{h}px" data-layout-allow-overflow>
 {bp_html}
       </div>
     </div>
@@ -296,6 +298,7 @@ def dual_scene_doc(sid, css, paper_html, bp_html, hud, js, world_w=1920, cues=No
   <script>
     (function () {{
       const SID = "{sid}";
+      const SCREEN_W = {w}, SCREEN_H = {h}, IR = {1150 if w >= h else 2300};
       const T = {json.dumps(cues or {})};
       const PARALLAX = {PARALLAX};
 {V2_JS}
@@ -311,32 +314,32 @@ def dual_scene_doc(sid, css, paper_html, bp_html, hud, js, world_w=1920, cues=No
 """
 
 
-def dual_root_doc(total, hosts, audio_html):
+def dual_root_doc(total, hosts, audio_html, w=1920, h=1080):
     """Root page for the dual-theme channel: paper-tone ground, soft vignette, stepped 4 % grain."""
     host_html = "\n".join(
         f'      <div id="{sid}" class="clip" data-composition-id="{sid}" data-composition-src="compositions/{sid}.html" '
         f'data-start="{s}" data-duration="{d}" data-track-index="1" data-track-kind="graphics" '
-        f'data-width="1920" data-height="1080"></div>' for sid, s, d in hosts)
+        f'data-width="{w}" data-height="{h}"></div>' for sid, s, d in hosts)
     steps = int(total * 15)
     grain = GRAIN_SVG.replace("0 0 0 0 1  0 0 0 0 1  0 0 0 0 1", "0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.38")
     return f"""<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1920, height=1080" />
+    <meta name="viewport" content="width={w}, height={h}" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: {PAPER}; }}
+      html, body {{ margin: 0; width: {w}px; height: {h}px; overflow: hidden; background: {PAPER}; }}
       #root {{ position: relative; width: 100%; height: 100%; font-family: "Inter", sans-serif; color: {INK}; }}
       #vignette {{ position: absolute; inset: 0; pointer-events: none; z-index: 9;
         background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(24,26,31,0) 60%, rgba(24,26,31,0.22) 100%); }}
-      #grain {{ position: absolute; left: -200px; top: -200px; width: 2320px; height: 1480px; opacity: 0.04;
+      #grain {{ position: absolute; left: -200px; top: -200px; width: {w + 400}px; height: {h + 400}px; opacity: 0.04;
         pointer-events: none; z-index: 10; background-image: url("{grain}"); }}
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="1920" data-height="1080">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{w}" data-height="{h}">
 {host_html}
       <div id="vignette" data-layout-ignore></div>
       <div id="grain" data-layout-ignore></div>

@@ -52,8 +52,9 @@ function camera(sid, start) {
   const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
   let prev = { ...c }, first = true;
   const paint = () => {
-    // the screen centre looks at world point (x + 960, y + 540), zoomed by s
-    cam.style.transform = "translate(" + (960 - (c.x + 960) * c.s).toFixed(2) + "px," + (540 - (c.y + 540) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    // the screen centre looks at world point (x + W/2, y + H/2), zoomed by s (W x H = 1920 x 1080 unless SCREEN_W/H set)
+    const HW = (typeof SCREEN_W !== "undefined" ? SCREEN_W : 1920) / 2, HH = (typeof SCREEN_H !== "undefined" ? SCREEN_H : 1080) / 2;
+    cam.style.transform = "translate(" + (HW - (c.x + HW) * c.s).toFixed(2) + "px," + (HH - (c.y + HH) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
     grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
   };
   paint();

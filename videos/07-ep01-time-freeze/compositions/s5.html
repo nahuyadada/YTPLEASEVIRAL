@@ -4,7 +4,7 @@
 .layer { position: absolute; inset: 0; overflow: hidden; }
 .paper { background: #F5F0E6; }
 .bp { background: #0F172A; color: #F1F5F9; }
-.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 1700px; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 2600px; }
 .paper .grid { background-image: radial-gradient(circle, rgba(24,26,31,0.08) 1.4px, transparent 1.6px); background-size: 40px 40px; }
 .bp .grid { background-image: linear-gradient(#1E293B 1px, transparent 1px), linear-gradient(90deg, #1E293B 1px, transparent 1px);
             background-size: 40px 40px; }
@@ -45,13 +45,13 @@
   <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
     <div class="layer paper" id="s5-a" data-layout-ignore>
       <div class="grid" id="s5-a-grid" data-layout-ignore></div>
-      <div class="cam" id="s5-a-cam" style="width:1920px" data-layout-allow-overflow>
+      <div class="cam" id="s5-a-cam" style="width:1920px;height:1080px" data-layout-allow-overflow>
 
       </div>
     </div>
     <div class="layer bp" id="s5-b" style="clip-path:circle(0px at 960px 540px)" data-layout-ignore>
       <div class="grid" id="s5-b-grid" data-layout-ignore></div>
-      <div class="cam" id="s5-b-cam" style="width:1920px" data-layout-allow-overflow>
+      <div class="cam" id="s5-b-cam" style="width:1920px;height:1080px" data-layout-allow-overflow>
 
       <div class="hd hide" id="h5" style="left:110px;top:160px;font-size:76px;color:#F1F5F9">TEMPERATURE =</div>
       <div class="pl hide" id="p5" style="left:104px;top:260px;background:#F59E0B;color:#181A1F;font-size:48px" data-layout-allow-overlap>HOW FAST ATOMS JIGGLE</div>
@@ -104,6 +104,7 @@
   <script>
     (function () {
       const SID = "s5";
+      const SCREEN_W = 1920, SCREEN_H = 1080, IR = 1150;
       const T = {"blind": 0.569, "what": 8.823, "jiggle": 14.01, "hot": 16.633, "cold": 18.499, "zero": 20.6, "absolute": 22.209, "c273": 23.77, "f459": 26.876, "coldest": 30.39, "skin": 36.485, "popsicle": 41.45, "opposite": 43.69, "cool": 45.452, "furnace": 49.13, "watts": 51.85, "normally": 55.28, "frozen_t": 60.169, "thermos": 69.93, "builds": 76.164, "climbs": 80.584, "t100": 84.09, "t102": 85.08, "t105": 86.251, "overheating": 90.81};
       const PARALLAX = 0.35;
 
@@ -127,8 +128,9 @@ function camera(sid, start) {
   const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
   let prev = { ...c }, first = true;
   const paint = () => {
-    // the screen centre looks at world point (x + 960, y + 540), zoomed by s
-    cam.style.transform = "translate(" + (960 - (c.x + 960) * c.s).toFixed(2) + "px," + (540 - (c.y + 540) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    // the screen centre looks at world point (x + W/2, y + H/2), zoomed by s (W x H = 1920 x 1080 unless SCREEN_W/H set)
+    const HW = (typeof SCREEN_W !== "undefined" ? SCREEN_W : 1920) / 2, HH = (typeof SCREEN_H !== "undefined" ? SCREEN_H : 1080) / 2;
+    cam.style.transform = "translate(" + (HW - (c.x + HW) * c.s).toFixed(2) + "px," + (HH - (c.y + HH) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
     grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
   };
   paint();
@@ -182,12 +184,12 @@ const draw = (sel, t, d) => {
 
 // Story -> X-Ray: the blueprint layer opens as a circle from screen point (cx, cy)
 const iris = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(0px at " + cx + "px " + cy + "px)" },
-  { clipPath: "circle(1150px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in", immediateRender: false }, t);
+  { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in", immediateRender: false }, t);
 // The world a scene opens in: startMode(sel, true) = X-Ray already open, false = Story (call once, first)
-const startMode = (sel, open) => tl.fromTo(sel, { clipPath: open ? "circle(1150px at 960px 540px)" : "circle(0px at 960px 540px)" },
-  { clipPath: open ? "circle(1150px at 960px 540px)" : "circle(0px at 960px 540px)", duration: 0.001 }, 0);
+const startMode = (sel, open) => { const c = "px at " + SCREEN_W / 2 + "px " + SCREEN_H / 2 + "px)";
+  return tl.fromTo(sel, { clipPath: "circle(" + (open ? IR : 0) + c }, { clipPath: "circle(" + (open ? IR : 0) + c, duration: 0.001 }, 0); };
 // X-Ray -> Story: the blueprint layer closes back to a point
-const irisClose = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(1150px at " + cx + "px " + cy + "px)" },
+const irisClose = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(" + IR + "px at " + cx + "px " + cy + "px)" },
   { clipPath: "circle(0px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.inOut", immediateRender: false }, t);
 // Stopwatch: shows scene time (scaled) as mm:ss.cc
 function stopwatch(sel, t0, t1, rate) {

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #F5F0E6; }
+      #root { position: relative; width: 100%; height: 100%; font-family: "Inter", sans-serif; color: #181A1F; }
+      #vignette { position: absolute; inset: 0; pointer-events: none; z-index: 9;
+        background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(24,26,31,0) 60%, rgba(24,26,31,0.22) 100%); }
+      #grain { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; opacity: 0.04;
+        pointer-events: none; z-index: 10; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.38  0 0 0 1 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.778" data-width="1080" data-height="1920">
+      <div id="main" class="clip" data-composition-id="main" data-composition-src="compositions/main.html" data-start="0" data-duration="57.778" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="vignette" data-layout-ignore></div>
+      <div id="grain" data-layout-ignore></div>
+      <audio id="vo" class="clip" src="assets/vo.wav" data-start="0" data-duration="57.778" data-track-index="3" data-volume="1"></audio>
+      <audio id="fx0" class="clip" src="assets/foley/pill.wav" data-start="0.606" data-duration="0.106" data-track-index="4" data-volume="0.6"></audio>
+      <audio id="fx1" class="clip" src="assets/foley/whoosh.wav" data-start="1.275" data-duration="0.675" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="fx2" class="clip" src="assets/foley/plasma.wav" data-start="8.911" data-duration="1.82" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="fx3" class="clip" src="assets/foley/bump.wav" data-start="8.953" data-duration="0.249" data-track-index="5" data-volume="0.6"></audio>
+      <audio id="fx4" class="clip" src="assets/foley/signal.wav" data-start="14.073" data-duration="1.6" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="fx5" class="clip" src="assets/foley/thud.wav" data-start="21.083" data-duration="0.645" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="fx6" class="clip" src="assets/foley/click.wav" data-start="24.765" data-duration="0.297" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="fx7" class="clip" src="assets/foley/zoom.wav" data-start="28.641" data-duration="0.569" data-track-index="4" data-volume="0.6"></audio>
+      <audio id="fx8" class="clip" src="assets/foley/watch_click.wav" data-start="29.398" data-duration="0.204" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="fx9" class="clip" src="assets/foley/boom.wav" data-start="32.524" data-duration="3.065" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="fx10" class="clip" src="assets/foley/dizzy.wav" data-start="47.313" data-duration="1.74" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="fx11" class="clip" src="assets/foley/pill.wav" data-start="50.482" data-duration="0.106" data-track-index="4" data-volume="0.9"></audio>
+      <audio id="fx12" class="clip" src="assets/foley/pill.wav" data-start="55.234" data-duration="0.106" data-track-index="4" data-volume="0.9"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const hop = (seed) => (p) => { const k = Math.floor(p * 866); const v = Math.sin(k * 12.9898 + seed) * 43758.5453; return v - Math.floor(v); };
+      tl.fromTo("#grain", { x: 0, y: 0 }, { x: -190, duration: 57.778, ease: hop(1.7) }, 0);
+      tl.fromTo("#grain", { y: 0 }, { y: -190, duration: 57.778, ease: hop(4.1), immediateRender: false }, 0);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

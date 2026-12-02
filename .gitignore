@@ -25,3 +25,8 @@ videos/*/assets/foley/
 
 # regenerable music beds (tools/music_bed.py)
 videos/07-ep01-time-freeze/assets/music_bed*.wav
+
+# Shorts: fetched foley, regenerable music slices, render logs
+videos/*/shorts/*/assets/foley/
+videos/*/shorts/*/assets/music.wav
+videos/*/shorts/*/render.log
