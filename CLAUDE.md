@@ -261,8 +261,9 @@ Stack Economics videos (`videos/01–06…`) keep the dark editorial look above.
     and measures each hit → `tools/hf/foley/mixkit/foley.json`. Names: step1–3, bump, punch, pill, click, tick, whoosh,
     zoom, heartbeat, thud, alarm, signal. Use `foley_tags([(t_hit, name[, vol])])` + `copy_foley()` from
     `tools/hf/dualtheme.py`; each file starts at `t − peak`, so the hit lands on the frame. To add a sound, add its
-    Mixkit id to `SOUNDS` in `fetch_mixkit.py`. earshot (installed) is for listening and analysis only; its
-    synthesised effects were rejected. Never use synthesised notes, chimes or marimba as effects.
+    Mixkit id to `SOUNDS` in `fetch_mixkit.py`. **earshot fills gaps only** (decided 2026-12-02): when
+    Mixkit has no good match for a cue, generate it with earshot (`earshot make`, a named design id + fixed seed)
+    and peak-sync it the same way. Never use synthesised notes, chimes or marimba as effects.
 - **Carried over from Stack Economics:**
   - Inter and tabular figures.
   - Word-level cues from `vo_words.json`, with punchline holds of 0.3–0.4 s.
