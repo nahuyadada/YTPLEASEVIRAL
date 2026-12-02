@@ -208,7 +208,7 @@ def short1():
       {pill("bp", 114, 524, "LIGHT, NOT OBJECTS", ENERGY, INK, size=40)}
       <div class="lab hide" id="spd" style="left:236px;top:760px;color:{ENERGY};transform:rotate(66deg);transform-origin:0 0">300,000 KM/S</div>
       <div class="lab hide" id="frz" style="left:236px;top:760px;color:{DANGER};transform:rotate(66deg);transform-origin:0 0">FROZEN</div>
-      {pill("p-data", 590, 600, "VISUAL DATA: 0", DANGER, size=30)}
+      {pill("p-data", 600, 372, "VISUAL DATA: 0", DANGER, size=30)}
       {telemetry("tele", 568, 980, 320, 96, "PHOTONS / SEC")}
       <svg id="flat" class="hide" style="position:absolute;left:570px;top:982px;width:316px;height:92px" viewBox="0 0 316 92"><path d="M0 60 H316" stroke="{DANGER}" stroke-width="3"/></svg>
       <div class="lab" style="left:120px;top:1040px;font-size:28px;color:#94A3B8;letter-spacing:0">Light ≈ 300,000 km/s (SI)</div>
