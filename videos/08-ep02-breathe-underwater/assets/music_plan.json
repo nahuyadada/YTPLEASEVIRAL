@@ -1,0 +1,11 @@
+{
+ "total": 516.14, "xfade": 2.5, "lufs": -18,
+ "credits": "Mixkit Stock Music Free License (mixkit.co/license): 1167 Close Up, 175 Digital Clouds, 1168 Coffee or Tea, 1029 Funky Martian",
+ "sections": [
+  {"file": "music/1167.mp3", "start": 0,      "end": 122.29, "bpm": 103.36, "beat0": 0.116, "body_end_bar": 40, "loop_bar": 24},
+  {"file": "music/175.mp3",  "start": 122.29, "end": 329.19, "bpm": 129.2,  "beat0": 0.186, "body_end_bar": 52, "loop_bar": 4},
+  {"file": "music/1168.mp3", "start": 329.19, "end": 436.11, "bpm": 103.36, "beat0": 0.186},
+  {"file": "music/1029.mp3", "start": 436.11, "end": 516.14, "bpm": 117.45, "beat0": 0.557}
+ ],
+ "dips": [[384.94, 435.06, -6]]
+}

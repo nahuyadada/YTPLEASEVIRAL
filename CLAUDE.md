@@ -189,6 +189,9 @@ custom programmatic visuals**.
 
 - `branding/new-channel/` — the second channel's dual-theme spec + 3 reference images.
 - `tools/hf/dualtheme.py` — dual-theme helpers: `hoodie_svg` host (sheet style; faces traced by `trace_host.py`) + `HOODIE_RIG_JS`, Mixkit foley (`foley_tags`, fetch with `tools/hf/foley/fetch_mixkit.py`), paper/blueprint layers with `iris()` zoom, HUD, `leader()` callouts, `telemetry()` box. Reference build: `videos/nc-00-look-test/`.
+- `tools/music_edit.py` — edits real Mixkit music tracks (Stock Music Free License; fetched into `assets/music/`, never committed)
+  into one bed that changes track per act, loops on bar lines and dips where asked. Plan file: `assets/music_plan.json`
+  (reference: `videos/08-ep02-breathe-underwater/`). Preferred over the synthesized `tools/music_bed.py` (judged too calm).
 - `notes/niche_research_and_strategy.md` — full strategy (source of truth if it
   conflicts with this file). Also covers adjacent niches we are *not* doing
   right now (science paradoxes, geopolitics/chokepoint maps).
