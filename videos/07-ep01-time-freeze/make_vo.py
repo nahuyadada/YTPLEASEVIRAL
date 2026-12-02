@@ -13,6 +13,7 @@ from voiceover import synthesize, SAMPLE_RATE, NARRATOR_VOICE_ID, MODEL_ID  # no
 LEAD = 0.30   # silence before the first word
 GAP = 1.50    # silence between beats (room for the scene change + punchline hold)
 SPEED = 0.93  # slightly slower than default: dense numbers, lands at ~8:40
+VOICE = "ef191366-f52f-447a-a398-ed8c0f2943a1"  # Episode 1 voice test: "Archie" (Daniel backup in assets/daniel/)
 
 
 def beats_from_script(path="SCRIPT.md"):
@@ -42,7 +43,7 @@ def main():
 
     silence(LEAD)
     for i, b in enumerate(beats):
-        audio, ws = synthesize(b["text"], speed=SPEED)
+        audio, ws = synthesize(b["text"], voice_id=VOICE, speed=SPEED)
         start = t
         for w in ws:
             words.append({"beat": b["beat"], "word": w["word"], "start": round(start + w["start"], 3),
@@ -56,7 +57,7 @@ def main():
             silence(GAP)
     with wave.open("assets/vo.wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SAMPLE_RATE); w.writeframes(bytes(pcm))
-    json.dump({"voice_id": NARRATOR_VOICE_ID, "model_id": MODEL_ID, "speed": SPEED, "duration": round(t, 3),
+    json.dump({"voice_id": VOICE, "model_id": MODEL_ID, "speed": SPEED, "duration": round(t, 3),
                "beats": spans, "words": words}, open("assets/vo_words.json", "w"), indent=1)
     print(f"total {t:.2f}s ({t/60:.2f} min), {len(words)} words")
 

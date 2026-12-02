@@ -93,7 +93,7 @@
   <script>
     (function () {
       const SID = "s9";
-      const T = {"skip": 3.367, "true_": 4.809, "three": 6.17, "slow": 9.287, "enjoy": 13.21};
+      const T = {"skip": 3.449, "true_": 5.073, "three": 6.57, "slow": 9.877, "enjoy": 13.69};
       const PARALLAX = 0.35;
 
 const tl = gsap.timeline({ paused: true });
@@ -296,8 +296,8 @@ function rideLoop(id, pathSel, t0, t1, period, phase) {
 }
 
       startMode("#" + SID + "-b", false);
-      hudWatch([[0, 0], [0, 17.49, 17.49]]);
-      const A = camera(SID + "-a", { x: 0, y: 0, s: 1.06 }); A.to(0, { s: 1.0 }, 1.0, "power3.out").to(1.0, { s: 1.03, x: -10 }, 17.49 - 1.0, "sine.inOut");
+      hudWatch([[0, 0], [0, 18.13, 18.13]]);
+      const A = camera(SID + "-a", { x: 0, y: 0, s: 1.06 }); A.to(0, { s: 1.0 }, 1.0, "power3.out").to(1.0, { s: 1.03, x: -10 }, 18.13 - 1.0, "sine.inOut");
       tl.fromTo("#c9", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 0.1);
       const Y = rig("you"); Y.face(0, "confident").pose(0, { aB: [-128, -40], cross: true }, 0.001, "none");
       inn("#c9a", T.true_); pop("#c9ap", T.three); inn("#c9as", T.three + 0.6);

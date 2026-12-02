@@ -22,3 +22,6 @@ videos/*/assets/foley/
 
 # render masters (large; the CRF-compressed upload copy is committed)
 *-master.mp4
+
+# regenerable music beds (tools/music_bed.py)
+videos/07-ep01-time-freeze/assets/music_bed*.wav

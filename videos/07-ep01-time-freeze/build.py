@@ -198,8 +198,8 @@ def s1():
       <div class="lab hide" id="l-clock" style="left:150px;top:440px;color:{INK}">CLOCK: <span style="color:{DANGER}">STOPPED</span></div>
       <div class="lab hide" id="l-bird" style="left:545px;top:490px;color:{INK}">BIRD: <span style="color:{DANGER}">MID-AIR</span></div>
       <div class="lab hide" id="l-coffee" style="left:1150px;top:900px;color:{INK}">COFFEE: <span style="color:{DANGER}">2 IN ABOVE FLOOR</span></div>
-      {pill("p-every", 120, 600, "EVERYONE ON EARTH: FROZEN", SLATE)}
-      {pill("p-you", 120, 680, "EXCEPT YOU", HOODIE)}
+      {pill("p-every", 110, 580, "EVERYONE ON EARTH: FROZEN", INK, size=54)}
+      {pill("p-you", 110, 680, "EXCEPT YOU", HOODIE, size=54)}
       <div class="card hide" id="todo" style="left:110px;top:420px;width:560px;height:330px"></div>
       <div class="ct hide" id="todo-h" style="left:150px;top:448px;font-size:30px;color:{SLATE}">FROZEN-TIME TO-DO</div>
       {"".join(f'<div class="ct hide" id="todo{i}" style="left:150px;top:{510 + i * 70}px"><span id="tk{i}" style="color:{SAFE}">✓</span> {t}</div>' for i, t in enumerate(["Sleep 10 hours", "Borrow a sports car", "Finish the to-do list"]))}
@@ -398,7 +398,7 @@ def s3():
 """
     paper = f"""<div class="black" id="dark3" style="opacity:0.88"></div>
       {hoodie_svg("you", 940, HOST_Y, HOST_S)}"""
-    hud = (hud_html("TRAP 1 / 4 · LOOPHOLE", "STATUS: BLIND", DANGER) + step2("step2", "STEP 2 / 5", LINE) +
+    hud = (hud_html("TRAP 1 / 4 · LOOPHOLE", "STATUS: BLIND", DANGER) +
            f'<div class="tagi" style="right:70px;top:1020px">Illustrative</div>')
     # host face x over time: 2 slow steps then a walk; each dot fades when the face passes it
     js = """
@@ -409,7 +409,6 @@ def s3():
       iris("#" + SID + "-b", T.what_if - 0.2, 0.7, 960, 540);
       const B = camera(SID + "-b", { x: 0, y: 0, s: 1.2 });
       B.to(T.what_if, { s: 1.0 }, 1.2, "power3.out").to(T.what_if + 1.2, { s: 1.04, x: 30 }, T.trap - T.what_if - 1.2, "sine.inOut");
-      swap("#hud-step", "#step2", T.step);
       inn("#h3", T.wait); pop("#p3a", T.scoop);
       const Y = rig("you3"); Y.face(0, "curious");
       const legs = (t, d) => { Y.pose(t, { lA: [-20, 4], lB: [18, 14] }, d / 2, "sine.inOut").pose(t + d / 2, { lA: [6, 0], lB: [-6, 0] }, d / 2, "sine.inOut"); };
@@ -487,10 +486,10 @@ def s4():
       </svg>
       {"".join(f'<div class="dot" id="m{k}" style="background:{LINE if k % 3 else COOL};width:12px;height:12px"></div>' for k in range(N))}
       {hoodie_svg("you4", hx, hy, hs, world="blueprint")}
-      <div class="hd hide" id="h4" style="left:110px;top:150px;font-size:76px;color:{LINE}">AIR SPEED</div>
-      <div class="big" id="mph" style="left:110px;top:250px;font-size:110px;color:{COOL};opacity:0">1,100</div>
-      <div class="lab hide" id="mphu" style="left:116px;top:370px;color:{LINE}">MPH</div>
-      {pill("p-lock", 104, 430, "OXYGEN: LOCKED", DANGER, size=40)}
+      <div class="hd hide" id="h4" style="left:130px;top:200px;font-size:76px;color:{LINE}">AIR SPEED</div>
+      <div class="big" id="mph" style="left:130px;top:296px;font-size:110px;color:{COOL};opacity:0">1,100</div>
+      <div class="lab hide" id="mphu" style="left:136px;top:416px;color:{LINE}">MPH</div>
+      {pill("p-lock", 124, 470, "OXYGEN: LOCKED", DANGER, size=40)}
       {pill("p-conc", 1300, 860, "CONCRETE AIR", SLATE, size=48)}
 """
     paper = room() + f"""
@@ -503,7 +502,7 @@ def s4():
       <div class="hd hide" id="h4b" style="left:110px;top:780px;font-size:96px">CAN'T MOVE.</div>
       {pill("h4c", 104, 890, "CAN'T BREATHE.", DANGER, size=64)}
 """
-    hud = (hud_html("TRAP 2 / 4", "TIME: FROZEN", SAFE) + status("st-o2", "OXYGEN: LOCKED", DANGER) +
+    hud = (hud_html("TRAP 2 / 4", "STATUS: BLIND", DANGER) + status("st-o2", "OXYGEN: LOCKED", DANGER) +
            src("Air molecules at ~20 °C: ~1,000–1,100 mph average speed (kinetic theory) · Illustrative", "s4"))
     js = """
       startMode("#" + SID + "-b", true);
@@ -519,7 +518,7 @@ def s4():
       tl.fromTo("#mph", { color: "#38BDF8" }, { color: "#EF4444", duration: 0.3, immediateRender: false }, T.dead);
       __ZIP__
       tl.fromTo("#latl", { opacity: 0 }, { opacity: 1, duration: 0.6 }, T.dead + 0.3);
-      Y4.face(T.cant, "curious").face(T.mold, "sweating"); hide("#h4, #mph, #mphu, #p-lock", T.mold - 0.3, 0.3); pop("#p-lock", T.cant); pop("#p-conc", T.concrete);
+      swap("#hud-status", "#st-o2", T.dead + 0.2); Y4.face(T.cant, "curious").face(T.mold, "sweating"); hide("#h4, #mph, #mphu, #p-lock", T.mold - 0.3, 0.3); pop("#p-lock", T.cant); pop("#p-conc", T.concrete);
       // back to the room: pushing on an invisible wall
       irisClose("#" + SID + "-b", T.lift - 0.8, 0.7, 960, 540); hudTo(T.lift - 0.5, "#181A1F");
       const A = camera(SID + "-a", { x: 0, y: 0, s: 1.0 }); A.to(T.lift - 0.8, { s: 1.04, x: 0 }, T.surrounded - T.lift + 4, "sine.inOut");
@@ -529,7 +528,6 @@ def s4():
       Y.pose(T.shout, { aA: [55, -60], cross: true }, 0.3).shake(T.shout + 0.3, 1.0, 1.2);
       show("#snd", T.shout + 0.2, 0.2); tl.fromTo("#snd", { x: -20 }, { x: 0, duration: 0.25, ease: "power3.out" }, T.shout + 0.2); pop("#l-snd", T.sound);
       Y.face(T.breath, "shocked").pose(T.breath, { aA: [18, -8], lean: -3 }, 0.4).shake(T.lungs, 1.6, 1.0);
-      swap("#hud-status", "#st-o2", T.budge);
       inn("#h4b", T.budge + 0.4); pop("#h4c", T.surrounded + 0.6);
     """
     # dot k: hops between random points every 0.35 s until the freeze, then snaps to its lattice slot
@@ -567,12 +565,17 @@ def s5():
     hs, hx = 1.45, 1000
     hy = round(900 - 362 * hs)
     atoms = [("aH", 380, 560, DANGER, "HOT", 14), ("aC", 680, 560, COOL, "COLD", 4), ("aZ", 980, 560, LINE, "0 K", 0)]
+    air = [(860, 420), (930, 640), (900, 860), (1480, 430), (1560, 640), (1500, 880), (1180, 300), (1620, 300),
+           (800, 560), (1640, 780), (1020, 960), (1400, 980), (760, 760), (1700, 520)]
+    AIR5 = "".join(f'<div class="air5" id="air{i}" style="position:absolute;left:{x - 13}px;top:{y - 13}px;width:26px;height:26px;'
+                   f'border-radius:50%;border:3px solid {LINE};background:rgba(241,245,249,0.08);opacity:0.55"></div>' for i, (x, y) in enumerate(air))
     bp = f"""
       <div class="hd hide" id="h5" style="left:110px;top:160px;font-size:76px;color:{LINE}">TEMPERATURE =</div>
       {pill("p5", 104, 260, "HOW FAST ATOMS JIGGLE", ENERGY, INK, size=48)}
       {"".join(f'<div class="hide" id="{a}" style="position:absolute;left:{x - 40}px;top:{y - 40}px;width:80px;height:80px;border-radius:50%;border:4px solid {col};background:rgba(241,245,249,0.06)"></div><div class="lab hide" id="{a}l" style="left:{x - 60}px;top:{y + 60}px;width:120px;text-align:center;color:{col}">{lab}</div>' for a, x, y, col, lab, _ in atoms)}
       <div class="big hide" id="k0" style="left:110px;top:720px;font-size:120px;color:{COOL}">−273 °C</div>
       <div class="lab hide" id="k0f" style="left:116px;top:850px;color:{COOL};font-size:40px">−459 °F · ABSOLUTE ZERO</div>
+      {AIR5}
       {hoodie_svg("you5", hx, hy, hs, world="blueprint")}
       <div id="glow5" style="position:absolute;left:{hx + 40 * hs}px;top:{hy + 60 * hs}px;width:{160 * hs}px;height:{200 * hs}px;border-radius:40%;opacity:0;
            background:radial-gradient(ellipse, rgba(239,68,68,0.65) 0%, rgba(239,68,68,0.2) 45%, rgba(239,68,68,0) 70%)"></div>
@@ -592,15 +595,20 @@ def s5():
       {telemetry("tele5", 1490, 830, 340, 150, "HEART RATE", color=DANGER)}
       <div class="lab hide" id="bpm" style="left:1700px;top:842px;color:{DANGER};font-size:26px">72 BPM</div>
 """
-    hud = (hud_html("TRAP 3 / 4", "TIME: FROZEN", SAFE) + status("st-hot", "CORE: OVERHEATING", DANGER) +
+    hud = (hud_html("TRAP 3 / 4", "OXYGEN: LOCKED", DANGER) + status("st-hot", "TEMP: 105°F+", DANGER) +
            src("Absolute zero = 0 K = −273.15 °C = −459.67 °F (SI) · resting body heat ≈ 100 W · temperatures illustrative", "s5"))
     js = """
       startMode("#" + SID + "-b", true); hudWatch([[0, 0]]); hudTo(0, "#F1F5F9");
       const B = camera(SID + "-b", { x: 0, y: 0, s: 1.1 });
       B.to(0, { s: 1.0 }, 1.2, "power3.out").to(1.2, { s: 1.03, x: 20 }, T.skin - 1.2, "sine.inOut")
-       .to(T.skin, { x: 0, y: 0, s: 1.06 }, 1.4, "power2.inOut").to(T.skin + 1.4, { s: 1.09 }, T.climbs - T.skin - 1.4, "sine.inOut")
+       .to(T.skin, { x: 0, y: 0, s: 1.06 }, 1.4, "power2.inOut").to(T.skin + 1.4, { s: 1.05 }, T.climbs - T.skin - 1.4, "sine.inOut")
        .to(T.climbs, { x: 0, y: 0, s: 1.04 }, 1.2, "power2.inOut");
       const Y = rig("you5"); Y.face(0, "neutral");
+      // the air around YOU: gentle jiggling atoms from frame 0, frozen still when the air freezes at "the air touching"
+      for (let i = 0; i < 14; i++) { const a = 3 + (i % 3) * 2, per = 0.22 + (i % 4) * 0.05, ph = (i * 0.137) % 0.4;
+        for (let t = ph; t < T.skin - per * 2; t += per * 2)
+          tl.fromTo("#air" + i, { x: -a, y: a * ((i % 2) ? 1 : -1) }, { x: a, y: -a * ((i % 2) ? 1 : -1), duration: per, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, t); }
+      tl.fromTo(".air5", { borderColor: "#F1F5F9" }, { borderColor: "#38BDF8", duration: 0.4, immediateRender: false }, T.skin);
       inn("#h5", T.what); pop("#p5", T.jiggle);
       [["aH", 14, 0.06, "hot"], ["aC", 4, 0.22, "cold"], ["aZ", 0, 0.3, "zero"]].forEach(([id, amp, per, k]) => {
         pop("#" + id, T[k]); inn("#" + id + "l", T[k] + 0.2);
@@ -619,13 +627,12 @@ def s5():
       });
       pop("#p-thermos", T.thermos);
       tl.fromTo("#glow5", { opacity: 0 }, { opacity: 1, duration: (T.overheating - T.builds), ease: "power1.in", immediateRender: false }, T.builds);
-      pop("#p-in", T.builds + 0.4); Y.face(T.builds + 0.4, "sweating").sweat(T.builds + 0.4, T.overheating + 3);
+      pop("#p-in", T.builds + 0.4); swap("#hud-status", "#st-hot", T.builds + 0.4); Y.face(T.builds + 0.4, "sweating").sweat(T.builds + 0.4, T.overheating + 3);
       ["#cmpH", "#cmpN", "#cmpT"].forEach((s, i) => inn(s, T.climbs - 0.4 + i * 0.1));
       grow("#cb0", 300).to(T.climbs, 300, 0.6, "power3.out"); inn("#cv0", T.climbs + 0.4);
       const cb = grow("#cb1", 420); cb.to(T.climbs + 0.2, 300, 0.6, "power3.out").to(T.t100, 330, 0.6).to(T.t102, 370, 0.6).to(T.t105, 420, 0.8, "power2.out");
       const cv = val(98.6, (v) => document.getElementById("cv1").textContent = (v >= 104.9 ? "105 °F+" : v.toFixed(1) + " °F"));
       inn("#cv1", T.climbs + 0.6); cv.to(T.t100, 100, 0.6).to(T.t102, 102, 0.6).to(T.t105, 105, 0.8);
-      swap("#hud-status", "#st-hot", T.t105);
       inn("#tele5", T.furnace); tl.fromTo("#tele5-wave", { x: 0 }, { x: -2060, duration: T.overheating + 4 - T.furnace, ease: "power1.in" }, T.furnace);
       inn("#bpm", T.furnace + 0.2);
       const bp = val(72, (v) => document.getElementById("bpm").textContent = Math.round(v) + " BPM");
@@ -653,22 +660,22 @@ def s6():
     hx = 1300
     paper = f"""
       <div class="card" id="sc6" style="left:150px;top:170px;width:960px;height:760px;opacity:0"></div>
-      <svg id="hg" class="hide" viewBox="0 0 80 110" style="position:absolute;left:200px;top:220px;width:90px;height:124px">
+      <svg id="hg" class="hide" viewBox="0 0 80 110" style="position:absolute;left:196px;top:220px;width:100px;height:138px">
         <path d="M10 6 H70 M10 104 H70 M16 8 Q16 40 40 55 Q64 40 64 8 M16 102 Q16 70 40 55 Q64 70 64 102" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>
         <path d="M26 96 Q40 70 54 96 Z" fill="{HOODIE}"/></svg>
-      <div class="ct hide" id="sh" style="left:320px;top:240px;font-size:44px;font-weight:900">SURVIVAL SO FAR:</div>
-      {pill("s2m", 320, 300, "~2 MINUTES", DANGER, size=56)}
-      {"".join(f'<div class="ct hide" id="r{i}" style="left:220px;top:{440 + i * 80}px">{a} <span style="color:{DANGER}">{b}</span></div>' for i, (a, b) in enumerate([("Blind:", "0.01 s"), ("Suffocating:", "~60 s"), ("Overheating:", "in a frozen room")]))}
-      <div class="ct hide" id="r3" style="left:220px;top:700px;font-size:40px;font-weight:900">NO MAGIC → <span style="color:{DANGER}">TRAPPED</span></div>
-      {pill("mm", 300, 820, "MOVIE MAGIC: ENABLED", ENERGY, INK, size=48)}
-      {pill("wait", 300, 820, "WAIT…", DANGER, size=48)}
+      <div class="ct hide" id="sh" style="left:320px;top:228px;font-size:54px;font-weight:900">SURVIVAL SO FAR:</div>
+      {pill("s2m", 314, 310, "~2 MINUTES", DANGER, size=78)}
+      {"".join(f'<div class="ct hide" id="r{i}" style="left:210px;top:{470 + i * 92}px;font-size:46px">{a} <span style="color:{DANGER}">{b}</span></div>' for i, (a, b) in enumerate([("Blind:", "0.01 s"), ("Suffocating:", "~60 s"), ("Overheating:", "in a frozen room")]))}
+      <div class="ct hide" id="r3" style="left:210px;top:780px;font-size:54px;font-weight:900">NO MAGIC → <span style="color:{DANGER}">TRAPPED</span></div>
       <div class="card hide" id="sc6b" style="left:150px;top:170px;width:960px;height:760px"></div>
-      {"".join(f'<div class="ct hide" id="m{i}" style="left:220px;top:{300 + i * 90}px;font-size:48px"><span style="color:{SAFE}">✓</span> {t}</div>' for i, t in enumerate(["SEE", "BREATHE", "WALK AROUND"]))}
-      <div class="ct hide" id="nuke" style="left:220px;top:620px;font-size:56px;font-weight:900;color:{DANGER}">= A WALKING NUCLEAR BOMB</div>
+      {"".join(f'<div class="ct hide" id="m{i}" style="left:220px;top:{280 + i * 118}px;font-size:66px;font-weight:900"><span style="color:{SAFE}">✓</span> {t}</div>' for i, t in enumerate(["SEE", "BREATHE", "WALK AROUND"]))}
+      <div class="ct hide" id="nuke" style="left:220px;top:680px;font-size:60px;font-weight:900;color:{DANGER};line-height:1.1">= A WALKING<br>NUCLEAR BOMB</div>
+      {pill("mm", 220, 790, "MOVIE MAGIC: ENABLED", ENERGY, INK, size=48)}
+      {pill("wait", 220, 790, "WAIT…", DANGER, size=48)}
       {hoodie_svg("you", hx, HOST_Y, HOST_S)}
       <div id="bub" style="position:absolute;left:{hx - 40}px;top:{HOST_Y - 30}px;width:{240 * HOST_S + 80}px;height:{380 * HOST_S + 40}px;border-radius:50%;border:5px solid {ENERGY};opacity:0;background:rgba(245,158,11,0.06)"></div>
 """
-    hud = (hud_html("SCORECARD", "TIME: FROZEN", SAFE) + status("st-crit", "STATUS: CRITICAL", DANGER) +
+    hud = (hud_html("SCORECARD", "TEMP: 105°F+", DANGER) + status("st-crit", "STATUS: CRITICAL", DANGER) +
            f'<div class="tagi" style="right:70px;top:1020px">Illustrative</div>')
     js = """
       startMode("#" + SID + "-b", false); hudWatch([[0, 0]]);
@@ -716,11 +723,11 @@ def s7():
     sparks = "".join(f'<path class="spk" d="M{mol[0]} {mol[1]} L{mol[0] + 260 * math.cos(a):.0f} {mol[1] + 260 * math.sin(a):.0f}" stroke="{ENERGY}" stroke-width="4" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1.2" stroke-dashoffset="1"/>'
                      for a in [k * math.pi / 6 for k in range(12)])
     bp = f"""
-      <div class="card" id="fc" style="left:330px;top:170px;width:1260px;height:200px;background:#13203A;border-color:{LINE};opacity:0"></div>
-      <div class="hd" id="f1" style="left:380px;top:220px;font-size:84px;color:{LINE}">{words("SPEED = DISTANCE ÷ TIME")}</div>
-      <div class="hd hide" id="f2" style="left:380px;top:220px;font-size:84px;color:{LINE}">1 m ÷ 1 s = <span style="color:{SAFE}">1 m/s</span></div>
-      <div class="hd hide" id="f3" style="left:380px;top:220px;font-size:84px;color:{LINE}">1 m ÷ <span style="color:{DANGER}">0</span> = <span style="color:{DANGER}">∞</span></div>
-      {pill("p99", 1000, 420, "> 99.99% OF LIGHT SPEED", DANGER, size=44)}
+      <div class="card" id="fc" style="left:260px;top:170px;width:1300px;height:230px;background:#13203A;border-color:{LINE};opacity:0"></div>
+      <div class="hd" id="f1" style="left:260px;top:240px;width:1300px;text-align:center;font-size:88px;color:{LINE}">{words("SPEED = DISTANCE ÷ TIME")}</div>
+      <div class="hd hide" id="f2" style="left:260px;top:222px;width:1300px;text-align:center;font-size:126px;color:{LINE}">1 m ÷ 1 s = <span style="color:{SAFE}">1 m/s</span></div>
+      <div class="hd hide" id="f3" style="left:260px;top:222px;width:1300px;text-align:center;font-size:126px;color:{LINE}">1 m ÷ <span style="color:{DANGER}">0</span> = <span style="color:{DANGER}">∞</span></div>
+      {pill("p99", 1000, 440, "> 99.99% OF LIGHT SPEED", DANGER, size=44)}
       {hoodie_svg("you7", hx, hy, hs, world="blueprint")}
       <svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible" data-layout-allow-overflow>
         <circle id="ring" cx="{mol[0]}" cy="{mol[1]}" r="300" fill="none" stroke="{DANGER}" stroke-width="3" stroke-dasharray="14 12" opacity="0"/>
@@ -746,7 +753,7 @@ def s7():
       <div class="hd" id="l7b" style="left:110px;top:815px;font-size:64px">{words("You just didn’t survive pressing play.", colors={4: DANGER, 5: DANGER})}</div>
       {pill("p-unf", 104, 920, "SURVIVAL ON UNFREEZE: 0.0001 s", DANGER, size=36)}
 """
-    hud = (hud_html("TRAP 4 / 4", "TIME: FROZEN", SAFE) + status("st-crit", "STATUS: CRITICAL", DANGER) +
+    hud = (hud_html("TRAP 4 / 4", "STATUS: CRITICAL", DANGER) + status("st-crit", "STATUS: CRITICAL", DANGER) +
            status("st-run", "TIME: RUNNING", DANGER) +
            f'<div class="tagi" style="right:70px;top:1020px">Thought experiment · Illustrative</div>')
     js = """
@@ -773,7 +780,6 @@ def s7():
       const cal = (id, t) => { tl.fromTo("#" + id + "-dot", { opacity: 0 }, { opacity: 1, duration: 0.15 }, t);
         tl.fromTo("#" + id + "-ln", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.4, ease: "power2.out" }, t); inn("#" + id, t + 0.3); };
       cal("k1", T.slam); cal("k2", T.fuse); cal("k3", T.nothing);
-      swap("#hud-status", "#st-crit", T.chain);
       // back to the room: snack, smile, press play
       irisClose("#" + SID + "-b", T.genius - 0.5, 0.7, 960, 540); hudTo(T.genius - 0.2, "#181A1F");
       const A = camera(SID + "-a", { x: 0, y: 0, s: 1.0 }); A.to(T.genius - 0.5, { s: 1.05, x: 20 }, T.press - T.genius, "sine.inOut")
@@ -781,7 +787,7 @@ def s7():
       const P = rig("you"); P.face(0, "confident");
       P.pose(T.genius, { aA: [150, -20] }, 0.35, "back.out(2)").pose(T.snack, { aA: [30, -60] }, 0.4); pop("#snack", T.snack);
       P.pose(T.press - 0.2, { aB: [-70, -60] }, 0.25).pose(T.press, { aB: [-62, -40] }, 0.1);
-      swap("#st-crit", "#st-run", T.press + 0.1);
+      swap("#hud-status", "#st-run", T.press + 0.1);
       tl.fromTo("#flash", { opacity: 0, backgroundColor: "#FFFFFF" }, { opacity: 1, duration: 0.08, immediateRender: false }, T.micro);
       tl.fromTo("#flash", { backgroundColor: "#FFFFFF" }, { backgroundColor: "#EF4444", duration: 0.5, immediateRender: false }, T.micro + 0.15);
       tl.fromTo("#flash", { opacity: 1 }, { opacity: 0, duration: 0.9, ease: "power2.in", immediateRender: false }, T.vapor + 0.4);
