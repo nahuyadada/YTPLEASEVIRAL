@@ -37,10 +37,10 @@ def _host_parts():
 
 
 HEAD_C, HEAD_R = (120, 60), 53
-GEOM = {"sA": [83, 128], "sB": [157, 128], "hA": [109, 246], "hB": [131, 246],
+GEOM = {"sA": [93, 130], "sB": [147, 130], "hA": [110, 246], "hB": [130, 246],
         "upper": 56, "fore": 50, "arm": 10, "thigh": 60, "shin": 56, "ol": 5, "leg": 11}
-TORSO = "M96 108 Q81 112 79 138 L75 228 Q74 241 87 241 L153 241 Q166 241 165 228 L161 138 Q159 112 144 108 Z"
-HOOD = "M79 128 Q66 98 95 88 L145 88 Q174 98 161 128 Q142 140 120 140 Q98 140 79 128 Z"
+TORSO = "M101 108 Q90 112 89 138 L86 228 Q86 241 98 241 L142 241 Q154 241 154 228 L151 138 Q150 112 139 108 Z"
+HOOD = "M89 127 Q79 98 101 88 L139 88 Q161 98 151 127 Q136 139 120 139 Q104 139 89 127 Z"
 
 
 def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
@@ -79,7 +79,7 @@ def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
   <ellipse cx="120" cy="364" rx="78" ry="10" fill="{shadow}"/>
   <g id="{pid}" data-world="{world}">
     {leg("A")}{leg("B")}
-    <rect x="80" y="228" width="80" height="26" rx="8" fill="{ink}"/>
+    <rect x="91" y="228" width="58" height="26" rx="8" fill="{ink}"/>
     <path d="{TORSO}" fill="{ink}" stroke="{ink}" stroke-width="{2 * o}" stroke-linejoin="round"/>
     <path d="{TORSO}" fill="{HOODIE}"/>
     {arm("A")}{arm("B")}

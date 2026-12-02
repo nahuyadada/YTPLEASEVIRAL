@@ -47,11 +47,11 @@
   <ellipse cx="120" cy="364" rx="78" ry="10" fill="rgba(24,26,31,0.14)"/>
   <g id="you" data-world="paper">
     <path id="you-gA" fill="none" stroke="#181A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="you-sA" cx="0" cy="0" rx="21" ry="11" fill="#181A1F"/><path id="you-gB" fill="none" stroke="#181A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="you-sB" cx="0" cy="0" rx="21" ry="11" fill="#181A1F"/>
-    <rect x="80" y="228" width="80" height="26" rx="8" fill="#181A1F"/>
-    <path d="M96 108 Q81 112 79 138 L75 228 Q74 241 87 241 L153 241 Q166 241 165 228 L161 138 Q159 112 144 108 Z" fill="#181A1F" stroke="#181A1F" stroke-width="10" stroke-linejoin="round"/>
-    <path d="M96 108 Q81 112 79 138 L75 228 Q74 241 87 241 L153 241 Q166 241 165 228 L161 138 Q159 112 144 108 Z" fill="#E05A3A"/>
+    <rect x="91" y="228" width="58" height="26" rx="8" fill="#181A1F"/>
+    <path d="M101 108 Q90 112 89 138 L86 228 Q86 241 98 241 L142 241 Q154 241 154 228 L151 138 Q150 112 139 108 Z" fill="#181A1F" stroke="#181A1F" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M101 108 Q90 112 89 138 L86 228 Q86 241 98 241 L142 241 Q154 241 154 228 L151 138 Q150 112 139 108 Z" fill="#E05A3A"/>
     <g id="you-armA"><path id="you-oA" fill="none" stroke="#181A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="you-hA"><ellipse cx="0" cy="8" rx="8.5" ry="10" fill="#181A1F"/><ellipse cx="-7.5" cy="3" rx="3.8" ry="6" fill="#181A1F" transform="rotate(25 -7.5 3)"/></g></g><g id="you-armB"><path id="you-oB" fill="none" stroke="#181A1F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g id="you-hB"><ellipse cx="0" cy="8" rx="8.5" ry="10" fill="#181A1F"/><ellipse cx="7.5" cy="3" rx="3.8" ry="6" fill="#181A1F" transform="rotate(-25 7.5 3)"/></g></g>
-    <path d="M79 128 Q66 98 95 88 L145 88 Q174 98 161 128 Q142 140 120 140 Q98 140 79 128 Z" fill="#E05A3A" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M89 127 Q79 98 101 88 L139 88 Q161 98 151 127 Q136 139 120 139 Q104 139 89 127 Z" fill="#E05A3A" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
     <path d="M107 124 L120 139 L133 124" fill="none" stroke="#181A1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="111" cy="131" r="3.6" fill="#181A1F"/><circle cx="129" cy="131" r="3.6" fill="#181A1F"/>
     <path d="M111 132 V160 M129 132 V160" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
@@ -205,7 +205,7 @@ function stopwatch(sel, t0, t1, rate) {
 
 
 function rig(p) {
-  const G = {"sA": [83, 128], "sB": [157, 128], "hA": [109, 246], "hB": [131, 246], "upper": 56, "fore": 50, "arm": 10, "thigh": 60, "shin": 56, "ol": 5, "leg": 11};
+  const G = {"sA": [93, 130], "sB": [147, 130], "hA": [110, 246], "hB": [130, 246], "upper": 56, "fore": 50, "arm": 10, "thigh": 60, "shin": 56, "ol": 5, "leg": 11};
   const st = { aA: 20, eA: -8, aB: -20, eB: 8, lA: 2, kA: 0, lB: -2, kB: 0, lean: 0 };
   const el = (id) => document.getElementById(p + "-" + id);
   const root = el("svg").querySelector("#" + p);
