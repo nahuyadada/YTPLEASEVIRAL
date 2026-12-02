@@ -1,0 +1,114 @@
+{
+ "step1": {
+  "file": "step1.wav",
+  "dur": 0.32,
+  "peak": 0.018,
+  "mixkit_id": 543,
+  "title": "Footsteps in a tunnel loop (footsteps)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
+ },
+ "step2": {
+  "file": "step2.wav",
+  "dur": 0.32,
+  "peak": 0.019,
+  "mixkit_id": 543,
+  "title": "Footsteps in a tunnel loop (footsteps)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
+ },
+ "step3": {
+  "file": "step3.wav",
+  "dur": 0.32,
+  "peak": 0.021,
+  "mixkit_id": 543,
+  "title": "Footsteps in a tunnel loop (footsteps)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/543/543.wav"
+ },
+ "bump": {
+  "file": "bump.wav",
+  "dur": 0.249,
+  "peak": 0.058,
+  "mixkit_id": 2182,
+  "title": "Wood hard hit (wood)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2182/2182.wav"
+ },
+ "punch": {
+  "file": "punch.wav",
+  "dur": 0.366,
+  "peak": 0.151,
+  "mixkit_id": 2151,
+  "title": "Soft quick punch (hit)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2151/2151.wav"
+ },
+ "pill": {
+  "file": "pill.wav",
+  "dur": 0.106,
+  "peak": 0.044,
+  "mixkit_id": 2364,
+  "title": "Hard pop click (pop)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2364/2364.wav"
+ },
+ "click": {
+  "file": "click.wav",
+  "dur": 0.297,
+  "peak": 0.065,
+  "mixkit_id": 1109,
+  "title": "Select click (click)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1109/1109.wav"
+ },
+ "tick": {
+  "file": "tick.wav",
+  "dur": 0.4,
+  "peak": 0.189,
+  "mixkit_id": 1061,
+  "title": "Clock ticker single (clock)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1061/1061.wav"
+ },
+ "whoosh": {
+  "file": "whoosh.wav",
+  "dur": 0.675,
+  "peak": 0.296,
+  "mixkit_id": 166,
+  "title": "Fast small sweep transition (transition)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/166/166.wav"
+ },
+ "zoom": {
+  "file": "zoom.wav",
+  "dur": 0.569,
+  "peak": 0.454,
+  "mixkit_id": 2608,
+  "title": "Air zoom vacuum (transition)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2608/2608.wav"
+ },
+ "heartbeat": {
+  "file": "heartbeat.wav",
+  "dur": 0.447,
+  "peak": 0.043,
+  "mixkit_id": 490,
+  "title": "Human single heart beat (heartbeat)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/490/490.wav"
+ },
+ "thud": {
+  "file": "thud.wav",
+  "dur": 0.645,
+  "peak": 0.088,
+  "mixkit_id": 2299,
+  "title": "Short bass hit (hit)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2299/2299.wav"
+ },
+ "alarm": {
+  "file": "alarm.wav",
+  "dur": 0.236,
+  "peak": 0.068,
+  "mixkit_id": 2569,
+  "title": "Negative tone interface tap (click)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2569/2569.wav"
+ },
+ "signal": {
+  "file": "signal.wav",
+  "dur": 1.6,
+  "peak": 0.778,
+  "mixkit_id": 2596,
+  "title": "Electric whoosh (whoosh)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2596/2596.wav"
+ }
+}

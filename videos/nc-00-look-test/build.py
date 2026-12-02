@@ -20,7 +20,7 @@ paper = f"""
         <div class="prop" style="left:1100px;top:600px;width:560px;height:30px;border-radius:6px;background:#D9CDB6"></div>
         <div class="prop" style="left:1140px;top:630px;width:30px;height:256px;background:#D9CDB6"></div>
         <div class="prop" style="left:1610px;top:630px;width:30px;height:256px;background:#D9CDB6"></div>
-        {hoodie_svg("you", 150, 198, 1.9)}
+        {hoodie_svg("you", 150, 196, 1.9)}
         <svg id="bump" style="position:absolute;left:1060px;top:786px;width:160px;height:160px;overflow:visible;opacity:0" viewBox="0 0 160 160">
           {"".join(f'<path d="M80 80 L{80 + 70 * __import__("math").cos(a * 0.785):.1f} {80 + 70 * __import__("math").sin(a * 0.785):.1f}" stroke="{DANGER}" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/>' for a in range(8))}
         </svg>
@@ -84,7 +84,7 @@ js = f"""
       // ---------------- cameras + the zoom from Story into X-Ray
       const A = camera(SID + "-a", {{ x: 0, y: 0, s: 1 }});
       A.to(0, {{ s: 1.03, x: 24 }}, 3.3, "sine.inOut")
-       .to(3.35, {{ x: 102, y: 346, s: 1.8 }}, 0.7, "power2.inOut")
+       .to(3.35, {{ x: 94, y: 346, s: 1.8 }}, 0.7, "power2.inOut")
        .to(4.05, {{ s: 3.6 }}, 0.45, "power2.in")
        .to(4.5, {{ s: 8 }}, 0.5, "power2.in");
       iris("#" + SID + "-b", 4.3, 0.6, 960, 540);
@@ -98,21 +98,30 @@ js = f"""
       tl.fromTo(["#hud-step", "#hud-watch"], {{ color: "{INK}" }}, {{ color: "{LINE}", duration: 0.3, immediateRender: false }}, 4.55);
       out("#hud-step", 4.85); inn("#hud-step2", 5.05);
 
-      // ---------------- YOU walks in (4 steps), stubs the toe
+      // ---------------- YOU walks in: 4 steps (contact / passing), body bob, arm swing; stubs the toe
       const Y = rig("you");
-      Y.pose(0.25, {{ x: 606 }}, 1.65, "none");
-      for (let k = 0; k < 4; k++) {{
-        const t = 0.25 + k * 0.41, a = k % 2 === 0;
-        Y.pose(t, {{ lA: a ? [-24, 0] : [20, 28], lB: a ? [20, 28] : [-24, 0],
-                    aA: a ? [18, -10] : [-16, -14], aB: a ? [-16, 14] : [18, 10] }}, 0.41, "sine.inOut");
-      }}
-      tl.fromTo("#bump", {{ opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.18, ease: "power3.out", immediateRender: false }}, 1.9);
-      tl.fromTo("#bump", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.35, immediateRender: false }}, 2.35);
-      Y.face(1.92, "shocked").pose(1.92, {{ lB: [-55, 95], aA: [150, -20], aB: [-150, 20], lean: -5, y: -40 }}, 0.22, "back.out(2)");
-      Y.pose(2.18, {{ y: 0 }}, 0.2, "power2.in");
-      Y.shake(2.42, 0.5, 2);
-      Y.face(2.55, "sweating").sweat(2.55, 4.4);
-      Y.pose(3.15, {{ lB: [-3, 0], lA: [3, 0], aA: [20, -12], aB: [-20, 12], lean: 4 }}, 0.45);
+      Y.pose(0.25, {{ x: 651 }}, 1.64, "none");
+      const C = (f) => f === "A"
+        ? {{ lA: [-22, 4], lB: [20, 16], aA: [18, -6], aB: [-20, -14], lean: 3, y: 0 }}
+        : {{ lA: [20, 16], lB: [-22, 4], aA: [-20, -14], aB: [18, -6], lean: 3, y: 0 }};
+      const P = (sw) => sw === "A"
+        ? {{ lA: [-4, 42], lB: [2, 0], aA: [2, -6], aB: [-2, -6], lean: 4, y: -14 }}
+        : {{ lA: [2, 0], lB: [-4, 42], aA: [2, -6], aB: [-2, -6], lean: 4, y: -14 }};
+      ["P:A", "C:A", "P:B", "C:B", "P:A", "C:A", "P:B", "C:B"].forEach((k, i) => {{
+        const [kind, leg] = k.split(":"), t = 0.25 + 0.205 * i;
+        Y.pose(t, kind === "C" ? C(leg) : P(leg), 0.205, kind === "C" ? "power1.in" : "power1.out");
+      }});
+      // impact: a dip and a recoil, then he grabs the foot and hops
+      tl.fromTo("#bump", {{ opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.16, ease: "power3.out", immediateRender: false }}, 1.9);
+      tl.fromTo("#bump", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, 2.3);
+      Y.face(1.92, "shocked").pose(1.9, {{ lean: -7, y: 10, aA: [40, -20], aB: [-40, 20] }}, 0.08, "power2.out");
+      Y.pose(2.0, {{ lB: [-72, 84], lA: [4, 0], aA: [-14, -24], aB: [-6, -16], lean: 7, y: -46 }}, 0.18, "power3.out");
+      const hops = [[2.18, -8], [2.34, -40], [2.5, -6], [2.66, -36], [2.82, -4]];
+      hops.forEach(([t, yy]) => Y.pose(t, {{ y: yy }}, 0.16, yy < -20 ? "power2.out" : "power2.in"));
+      Y.shake(2.2, 0.6, 1.6);
+      Y.face(2.5, "sweating").sweat(2.5, 4.4);
+      Y.pose(2.98, {{ lB: [-3, 0], lA: [3, 0], aA: [10, -6], aB: [-10, 6], lean: 0, y: 0 }}, 0.3, "power2.inOut");
+      Y.face(3.3, "curious").pose(3.3, {{ lean: 5, aB: [-28, -24] }}, 0.35, "power2.inOut");
 
       // ---------------- paper headline: words as said, punchline in a pill
       inn("#hw0", 2.45); inn("#hw1", 2.7);
@@ -146,10 +155,12 @@ js = f"""
       b1.to(8.7, 420, 0.7, "power3.out"); inn("#cv1", 9.2);
 """
 
-FX = [(0.66, "step"), (1.07, "step"), (1.48, "step"), (1.9, "bump"), (1.95, "blip"),
-      (2.45, "click"), (2.7, "click"), (3.0, "pill"), (4.75, "zoom"), (5.05, "tick"),
-      (5.35, "click"), (5.6, "pill"), (5.75, "click"), (6.45, "whoosh"), (6.9, "click"),
-      (7.7, "click"), (8.1, "whoosh"), (8.3, "click"), (8.7, "thud")]
+FX = [(0.66, "step1"), (1.07, "step2"), (1.48, "step3"), (1.9, "bump"), (1.9, "punch", 0.6),
+      (1.95, "alarm"), (2.34, "step1", 0.5), (2.66, "step2", 0.5), (2.98, "step3", 0.6),
+      (2.45, "click"), (2.7, "click"), (3.0, "pill"), (4.85, "zoom"), (5.05, "tick"),
+      (5.35, "click"), (5.6, "pill"), (5.75, "click"), (6.2, "heartbeat", 0.5), (7.0, "signal"),
+      (6.9, "click"), (7.1, "heartbeat", 0.45), (7.7, "click"), (8.0, "heartbeat", 0.45),
+      (8.2, "whoosh", 0.6), (8.3, "click"), (8.7, "thud"), (8.9, "heartbeat", 0.4), (9.45, "heartbeat", 0.35)]
 
 open("compositions/test.html", "w").write(dual_scene_doc(SID, css, paper, bp, hud, js))
 copy_foley(".")

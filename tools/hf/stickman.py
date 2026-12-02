@@ -137,12 +137,12 @@ function rig(p) {
       if (q.lA) { rot("lA", q.lA[0], t, d, e); rot("kA", q.lA[1], t, d, e); }
       if (q.lB) { rot("lB", q.lB[0], t, d, e); rot("kB", q.lB[1], t, d, e); }
       if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
-      if (q.x !== undefined || q.y !== undefined) {
-        const nx = q.x === undefined ? prev.x : q.x, ny = q.y === undefined ? prev.y : q.y;
-        tl.fromTo("#" + p + "-svg", { x: prev.x, y: prev.y }, { x: nx, y: ny, duration: d, ease: e,
-          immediateRender: !first.xy }, t);
-        first.xy = true; prev.x = nx; prev.y = ny;
-      }
+      ["x", "y"].forEach((k) => {   // x and y tween separately, so a walk's travel and its bob can overlap
+        if (q[k] === undefined) return;
+        tl.fromTo("#" + p + "-svg", { [k]: prev[k] }, { [k]: q[k], duration: d, ease: e,
+          immediateRender: !first[k] }, t);
+        first[k] = true; prev[k] = q[k];
+      });
       return api;
     },
     face(t, name) {

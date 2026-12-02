@@ -15,3 +15,7 @@ work-*/
 
 # Uncompressed render masters (too large for GitHub; final mixes are committed)
 *-nomusic.mp4
+# Mixkit foley: licence forbids redistributing the raw items; fetch with tools/hf/foley/fetch_mixkit.py
+tools/hf/foley/mixkit/*.wav
+tools/hf/foley/mixkit/raw/
+videos/*/assets/foley/

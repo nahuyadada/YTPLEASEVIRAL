@@ -19,102 +19,115 @@ NAVY, NAVY_GRID, LINE = "#0F172A", "#1E293B", "#F1F5F9"
 HOODIE, DANGER, SAFE, ENERGY, COOL = "#E05A3A", "#EF4444", "#10B981", "#F59E0B", "#38BDF8"
 
 # ------------------------------------------------------------------ the host "YOU"
-# Drawn from branding/new-channel/character-sheet.jpg. Box 240x380 (feet ~y 362).
-# Big white head (centre 120,53 r 51, light grey under-shade), wide boxy hoodie wider than
-# the head, fat sleeves, black mitten hands, black waistband, long thick legs, big oval shoes.
-# Pivots: shoulders (74|166, 128), elbows y 180, hips (104|136, 248), knees y 296.
-HEAD = (120, 53, 51)
+# The drawing from branding/new-channel/character-sheet.jpg, traced into rig parts by
+# tools/hf/trace_host.py (-> host_parts.json). Coordinates are the 4x crop: 1040 x 2280.
+# Faces are the sheet's six busts fitted to the head. Arms and legs sit behind the torso,
+# so their tops slide under the hoodie when they swing.
+_HP = None
 
 
-def _hoodie_faces(p):
-    s = f'stroke="{INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"'
-    eyes = f'<circle cx="104" cy="57" r="6.5" fill="{INK}"/><circle cx="137" cy="57" r="6.5" fill="{INK}"/>'
-    brows = f'<path d="M94 42 Q102 37 111 40" {s}/><path d="M130 40 Q139 37 147 42" {s}/>'
-    wavy = f'<path d="M101 86 q4 -5 8 0 t8 0 t8 0 t8 0 t8 0" stroke="{INK}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+def _host_parts():
+    global _HP
+    if _HP is None:
+        import os
+        _HP = json.load(open(os.path.join(os.path.dirname(__file__), "host_parts.json")))
+    return _HP
 
-    def spiral(cx):
-        return (f'<path d="M{cx} 57 a3 3 0 1 1 3 3 a6 6 0 1 1 -6 -6 a9 9 0 1 1 9 9" '
-                f'stroke="{INK}" stroke-width="3.4" stroke-linecap="round" fill="none"/>')
-    f = {
-        "neutral": eyes + brows + f'<path d="M104 80 Q120 92 137 80" {s}/>',
-        "curious": eyes + f'<path d="M94 43 L111 42" {s}/><path d="M129 37 Q138 30 147 37" {s}/>'
-                          f'<path d="M116 86 Q122 81 129 85" {s}/>',
-        "shocked": eyes + f'<path d="M93 38 Q102 31 111 36" {s}/><path d="M130 36 Q139 31 148 38" {s}/>'
-                   f'<ellipse cx="120" cy="85" rx="9" ry="11.5" fill="{INK}"/><ellipse cx="120" cy="91" rx="5.5" ry="4" fill="{HOODIE}"/>',
-        "sweating": eyes + f'<path d="M94 45 L110 38" {s}/><path d="M131 38 L147 45" {s}/>' + wavy +
-                    f'<g id="{p}-drops"><path id="{p}-d1" d="M170 18 q-9 14 0 19 q9 -5 0 -19z" fill="{COOL}"/>'
-                    f'<path id="{p}-d2" d="M72 52 q-7 11 0 15 q7 -4 0 -15z" fill="{COOL}"/></g>',
-        "confident": eyes + f'<path d="M94 41 L111 47" {s}/><path d="M130 43 Q139 35 148 40" {s}/>'
-                            f'<path d="M107 84 Q122 92 136 78" {s}/>',
-        "dizzy": spiral(102) + spiral(135) + wavy,
-    }
-    return "".join(f'<g id="{p}-f-{k}" opacity="{1 if k == "neutral" else 0}">{v}</g>' for k, v in f.items())
+
+HOST_W, HOST_H = 1040, 2280
+# clip polygons (4x crop coordinates) and joint pivots
+ARM_A = [(240, 785), (382, 990), (312, 1300), (297, 1340), (289, 1400), (292, 1665), (55, 1665), (55, 1420),
+         (78, 1200), (150, 820)]
+ARM_B = [(790, 780), (850, 880), (905, 1100), (928, 1400), (925, 1665), (733, 1665), (736, 1400), (720, 1340),
+         (697, 1040)]
+ELBOW_Y = 1180
+PIV = {"aA": (270, 930), "aB": (765, 930), "eA": (220, 1180), "eB": (800, 1180),
+       "lA": (418, 1440), "lB": (598, 1440), "kA": (418, 1760), "kB": (598, 1760), "lean": (500, 2180)}
+
+
+def _poly(pts):
+    return " ".join(f"{x},{y}" for x, y in pts)
 
 
 def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
-    """The host at page position (x, y) = top-left of its 240x380 box. world: paper | blueprint
-    (on blueprint the outline and limbs switch to off-white so he stays visible on navy)."""
+    """The host at page position (x, y) = top-left of his box; scale 1 = 380 px tall
+    (box 173 x 380, feet at ~y + 363*scale). world: paper | blueprint (ink flips to off-white)."""
+    P = _host_parts()
+    L, F = P["layers"], P["faces"]
+    hx, hy, hr = P["head"]
     ink = INK if world == "paper" else LINE
     shadow = "rgba(24,26,31,0.14)" if world == "paper" else "rgba(241,245,249,0.10)"
-    w, h = round(240 * scale, 1), round(380 * scale, 1)
-    ol = f'stroke="{ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
-    cx, cy, r = HEAD
+    k = 380 / HOST_H * scale
+    w, h = round(HOST_W * k, 1), round(HOST_H * k, 1)
+    big = (-400, -400, HOST_W + 800, HOST_H + 800)
 
-    def arm(side, sx):
-        # outlines start below the shoulder / elbow so the fills hide the seams (one continuous sleeve)
-        up = (f'<path d="M{sx} 146 V178" stroke="{ink}" stroke-width="31" stroke-linecap="round"/>'
-              f'<path d="M{sx} 128 V180" stroke="{HOODIE}" stroke-width="21" stroke-linecap="round"/>')
-        fore = (f'<path d="M{sx} 194 V218" stroke="{ink}" stroke-width="29" stroke-linecap="round"/>'
-                f'<path d="M{sx} 172 V218" stroke="{HOODIE}" stroke-width="19" stroke-linecap="round"/>')
-        hand = (f'<path d="M{sx - 12} 226 Q{sx - 16} 252 {sx} 254 Q{sx + 15} 252 {sx + 12} 226 Z" fill="{ink}"/>'
-                f'<ellipse cx="{sx + (9 if side == "B" else -9)}" cy="236" rx="6" ry="9" fill="{ink}"/>')
-        return f'<g id="{pid}-a{side}">{up}<g id="{pid}-e{side}">{hand}{fore}</g></g>'
+    art = (f'<g id="{pid}-art"><path d="{L["orange"]}" fill="{HOODIE}"/>'
+           f'<path d="{L["strings"]}" fill="#FFFFFF"/><path d="{L["ink"]}" fill="{ink}"/></g>')
 
-    def leg(side, hx, toe):
-        ln = f'stroke="{ink}" stroke-width="11" stroke-linecap="round" fill="none"'
-        return (f'<g id="{pid}-l{side}"><path d="M{hx} 248 V296" {ln}/><g id="{pid}-k{side}">'
-                f'<path d="M{hx} 296 V348" {ln}/><ellipse cx="{hx + toe}" cy="352" rx="21" ry="11" fill="{ink}"/></g></g>')
+    def layers(clip):
+        return f'<g clip-path="url(#{pid}-{clip})"><use href="#{pid}-art"/></g>'
 
+    clips = {
+        "uA": f'<polygon points="{_poly([(240, 785), (382, 990), (338, ELBOW_Y + 20), (60, ELBOW_Y + 20), (150, 820)])}"/>',
+        "fA": f'<polygon points="{_poly([(70, ELBOW_Y - 10), (344, ELBOW_Y - 10)] + [p for p in ARM_A if p[1] > ELBOW_Y])}"/>',
+        "uB": f'<polygon points="{_poly([(790, 780), (850, 880), (912, ELBOW_Y + 20), (714, ELBOW_Y + 20), (697, 1040)])}"/>',
+        "fB": f'<polygon points="{_poly([(712, ELBOW_Y - 10), (912, ELBOW_Y - 10)] + [p for p in ARM_B if p[1] > ELBOW_Y])}"/>',
+        "tA": '<rect x="330" y="1400" width="178" height="370"/>', "sA": '<rect x="150" y="1750" width="358" height="480"/>',
+        "tB": '<rect x="508" y="1400" width="182" height="370"/>', "sB": '<rect x="508" y="1750" width="362" height="480"/>',
+    }
+    defs = art + "".join(f'<clipPath id="{pid}-{n}">{c}</clipPath>' for n, c in clips.items())
+    # torso: everything above the legs, minus the two arms (a mask, so the arms' hands are not kept)
+    defs += (f'<mask id="{pid}-torso" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1840" height="2700">'
+             f'<rect x="-400" y="-400" width="1840" height="1845" fill="#fff"/>'
+             f'<polygon points="{_poly(ARM_A)}" fill="#000"/><polygon points="{_poly(ARM_B)}" fill="#000"/></mask>')
+
+    def joint(cx, cy, r, fill):
+        return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"/>'
+
+    def arm(s):
+        ex, ey = PIV["e" + s]
+        return (f'<g id="{pid}-a{s}"><g id="{pid}-e{s}">{joint(ex, ey, 58, HOODIE)}{layers("f" + s)}</g>'
+                f'{layers("u" + s)}</g>')
+
+    def leg(s):
+        kx, ky = PIV["k" + s]
+        return f'<g id="{pid}-l{s}">{layers("t" + s)}<g id="{pid}-k{s}">{joint(kx, ky, 27, ink)}{layers("s" + s)}</g></g>'
+
+    # torso side edges where the sleeves' inner lines were (seen when an arm swings away)
+    edges = (f'<path d="M367 1000 L297 1300 L300 1340 L440 1340 L450 1000 Z M712 1050 L733 1340 L620 1340 L620 1050 Z" fill="{HOODIE}"/>'
+             f'<path d="M367 960 L297 1300 L295 1340 M712 1000 L733 1340" stroke="{ink}" stroke-width="26" stroke-linecap="round" fill="none"/>')
+    faces = ""
+    for name, f in F.items():
+        parts = f'<path d="{f["ink"]}" fill="{INK}"/>'
+        if "red" in f:
+            parts += f'<path d="{f["red"]}" fill="{HOODIE}"/>'
+        if "blue" in f:
+            parts += f'<g id="{pid}-d1"><path d="{f["blue"]}" fill="{COOL}"/></g><g id="{pid}-d2"></g>'
+        faces += f'<g id="{pid}-f-{name}" opacity="{1 if name == "neutral" else 0}">{parts}</g>'
+    head = (f'<g id="{pid}-head"><circle cx="{hx}" cy="{hy}" r="{hr + 4}" fill="#FFFFFF"/>'
+            f'<path d="{L["shade"]}" fill="{SHADE if world == "paper" else "#CBD5E1"}"/>'
+            f'<circle cx="{hx}" cy="{hy}" r="{hr + 14}" fill="none" stroke="{ink}" stroke-width="30"/>{faces}</g>')
     lab = ""
     if label:
         lab = (f'<div class="sm-label" id="{pid}-label" style="left:{x}px;top:{round(y + h + 6, 1)}px;'
                f'width:{w}px">{label}</div>')
-    return f"""<svg class="sm" id="{pid}-svg" viewBox="0 0 240 380" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px" data-layout-allow-overflow>
-  <defs><clipPath id="{pid}-hc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath></defs>
-  <ellipse cx="120" cy="362" rx="82" ry="12" fill="{shadow}"/>
+    return f"""<svg class="sm" id="{pid}-svg" viewBox="0 0 {HOST_W} {HOST_H}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px" data-layout-allow-overflow>
+  <defs>{defs}</defs>
+  <ellipse cx="500" cy="2192" rx="350" ry="46" fill="{shadow}"/>
   <g id="{pid}">
-    {leg("A", 104, -4)}{leg("B", 136, 4)}
-    <g id="{pid}-torso">
-      <rect x="70" y="226" width="100" height="24" rx="7" fill="{ink}"/>
-      <path d="M92 104 Q70 108 68 132 L66 226 Q66 236 76 236 L164 236 Q174 236 174 226 L172 132 Q170 108 148 104 Z" fill="{HOODIE}" {ol}/>
-      <path d="M78 122 Q66 92 94 82 L146 82 Q174 92 162 122 Q142 134 120 134 Q98 134 78 122 Z" fill="{HOODIE}" {ol}/>
-      <path d="M106 120 L120 136 L134 120" fill="none" stroke="{ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-      <path d="M111 124 V154 M129 124 V154" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-      <path d="M107 154 L111 162 L115 154 Z M125 154 L129 162 L133 154 Z" fill="#FFFFFF"/>
-      {arm("A", 74)}{arm("B", 166)}
-      <g id="{pid}-head">
-        <circle cx="{cx}" cy="{cy}" r="{r}" fill="#E4E4E7"/>
-        <circle cx="{cx + 5}" cy="{cy - 6}" r="{r}" fill="#FFFFFF" clip-path="url(#{pid}-hc)"/>
-        <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ink}" stroke-width="5.5"/>
-        {_hoodie_faces(pid)}
-      </g>
-    </g>
+    {leg("A")}{leg("B")}{arm("A")}{arm("B")}
+    <g id="{pid}-torso">{edges}<g mask="url(#{pid}-torso)"><use href="#{pid}-art"/></g>{head}</g>
   </g>
 </svg>{lab}"""
 
 
-# Same rig API as the editorial host, with this figure's pivots
-HOODIE_RIG_JS = (RIG_JS
-                 .replace('aA: ["#" + p + "-aA", "120 122"]', 'aA: ["#" + p + "-aA", "74 128"]')
-                 .replace('aB: ["#" + p + "-aB", "120 122"]', 'aB: ["#" + p + "-aB", "166 128"]')
-                 .replace('eA: ["#" + p + "-eA", "120 178"]', 'eA: ["#" + p + "-eA", "74 180"]')
-                 .replace('eB: ["#" + p + "-eB", "120 178"]', 'eB: ["#" + p + "-eB", "166 180"]')
-                 .replace('lA: ["#" + p + "-lA", "120 228"]', 'lA: ["#" + p + "-lA", "104 248"]')
-                 .replace('lB: ["#" + p + "-lB", "120 228"]', 'lB: ["#" + p + "-lB", "136 248"]')
-                 .replace('kA: ["#" + p + "-kA", "120 292"]', 'kA: ["#" + p + "-kA", "104 296"]')
-                 .replace('kB: ["#" + p + "-kB", "120 292"]', 'kB: ["#" + p + "-kB", "136 296"]')
-                 .replace("aA: 8, aB: -8,", "aA: 4, aB: -4,").replace("lA: 9, lB: -9,", "lA: 2, lB: -2,"))
-assert HOODIE_RIG_JS.count('"74 128"') == 1 and HOODIE_RIG_JS.count('"136 296"') == 1
+SHADE = "#E4E4E7"
+_J = ",\n              ".join(f'{k}: ["#" + p + "-{k if k != "lean" else ""}", "{x} {y}"]'.replace('-", "', '", "')
+                              for k, (x, y) in PIV.items())
+HOODIE_RIG_JS = RIG_JS.replace(RIG_JS[RIG_JS.index("const J = {"):RIG_JS.index("};", RIG_JS.index("const J = {")) + 2],
+                               "const J = { " + _J + " };")
+HOODIE_RIG_JS = HOODIE_RIG_JS.replace("aA: 8, aB: -8, eA: 0, eB: 0, lA: 9, lB: -9,", "aA: 0, aB: 0, eA: 0, eB: 0, lA: 0, lB: 0,")
+assert '"270 930"' in HOODIE_RIG_JS and '"500 2180"' in HOODIE_RIG_JS
 
 # ------------------------------------------------------------------ CSS
 DUAL_CSS = f"""
@@ -282,43 +295,44 @@ def dual_root_doc(total, hosts, audio_html):
 """
 
 
-# ------------------------------------------------------------------ foley (earshot)
-# Custom foley for this channel, made with earshot (github.com/Leonxlnx/earshot, MIT; every sound
-# rendered by code, ours to use). Regenerate: cd tools/hf/foley && earshot make --spec spec.json -o .
-# name -> (file, volume, file duration s, peak s). A cue at t starts the file at t - peak so the hit
-# lands on the frame (earshot: "start it at t minus peak_s").
-FOLEY_DIR = __import__("os").path.join(__import__("os").path.dirname(__file__), "foley")
-FOLEY = {
-    "step":      ("step.mp3", 0.30, 0.408, 0.12),       # step/wood
-    "bump":      ("bump.mp3", 0.50, 0.360, 0.02),       # knock/table - a stubbed toe, a hit on wood
-    "pill":      ("pill.mp3", 0.55, 0.096, 0.01),       # thump/appear - pill badge / card appears
-    "click":     ("click.mp3", 0.32, 0.096, 0.00),      # tick/key - a word or callout highlighted
-    "tick":      ("tick.mp3", 0.28, 0.288, 0.04),       # stopwatch/tick - HUD step / timer
-    "whoosh":    ("whoosh.mp3", 0.32, 0.264, 0.08),     # flick/thin - quick move, signal travelling
-    "zoom":      ("zoom.mp3", 0.40, 2.016, 0.55),       # whoosh/deep - Story -> X-Ray zoom
-    "heartbeat": ("heartbeat.mp3", 0.45, 3.480, 2.73),  # heart/beat - lub-dub lub-dub
-    "thud":      ("thud.mp3", 0.50, 0.240, 0.03),       # thump/door - red warning / failure
-    "blip":      ("blip.mp3", 0.28, 0.192, 0.01),       # blip/soft - status pill change
-}
+# ------------------------------------------------------------------ foley (real recordings, Mixkit)
+# Real recorded foley from Mixkit (Sound Effects Free License: free for commercial YouTube videos, no
+# attribution; raw files must not be redistributed, so they are fetched, not committed). Fetch + trim +
+# measure once per checkout:  python tools/hf/foley/fetch_mixkit.py  (-> tools/hf/foley/mixkit/foley.json)
+# Each file is level-matched and its hit time measured; a cue at t starts the file at t - peak so the hit
+# lands on the frame. Names: step1..3, bump, punch, pill, click, tick, whoosh, zoom, heartbeat, thud,
+# alarm, signal.
+FOLEY_DIR = __import__("os").path.join(__import__("os").path.dirname(__file__), "foley", "mixkit")
+FOLEY_VOL = 0.9
 
 
-def foley_tags(events, track=4):
-    """events: [(t_hit_seconds, name)] -> <audio> clips from assets/foley/, peak placed on t_hit."""
-    out, lane_end = [], {}
-    for i, (t, name) in enumerate(sorted(events)):
-        f, vol, dur, peak = FOLEY[name]
-        start = max(0.0, round(t - peak, 3))
+def _foley():
+    import os
+    f = os.path.join(FOLEY_DIR, "foley.json")
+    if not os.path.exists(f):
+        raise SystemExit("Foley not fetched yet: run  python tools/hf/foley/fetch_mixkit.py")
+    return json.load(open(f))
+
+
+def foley_tags(events, track=4, vol=None):
+    """events: [(t_hit_seconds, name) or (t, name, volume)] -> <audio> clips from assets/foley/."""
+    F, out, lane_end = _foley(), [], {}
+    for i, ev in enumerate(sorted(events)):
+        t, name = ev[0], ev[1]
+        v = ev[2] if len(ev) > 2 else (vol or FOLEY_VOL)
+        m = F[name]
+        start = max(0.0, round(t - m["peak"], 3))
         lane = track
         while lane_end.get(lane, -1) > start:
             lane += 1
-        lane_end[lane] = start + dur
-        out.append(f'      <audio id="fx{i}" class="clip" src="assets/foley/{f}" data-start="{start}" '
-                   f'data-duration="{dur}" data-track-index="{lane}" data-volume="{vol}"></audio>')
+        lane_end[lane] = start + m["dur"]
+        out.append(f'      <audio id="fx{i}" class="clip" src="assets/foley/{m["file"]}" data-start="{start}" '
+                   f'data-duration="{m["dur"]}" data-track-index="{lane}" data-volume="{v}"></audio>')
     return "\n".join(out)
 
 
 def copy_foley(project_dir):
     import os, shutil
     os.makedirs(os.path.join(project_dir, "assets/foley"), exist_ok=True)
-    for f, *_ in FOLEY.values():
-        shutil.copy(os.path.join(FOLEY_DIR, f), os.path.join(project_dir, "assets/foley", f))
+    for m in _foley().values():
+        shutil.copy(os.path.join(FOLEY_DIR, m["file"]), os.path.join(project_dir, "assets/foley", m["file"]))
