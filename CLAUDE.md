@@ -235,6 +235,11 @@ Stack Economics videos (`videos/01–06…`) keep the dark editorial look above.
   from the joint angles: each sleeve is one path shoulder → elbow → wrist, each leg one rounded stroke,
   outlines painted before fills, so joints never crack. (Cutting the traced drawing into parts was rejected:
   it cracked at the knees and shoulders.)
+  - **Arms are separate outlined shapes in front of the torso** (outline starts just below the shoulder, so no
+    seam there). Never draw sleeve seam lines on top of the body: they show as crossed lines when an arm swings in.
+  - **Arm guard (in the rig):** an arm never swings inward across the body; the rig clamps it to hang at the
+    side. A pose that really reaches across (grabbing a foot, pointing across) must say `cross: true`.
+    Walk cycles swing the arms outward only, so the hands never bunch up over the shorts.
   - **Look:** white-head stickman with a white `#FFFFFF` head and a 4–5 px `#181A1F` outline. No nose, ears or hair.
   - **Face:** dot eyes, floating brows and a mouth line.
   - **Clothes and limbs:** a flat **burnt-orange hoodie `#E05A3A`** with two white drawstrings and no tie. Charcoal stick limbs with rounded caps and dark oval shoes.

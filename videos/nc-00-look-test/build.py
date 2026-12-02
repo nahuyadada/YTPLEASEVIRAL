@@ -102,11 +102,11 @@ js = f"""
       const Y = rig("you");
       Y.pose(0.25, {{ x: 674 }}, 1.64, "none");
       const C = (f) => f === "A"
-        ? {{ lA: [-22, 4], lB: [20, 16], aA: [18, -6], aB: [-20, -14], lean: 3, y: 0 }}
-        : {{ lA: [20, 16], lB: [-22, 4], aA: [-20, -14], aB: [18, -6], lean: 3, y: 0 }};
+        ? {{ lA: [-22, 4], lB: [20, 16], aA: [15, -4], aB: [-6, -2], lean: 3, y: 0 }}
+        : {{ lA: [20, 16], lB: [-22, 4], aA: [6, -2], aB: [-15, 4], lean: 3, y: 0 }};
       const P = (sw) => sw === "A"
-        ? {{ lA: [-4, 42], lB: [2, 0], aA: [2, -6], aB: [-2, -6], lean: 4, y: -14 }}
-        : {{ lA: [2, 0], lB: [-4, 42], aA: [2, -6], aB: [-2, -6], lean: 4, y: -14 }};
+        ? {{ lA: [-4, 42], lB: [2, 0], aA: [8, -6], aB: [-8, -6], lean: 4, y: -14 }}
+        : {{ lA: [2, 0], lB: [-4, 42], aA: [8, -6], aB: [-8, -6], lean: 4, y: -14 }};
       ["P:A", "C:A", "P:B", "C:B", "P:A", "C:A", "P:B", "C:B"].forEach((k, i) => {{
         const [kind, leg] = k.split(":"), t = 0.25 + 0.205 * i;
         Y.pose(t, kind === "C" ? C(leg) : P(leg), 0.205, kind === "C" ? "power1.in" : "power1.out");
@@ -115,7 +115,7 @@ js = f"""
       tl.fromTo("#bump", {{ opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }}, {{ opacity: 1, scale: 1, duration: 0.16, ease: "power3.out", immediateRender: false }}, 1.9);
       tl.fromTo("#bump", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, 2.3);
       Y.face(1.92, "shocked").pose(1.9, {{ lean: -7, y: 10, aA: [40, -20], aB: [-40, 20] }}, 0.08, "power2.out");
-      Y.pose(2.0, {{ lB: [-72, 84], lA: [4, 0], aA: [-14, -24], aB: [-6, -16], lean: 7, y: -46 }}, 0.18, "power3.out");
+      Y.pose(2.0, {{ lB: [-72, 84], lA: [4, 0], aA: [-14, -24], aB: [-6, -16], lean: 7, y: -46, cross: true }}, 0.18, "power3.out");
       const hops = [[2.18, -8], [2.34, -40], [2.5, -6], [2.66, -36], [2.82, -4]];
       hops.forEach(([t, yy]) => Y.pose(t, {{ y: yy }}, 0.16, yy < -20 ? "power2.out" : "power2.in"));
       Y.shake(2.2, 0.6, 1.6);

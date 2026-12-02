@@ -62,11 +62,17 @@ def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
         if "blue" in f:
             parts += f'<g id="{pid}-d1"><path d="{f["blue"]}" fill="{COOL}"/></g><g id="{pid}-d2"></g>'
         faces += f'<g id="{pid}-f-{name}" opacity="{1 if name == "neutral" else 0}">{parts}</g>'
-    arm_o = lambda s: f'<path id="{pid}-o{s}" fill="none" stroke="{ink}" stroke-width="{G["sleeve"] + 2 * o}" stroke-linecap="round" stroke-linejoin="round"/>'
-    arm_f = lambda s: f'<path id="{pid}-i{s}" fill="none" stroke="{HOODIE}" stroke-width="{G["sleeve"]}" stroke-linecap="round" stroke-linejoin="round"/>'
-    hand = lambda s: (f'<g id="{pid}-h{s}"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="{ink}"/>'
-                      f'<ellipse cx="{-11 if s == "A" else 11}" cy="7" rx="5.5" ry="8.5" fill="{ink}" '
-                      f'transform="rotate({25 if s == "A" else -25} {-11 if s == "A" else 11} 7)"/></g>')
+    def arm(s):
+        # an arm is its own outlined shape in front of the torso: outline from just below the shoulder (so no
+        # seam where it joins the body), fill from the shoulder, a round cuff, then the mitten
+        ow, fw = G["sleeve"] + 2 * o, G["sleeve"]
+        return (f'<g id="{pid}-arm{s}"><path id="{pid}-o{s}" fill="none" stroke="{ink}" stroke-width="{ow}" '
+                f'stroke-linecap="butt" stroke-linejoin="round"/><circle id="{pid}-co{s}" r="{ow / 2}" fill="{ink}"/>'
+                f'<path id="{pid}-i{s}" fill="none" stroke="{HOODIE}" stroke-width="{fw}" stroke-linecap="butt" '
+                f'stroke-linejoin="round"/><circle id="{pid}-ci{s}" r="{fw / 2}" fill="{HOODIE}"/>'
+                f'<g id="{pid}-h{s}"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="{ink}"/>'
+                f'<ellipse cx="{-11 if s == "A" else 11}" cy="7" rx="5.5" ry="8.5" fill="{ink}" '
+                f'transform="rotate({25 if s == "A" else -25} {-11 if s == "A" else 11} 7)"/></g></g>')
     leg = lambda s: (f'<path id="{pid}-g{s}" fill="none" stroke="{ink}" stroke-width="{G["leg"]}" stroke-linecap="round" stroke-linejoin="round"/>'
                      f'<ellipse id="{pid}-s{s}" cx="0" cy="0" rx="21" ry="11" fill="{ink}"/>')
     lab = ""
@@ -79,12 +85,8 @@ def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
     {leg("A")}{leg("B")}
     <rect x="80" y="228" width="80" height="26" rx="8" fill="{ink}"/>
     <path d="{TORSO}" fill="{ink}" stroke="{ink}" stroke-width="{2 * o}" stroke-linejoin="round"/>
-    {arm_o("A")}{arm_o("B")}
     <path d="{TORSO}" fill="{HOODIE}"/>
-    {arm_f("A")}{arm_f("B")}
-    <path id="{pid}-mA" fill="none" stroke="{ink}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path id="{pid}-mB" fill="none" stroke="{ink}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    {hand("A")}{hand("B")}
+    {arm("A")}{arm("B")}
     <path d="{HOOD}" fill="{HOODIE}" stroke="{ink}" stroke-width="{o}" stroke-linejoin="round"/>
     <path d="M107 124 L120 139 L133 124" fill="none" stroke="{ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="111" cy="131" r="3.6" fill="{ink}"/><circle cx="129" cy="131" r="3.6" fill="{ink}"/>
@@ -114,15 +116,11 @@ function rig(p) {
       const d1 = dir(a), d2 = dir(a + e);
       const elb = [sh[0] + G.upper * d1[0], sh[1] + G.upper * d1[1]];
       const wr = [elb[0] + G.fore * d2[0], elb[1] + G.fore * d2[1]];
-      const d = "M" + f1(sh[0]) + " " + f1(sh[1]) + " L" + f1(elb[0]) + " " + f1(elb[1]) + " L" + f1(wr[0]) + " " + f1(wr[1]);
-      el("o" + s).setAttribute("d", d); el("i" + s).setAttribute("d", d);
-      const sg = s === "A" ? 1 : -1, w2 = G.sleeve / 2;
-      const n1 = [d1[1] * sg, -d1[0] * sg], n2 = [d2[1] * sg, -d2[0] * sg];   // normals toward the body
-      const pa = [sh[0] + 0.5 * G.upper * d1[0] + w2 * n1[0], sh[1] + 0.5 * G.upper * d1[1] + w2 * n1[1]];
-      const nm = [(n1[0] + n2[0]) / 2, (n1[1] + n2[1]) / 2];
-      const pe = [elb[0] + w2 * nm[0], elb[1] + w2 * nm[1]];
-      const pw = [wr[0] - 3 * d2[0] + w2 * n2[0], wr[1] - 3 * d2[1] + w2 * n2[1]];
-      el("m" + s).setAttribute("d", "M" + f1(pa[0]) + " " + f1(pa[1]) + " L" + f1(pe[0]) + " " + f1(pe[1]) + " L" + f1(pw[0]) + " " + f1(pw[1]));
+      const P = (q) => f1(q[0]) + " " + f1(q[1]);
+      const p0 = [sh[0] + 10 * d1[0], sh[1] + 10 * d1[1]];
+      el("o" + s).setAttribute("d", "M" + P(p0) + " L" + P(elb) + " L" + P(wr));
+      el("i" + s).setAttribute("d", "M" + P(sh) + " L" + P(elb) + " L" + P(wr));
+      ["co", "ci"].forEach((c) => { el(c + s).setAttribute("cx", f1(wr[0])); el(c + s).setAttribute("cy", f1(wr[1])); });
       el("h" + s).setAttribute("transform", "translate(" + f1(wr[0]) + " " + f1(wr[1]) + ") rotate(" + f1(a + e) + ")");
       const hp = G["h" + s], l = st["l" + s], k = st["k" + s];
       const t1 = dir(l), t2 = dir(l + k);
@@ -148,7 +146,17 @@ function rig(p) {
     pose(t, q, d, e) {
       d = d === undefined ? 0.45 : d; e = e || "power3.out";
       ["A", "B"].forEach((s) => {
-        if (q["a" + s]) { rot("a" + s, q["a" + s][0], t, d, e); rot("e" + s, q["a" + s][1], t, d, e); }
+        if (q["a" + s]) {
+          // guard: arms and hands never swing in across the body (the bunched-hands / crossed-lines look)
+          // unless the pose asks for it with cross: true (e.g. grabbing a foot, pointing across)
+          let [sa, se] = q["a" + s];
+          if (!q.cross) {
+            const sg = s === "A" ? 1 : -1;            // A swings out with +, B with -
+            if (sa * sg < 3) sa = 3 * sg;
+            if ((sa + se) * sg < 0) se = -sa;
+          }
+          rot("a" + s, sa, t, d, e); rot("e" + s, se, t, d, e);
+        }
         if (q["l" + s]) { rot("l" + s, q["l" + s][0], t, d, e); rot("k" + s, q["l" + s][1], t, d, e); }
       });
       if (q.lean !== undefined) rot("lean", q.lean, t, d, e);

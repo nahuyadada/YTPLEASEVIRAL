@@ -49,12 +49,8 @@
     <path id="you-gA" fill="none" stroke="#181A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="you-sA" cx="0" cy="0" rx="21" ry="11" fill="#181A1F"/><path id="you-gB" fill="none" stroke="#181A1F" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse id="you-sB" cx="0" cy="0" rx="21" ry="11" fill="#181A1F"/>
     <rect x="80" y="228" width="80" height="26" rx="8" fill="#181A1F"/>
     <path d="M96 108 Q81 112 79 138 L75 228 Q74 241 87 241 L153 241 Q166 241 165 228 L161 138 Q159 112 144 108 Z" fill="#181A1F" stroke="#181A1F" stroke-width="10" stroke-linejoin="round"/>
-    <path id="you-oA" fill="none" stroke="#181A1F" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/><path id="you-oB" fill="none" stroke="#181A1F" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M96 108 Q81 112 79 138 L75 228 Q74 241 87 241 L153 241 Q166 241 165 228 L161 138 Q159 112 144 108 Z" fill="#E05A3A"/>
-    <path id="you-iA" fill="none" stroke="#E05A3A" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/><path id="you-iB" fill="none" stroke="#E05A3A" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
-    <path id="you-mA" fill="none" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path id="you-mB" fill="none" stroke="#181A1F" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <g id="you-hA"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="#181A1F"/><ellipse cx="-11" cy="7" rx="5.5" ry="8.5" fill="#181A1F" transform="rotate(25 -11 7)"/></g><g id="you-hB"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="#181A1F"/><ellipse cx="11" cy="7" rx="5.5" ry="8.5" fill="#181A1F" transform="rotate(-25 11 7)"/></g>
+    <g id="you-armA"><path id="you-oA" fill="none" stroke="#181A1F" stroke-width="35" stroke-linecap="butt" stroke-linejoin="round"/><circle id="you-coA" r="17.5" fill="#181A1F"/><path id="you-iA" fill="none" stroke="#E05A3A" stroke-width="25" stroke-linecap="butt" stroke-linejoin="round"/><circle id="you-ciA" r="12.5" fill="#E05A3A"/><g id="you-hA"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="#181A1F"/><ellipse cx="-11" cy="7" rx="5.5" ry="8.5" fill="#181A1F" transform="rotate(25 -11 7)"/></g></g><g id="you-armB"><path id="you-oB" fill="none" stroke="#181A1F" stroke-width="35" stroke-linecap="butt" stroke-linejoin="round"/><circle id="you-coB" r="17.5" fill="#181A1F"/><path id="you-iB" fill="none" stroke="#E05A3A" stroke-width="25" stroke-linecap="butt" stroke-linejoin="round"/><circle id="you-ciB" r="12.5" fill="#E05A3A"/><g id="you-hB"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="#181A1F"/><ellipse cx="11" cy="7" rx="5.5" ry="8.5" fill="#181A1F" transform="rotate(-25 11 7)"/></g></g>
     <path d="M79 128 Q66 98 95 88 L145 88 Q174 98 161 128 Q142 140 120 140 Q98 140 79 128 Z" fill="#E05A3A" stroke="#181A1F" stroke-width="5" stroke-linejoin="round"/>
     <path d="M107 124 L120 139 L133 124" fill="none" stroke="#181A1F" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="111" cy="131" r="3.6" fill="#181A1F"/><circle cx="129" cy="131" r="3.6" fill="#181A1F"/>
@@ -221,15 +217,11 @@ function rig(p) {
       const d1 = dir(a), d2 = dir(a + e);
       const elb = [sh[0] + G.upper * d1[0], sh[1] + G.upper * d1[1]];
       const wr = [elb[0] + G.fore * d2[0], elb[1] + G.fore * d2[1]];
-      const d = "M" + f1(sh[0]) + " " + f1(sh[1]) + " L" + f1(elb[0]) + " " + f1(elb[1]) + " L" + f1(wr[0]) + " " + f1(wr[1]);
-      el("o" + s).setAttribute("d", d); el("i" + s).setAttribute("d", d);
-      const sg = s === "A" ? 1 : -1, w2 = G.sleeve / 2;
-      const n1 = [d1[1] * sg, -d1[0] * sg], n2 = [d2[1] * sg, -d2[0] * sg];   // normals toward the body
-      const pa = [sh[0] + 0.5 * G.upper * d1[0] + w2 * n1[0], sh[1] + 0.5 * G.upper * d1[1] + w2 * n1[1]];
-      const nm = [(n1[0] + n2[0]) / 2, (n1[1] + n2[1]) / 2];
-      const pe = [elb[0] + w2 * nm[0], elb[1] + w2 * nm[1]];
-      const pw = [wr[0] - 3 * d2[0] + w2 * n2[0], wr[1] - 3 * d2[1] + w2 * n2[1]];
-      el("m" + s).setAttribute("d", "M" + f1(pa[0]) + " " + f1(pa[1]) + " L" + f1(pe[0]) + " " + f1(pe[1]) + " L" + f1(pw[0]) + " " + f1(pw[1]));
+      const P = (q) => f1(q[0]) + " " + f1(q[1]);
+      const p0 = [sh[0] + 10 * d1[0], sh[1] + 10 * d1[1]];
+      el("o" + s).setAttribute("d", "M" + P(p0) + " L" + P(elb) + " L" + P(wr));
+      el("i" + s).setAttribute("d", "M" + P(sh) + " L" + P(elb) + " L" + P(wr));
+      ["co", "ci"].forEach((c) => { el(c + s).setAttribute("cx", f1(wr[0])); el(c + s).setAttribute("cy", f1(wr[1])); });
       el("h" + s).setAttribute("transform", "translate(" + f1(wr[0]) + " " + f1(wr[1]) + ") rotate(" + f1(a + e) + ")");
       const hp = G["h" + s], l = st["l" + s], k = st["k" + s];
       const t1 = dir(l), t2 = dir(l + k);
@@ -255,7 +247,17 @@ function rig(p) {
     pose(t, q, d, e) {
       d = d === undefined ? 0.45 : d; e = e || "power3.out";
       ["A", "B"].forEach((s) => {
-        if (q["a" + s]) { rot("a" + s, q["a" + s][0], t, d, e); rot("e" + s, q["a" + s][1], t, d, e); }
+        if (q["a" + s]) {
+          // guard: arms and hands never swing in across the body (the bunched-hands / crossed-lines look)
+          // unless the pose asks for it with cross: true (e.g. grabbing a foot, pointing across)
+          let [sa, se] = q["a" + s];
+          if (!q.cross) {
+            const sg = s === "A" ? 1 : -1;            // A swings out with +, B with -
+            if (sa * sg < 3) sa = 3 * sg;
+            if ((sa + se) * sg < 0) se = -sa;
+          }
+          rot("a" + s, sa, t, d, e); rot("e" + s, se, t, d, e);
+        }
         if (q["l" + s]) { rot("l" + s, q["l" + s][0], t, d, e); rot("k" + s, q["l" + s][1], t, d, e); }
       });
       if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
@@ -309,11 +311,11 @@ function rig(p) {
       const Y = rig("you");
       Y.pose(0.25, { x: 674 }, 1.64, "none");
       const C = (f) => f === "A"
-        ? { lA: [-22, 4], lB: [20, 16], aA: [18, -6], aB: [-20, -14], lean: 3, y: 0 }
-        : { lA: [20, 16], lB: [-22, 4], aA: [-20, -14], aB: [18, -6], lean: 3, y: 0 };
+        ? { lA: [-22, 4], lB: [20, 16], aA: [15, -4], aB: [-6, -2], lean: 3, y: 0 }
+        : { lA: [20, 16], lB: [-22, 4], aA: [6, -2], aB: [-15, 4], lean: 3, y: 0 };
       const P = (sw) => sw === "A"
-        ? { lA: [-4, 42], lB: [2, 0], aA: [2, -6], aB: [-2, -6], lean: 4, y: -14 }
-        : { lA: [2, 0], lB: [-4, 42], aA: [2, -6], aB: [-2, -6], lean: 4, y: -14 };
+        ? { lA: [-4, 42], lB: [2, 0], aA: [8, -6], aB: [-8, -6], lean: 4, y: -14 }
+        : { lA: [2, 0], lB: [-4, 42], aA: [8, -6], aB: [-8, -6], lean: 4, y: -14 };
       ["P:A", "C:A", "P:B", "C:B", "P:A", "C:A", "P:B", "C:B"].forEach((k, i) => {
         const [kind, leg] = k.split(":"), t = 0.25 + 0.205 * i;
         Y.pose(t, kind === "C" ? C(leg) : P(leg), 0.205, kind === "C" ? "power1.in" : "power1.out");
@@ -322,7 +324,7 @@ function rig(p) {
       tl.fromTo("#bump", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.16, ease: "power3.out", immediateRender: false }, 1.9);
       tl.fromTo("#bump", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 2.3);
       Y.face(1.92, "shocked").pose(1.9, { lean: -7, y: 10, aA: [40, -20], aB: [-40, 20] }, 0.08, "power2.out");
-      Y.pose(2.0, { lB: [-72, 84], lA: [4, 0], aA: [-14, -24], aB: [-6, -16], lean: 7, y: -46 }, 0.18, "power3.out");
+      Y.pose(2.0, { lB: [-72, 84], lA: [4, 0], aA: [-14, -24], aB: [-6, -16], lean: 7, y: -46, cross: true }, 0.18, "power3.out");
       const hops = [[2.18, -8], [2.34, -40], [2.5, -6], [2.66, -36], [2.82, -4]];
       hops.forEach(([t, yy]) => Y.pose(t, { y: yy }, 0.16, yy < -20 ? "power2.out" : "power2.in"));
       Y.shake(2.2, 0.6, 1.6);
