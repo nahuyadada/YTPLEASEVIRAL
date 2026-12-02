@@ -19,10 +19,12 @@ NAVY, NAVY_GRID, LINE = "#0F172A", "#1E293B", "#F1F5F9"
 HOODIE, DANGER, SAFE, ENERGY, COOL = "#E05A3A", "#EF4444", "#10B981", "#F59E0B", "#38BDF8"
 
 # ------------------------------------------------------------------ the host "YOU"
-# The drawing from branding/new-channel/character-sheet.jpg, traced into rig parts by
-# tools/hf/trace_host.py (-> host_parts.json). Coordinates are the 4x crop: 1040 x 2280.
-# Faces are the sheet's six busts fitted to the head. Arms and legs sit behind the torso,
-# so their tops slide under the hoodie when they swing.
+# Body and face style of branding/new-channel/character-sheet.jpg, built for animation:
+#  - the six faces (and the head shade) are traced from the sheet by tools/hf/trace_host.py
+#  - the body is clean vector drawn live by the rig: each sleeve is ONE path shoulder->elbow->wrist and each
+#    leg ONE rounded stroke, recomputed every frame from the joint angles, so joints never crack;
+#    all outlines are painted first and all fills on top, so hoodie + sleeves read as one silhouette.
+# Box 240 x 380 (scale 1 = 380 px tall), feet at y ~362.
 _HP = None
 
 
@@ -34,100 +36,150 @@ def _host_parts():
     return _HP
 
 
-HOST_W, HOST_H = 1040, 2280
-# clip polygons (4x crop coordinates) and joint pivots
-ARM_A = [(240, 785), (382, 990), (312, 1300), (297, 1340), (289, 1400), (292, 1665), (55, 1665), (55, 1420),
-         (78, 1200), (150, 820)]
-ARM_B = [(790, 780), (850, 880), (905, 1100), (928, 1400), (925, 1665), (733, 1665), (736, 1400), (720, 1340),
-         (697, 1040)]
-ELBOW_Y = 1180
-PIV = {"aA": (270, 930), "aB": (765, 930), "eA": (220, 1180), "eB": (800, 1180),
-       "lA": (418, 1440), "lB": (598, 1440), "kA": (418, 1760), "kB": (598, 1760), "lean": (500, 2180)}
-
-
-def _poly(pts):
-    return " ".join(f"{x},{y}" for x, y in pts)
+HEAD_C, HEAD_R = (120, 60), 53
+GEOM = {"sA": [90, 126], "sB": [150, 126], "hA": [109, 246], "hB": [131, 246],
+        "upper": 58, "fore": 50, "thigh": 60, "shin": 56, "sleeve": 25, "ol": 5, "leg": 11}
+TORSO = "M96 108 Q81 112 79 138 L75 228 Q74 241 87 241 L153 241 Q166 241 165 228 L161 138 Q159 112 144 108 Z"
+HOOD = "M79 128 Q66 98 95 88 L145 88 Q174 98 161 128 Q142 140 120 140 Q98 140 79 128 Z"
 
 
 def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
-    """The host at page position (x, y) = top-left of his box; scale 1 = 380 px tall
-    (box 173 x 380, feet at ~y + 363*scale). world: paper | blueprint (ink flips to off-white)."""
+    """The host at page position (x, y) = top-left of his 240x380 box (feet at y + 362*scale).
+    world: paper | blueprint (outline and limbs switch to off-white on navy)."""
     P = _host_parts()
-    L, F = P["layers"], P["faces"]
     hx, hy, hr = P["head"]
     ink = INK if world == "paper" else LINE
     shadow = "rgba(24,26,31,0.14)" if world == "paper" else "rgba(241,245,249,0.10)"
-    k = 380 / HOST_H * scale
-    w, h = round(HOST_W * k, 1), round(HOST_H * k, 1)
-    big = (-400, -400, HOST_W + 800, HOST_H + 800)
-
-    art = (f'<g id="{pid}-art"><path d="{L["orange"]}" fill="{HOODIE}"/>'
-           f'<path d="{L["strings"]}" fill="#FFFFFF"/><path d="{L["ink"]}" fill="{ink}"/></g>')
-
-    def layers(clip):
-        return f'<g clip-path="url(#{pid}-{clip})"><use href="#{pid}-art"/></g>'
-
-    clips = {
-        "uA": f'<polygon points="{_poly([(240, 785), (382, 990), (338, ELBOW_Y + 20), (60, ELBOW_Y + 20), (150, 820)])}"/>',
-        "fA": f'<polygon points="{_poly([(70, ELBOW_Y - 10), (344, ELBOW_Y - 10)] + [p for p in ARM_A if p[1] > ELBOW_Y])}"/>',
-        "uB": f'<polygon points="{_poly([(790, 780), (850, 880), (912, ELBOW_Y + 20), (714, ELBOW_Y + 20), (697, 1040)])}"/>',
-        "fB": f'<polygon points="{_poly([(712, ELBOW_Y - 10), (912, ELBOW_Y - 10)] + [p for p in ARM_B if p[1] > ELBOW_Y])}"/>',
-        "tA": '<rect x="330" y="1400" width="178" height="370"/>', "sA": '<rect x="150" y="1750" width="358" height="480"/>',
-        "tB": '<rect x="508" y="1400" width="182" height="370"/>', "sB": '<rect x="508" y="1750" width="362" height="480"/>',
-    }
-    defs = art + "".join(f'<clipPath id="{pid}-{n}">{c}</clipPath>' for n, c in clips.items())
-    # torso: everything above the legs, minus the two arms (a mask, so the arms' hands are not kept)
-    defs += (f'<mask id="{pid}-torso" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1840" height="2700">'
-             f'<rect x="-400" y="-400" width="1840" height="1845" fill="#fff"/>'
-             f'<polygon points="{_poly(ARM_A)}" fill="#000"/><polygon points="{_poly(ARM_B)}" fill="#000"/></mask>')
-
-    def joint(cx, cy, r, fill):
-        return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{fill}"/>'
-
-    def arm(s):
-        ex, ey = PIV["e" + s]
-        return (f'<g id="{pid}-a{s}"><g id="{pid}-e{s}">{joint(ex, ey, 58, HOODIE)}{layers("f" + s)}</g>'
-                f'{layers("u" + s)}</g>')
-
-    def leg(s):
-        kx, ky = PIV["k" + s]
-        return f'<g id="{pid}-l{s}">{layers("t" + s)}<g id="{pid}-k{s}">{joint(kx, ky, 27, ink)}{layers("s" + s)}</g></g>'
-
-    # torso side edges where the sleeves' inner lines were (seen when an arm swings away)
-    edges = (f'<path d="M367 1000 L297 1300 L300 1340 L440 1340 L450 1000 Z M712 1050 L733 1340 L620 1340 L620 1050 Z" fill="{HOODIE}"/>'
-             f'<path d="M367 960 L297 1300 L295 1340 M712 1000 L733 1340" stroke="{ink}" stroke-width="26" stroke-linecap="round" fill="none"/>')
+    w, h = round(240 * scale, 1), round(380 * scale, 1)
+    G, o = GEOM, GEOM["ol"]
+    k = HEAD_R / hr                                   # traced face space -> head
+    ftf = f"translate({HEAD_C[0]} {HEAD_C[1]}) scale({k:.5f}) translate({-hx} {-hy})"
     faces = ""
-    for name, f in F.items():
+    for name, f in P["faces"].items():
         parts = f'<path d="{f["ink"]}" fill="{INK}"/>'
         if "red" in f:
             parts += f'<path d="{f["red"]}" fill="{HOODIE}"/>'
         if "blue" in f:
             parts += f'<g id="{pid}-d1"><path d="{f["blue"]}" fill="{COOL}"/></g><g id="{pid}-d2"></g>'
         faces += f'<g id="{pid}-f-{name}" opacity="{1 if name == "neutral" else 0}">{parts}</g>'
-    head = (f'<g id="{pid}-head"><circle cx="{hx}" cy="{hy}" r="{hr + 4}" fill="#FFFFFF"/>'
-            f'<path d="{L["shade"]}" fill="{SHADE if world == "paper" else "#CBD5E1"}"/>'
-            f'<circle cx="{hx}" cy="{hy}" r="{hr + 14}" fill="none" stroke="{ink}" stroke-width="30"/>{faces}</g>')
+    arm_o = lambda s: f'<path id="{pid}-o{s}" fill="none" stroke="{ink}" stroke-width="{G["sleeve"] + 2 * o}" stroke-linecap="round" stroke-linejoin="round"/>'
+    arm_f = lambda s: f'<path id="{pid}-i{s}" fill="none" stroke="{HOODIE}" stroke-width="{G["sleeve"]}" stroke-linecap="round" stroke-linejoin="round"/>'
+    hand = lambda s: (f'<g id="{pid}-h{s}"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="{ink}"/>'
+                      f'<ellipse cx="{-11 if s == "A" else 11}" cy="7" rx="5.5" ry="8.5" fill="{ink}" '
+                      f'transform="rotate({25 if s == "A" else -25} {-11 if s == "A" else 11} 7)"/></g>')
+    leg = lambda s: (f'<path id="{pid}-g{s}" fill="none" stroke="{ink}" stroke-width="{G["leg"]}" stroke-linecap="round" stroke-linejoin="round"/>'
+                     f'<ellipse id="{pid}-s{s}" cx="0" cy="0" rx="21" ry="11" fill="{ink}"/>')
     lab = ""
     if label:
         lab = (f'<div class="sm-label" id="{pid}-label" style="left:{x}px;top:{round(y + h + 6, 1)}px;'
                f'width:{w}px">{label}</div>')
-    return f"""<svg class="sm" id="{pid}-svg" viewBox="0 0 {HOST_W} {HOST_H}" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px" data-layout-allow-overflow>
-  <defs>{defs}</defs>
-  <ellipse cx="500" cy="2192" rx="350" ry="46" fill="{shadow}"/>
-  <g id="{pid}">
-    {leg("A")}{leg("B")}{arm("A")}{arm("B")}
-    <g id="{pid}-torso">{edges}<g mask="url(#{pid}-torso)"><use href="#{pid}-art"/></g>{head}</g>
+    return f"""<svg class="sm" id="{pid}-svg" viewBox="0 0 240 380" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="364" rx="78" ry="10" fill="{shadow}"/>
+  <g id="{pid}" data-world="{world}">
+    {leg("A")}{leg("B")}
+    <rect x="80" y="228" width="80" height="26" rx="8" fill="{ink}"/>
+    <path d="{TORSO}" fill="{ink}" stroke="{ink}" stroke-width="{2 * o}" stroke-linejoin="round"/>
+    {arm_o("A")}{arm_o("B")}
+    <path d="{TORSO}" fill="{HOODIE}"/>
+    {arm_f("A")}{arm_f("B")}
+    <path id="{pid}-mA" fill="none" stroke="{ink}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="{pid}-mB" fill="none" stroke="{ink}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    {hand("A")}{hand("B")}
+    <path d="{HOOD}" fill="{HOODIE}" stroke="{ink}" stroke-width="{o}" stroke-linejoin="round"/>
+    <path d="M107 124 L120 139 L133 124" fill="none" stroke="{ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="111" cy="131" r="3.6" fill="{ink}"/><circle cx="129" cy="131" r="3.6" fill="{ink}"/>
+    <path d="M111 132 V160 M129 132 V160" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M107.5 159 L111 167 L114.5 159 Z M125.5 159 L129 167 L132.5 159 Z" fill="#FFFFFF"/>
+    <g id="{pid}-head">
+      <circle cx="{HEAD_C[0]}" cy="{HEAD_C[1]}" r="{HEAD_R}" fill="#FFFFFF"/>
+      <g transform="{ftf}"><path d="{P["layers"]["shade"]}" fill="{SHADE if world == "paper" else "#CBD5E1"}"/>{faces}</g>
+      <circle cx="{HEAD_C[0]}" cy="{HEAD_C[1]}" r="{HEAD_R}" fill="none" stroke="{ink}" stroke-width="5.5"/>
+    </g>
   </g>
 </svg>{lab}"""
 
 
 SHADE = "#E4E4E7"
-_J = ",\n              ".join(f'{k}: ["#" + p + "-{k if k != "lean" else ""}", "{x} {y}"]'.replace('-", "', '", "')
-                              for k, (x, y) in PIV.items())
-HOODIE_RIG_JS = RIG_JS.replace(RIG_JS[RIG_JS.index("const J = {"):RIG_JS.index("};", RIG_JS.index("const J = {")) + 2],
-                               "const J = { " + _J + " };")
-HOODIE_RIG_JS = HOODIE_RIG_JS.replace("aA: 8, aB: -8, eA: 0, eB: 0, lA: 9, lB: -9,", "aA: 0, aB: 0, eA: 0, eB: 0, lA: 0, lB: 0,")
-assert '"270 930"' in HOODIE_RIG_JS and '"500 2180"' in HOODIE_RIG_JS
+HOODIE_RIG_JS = r"""
+function rig(p) {
+  const G = __GEOM__;
+  const st = { aA: 11, eA: -6, aB: -11, eB: 6, lA: 2, kA: 0, lB: -2, kB: 0, lean: 0 };
+  const el = (id) => document.getElementById(p + "-" + id);
+  const root = el("svg").querySelector("#" + p);
+  const dir = (a) => { const r = a * Math.PI / 180; return [-Math.sin(r), Math.cos(r)]; };
+  const f1 = (v) => v.toFixed(1);
+  function draw() {
+    ["A", "B"].forEach((s) => {
+      const sh = G["s" + s], a = st["a" + s], e = st["e" + s];
+      const d1 = dir(a), d2 = dir(a + e);
+      const elb = [sh[0] + G.upper * d1[0], sh[1] + G.upper * d1[1]];
+      const wr = [elb[0] + G.fore * d2[0], elb[1] + G.fore * d2[1]];
+      const d = "M" + f1(sh[0]) + " " + f1(sh[1]) + " L" + f1(elb[0]) + " " + f1(elb[1]) + " L" + f1(wr[0]) + " " + f1(wr[1]);
+      el("o" + s).setAttribute("d", d); el("i" + s).setAttribute("d", d);
+      const sg = s === "A" ? 1 : -1, w2 = G.sleeve / 2;
+      const n1 = [d1[1] * sg, -d1[0] * sg], n2 = [d2[1] * sg, -d2[0] * sg];   // normals toward the body
+      const pa = [sh[0] + 0.5 * G.upper * d1[0] + w2 * n1[0], sh[1] + 0.5 * G.upper * d1[1] + w2 * n1[1]];
+      const nm = [(n1[0] + n2[0]) / 2, (n1[1] + n2[1]) / 2];
+      const pe = [elb[0] + w2 * nm[0], elb[1] + w2 * nm[1]];
+      const pw = [wr[0] - 3 * d2[0] + w2 * n2[0], wr[1] - 3 * d2[1] + w2 * n2[1]];
+      el("m" + s).setAttribute("d", "M" + f1(pa[0]) + " " + f1(pa[1]) + " L" + f1(pe[0]) + " " + f1(pe[1]) + " L" + f1(pw[0]) + " " + f1(pw[1]));
+      el("h" + s).setAttribute("transform", "translate(" + f1(wr[0]) + " " + f1(wr[1]) + ") rotate(" + f1(a + e) + ")");
+      const hp = G["h" + s], l = st["l" + s], k = st["k" + s];
+      const t1 = dir(l), t2 = dir(l + k);
+      const kn = [hp[0] + G.thigh * t1[0], hp[1] + G.thigh * t1[1]];
+      const ft = [kn[0] + G.shin * t2[0], kn[1] + G.shin * t2[1]];
+      el("g" + s).setAttribute("d", "M" + f1(hp[0]) + " " + f1(hp[1] - 6) + " L" + f1(kn[0]) + " " + f1(kn[1]) + " L" + f1(ft[0]) + " " + f1(ft[1]));
+      const sa = (l + k) * 0.6;
+      el("s" + s).setAttribute("transform", "translate(" + f1(ft[0]) + " " + f1(ft[1]) + ") rotate(" + f1(sa) + ") translate(" + (s === "A" ? -4 : 7) + " 3)");
+    });
+    root.setAttribute("transform", "rotate(" + f1(st.lean) + " 120 362)");
+  }
+  draw();
+  const prev = { ...st, x: 0, y: 0 }, first = {};
+  const rot = (k, v, t, d, e) => {
+    const o = { v: prev[k] };
+    tl.fromTo(o, { v: prev[k] }, { v, duration: d, ease: e, immediateRender: !first[k],
+      onUpdate: () => { st[k] = o.v; draw(); } }, t);
+    first[k] = true; prev[k] = v;
+  };
+  Object.keys(st).forEach((k) => rot(k, st[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      ["A", "B"].forEach((s) => {
+        if (q["a" + s]) { rot("a" + s, q["a" + s][0], t, d, e); rot("e" + s, q["a" + s][1], t, d, e); }
+        if (q["l" + s]) { rot("l" + s, q["l" + s][0], t, d, e); rot("k" + s, q["l" + s][1], t, d, e); }
+      });
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      ["x", "y"].forEach((k) => {
+        if (q[k] === undefined) return;
+        tl.fromTo("#" + p + "-svg", { [k]: prev[k] }, { [k]: q[k], duration: d, ease: e, immediateRender: !first[k] }, t);
+        first[k] = true; prev[k] = q[k];
+      });
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {
+      for (let t = t0; t < t1 - 0.5; t += 0.7)
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 1 }, { y: 120, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+      return api;
+    },
+    shake(t, d, deg) {
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+  };
+  return api;
+}
+""".replace("__GEOM__", json.dumps(GEOM))
 
 # ------------------------------------------------------------------ CSS
 DUAL_CSS = f"""

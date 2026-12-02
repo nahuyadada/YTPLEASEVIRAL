@@ -20,7 +20,7 @@ paper = f"""
         <div class="prop" style="left:1100px;top:600px;width:560px;height:30px;border-radius:6px;background:#D9CDB6"></div>
         <div class="prop" style="left:1140px;top:630px;width:30px;height:256px;background:#D9CDB6"></div>
         <div class="prop" style="left:1610px;top:630px;width:30px;height:256px;background:#D9CDB6"></div>
-        {hoodie_svg("you", 150, 196, 1.9)}
+        {hoodie_svg("you", 150, 198, 1.9)}
         <svg id="bump" style="position:absolute;left:1060px;top:786px;width:160px;height:160px;overflow:visible;opacity:0" viewBox="0 0 160 160">
           {"".join(f'<path d="M80 80 L{80 + 70 * __import__("math").cos(a * 0.785):.1f} {80 + 70 * __import__("math").sin(a * 0.785):.1f}" stroke="{DANGER}" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="0.55 1" stroke-dashoffset="-0.45"/>' for a in range(8))}
         </svg>
@@ -84,7 +84,7 @@ js = f"""
       // ---------------- cameras + the zoom from Story into X-Ray
       const A = camera(SID + "-a", {{ x: 0, y: 0, s: 1 }});
       A.to(0, {{ s: 1.03, x: 24 }}, 3.3, "sine.inOut")
-       .to(3.35, {{ x: 94, y: 346, s: 1.8 }}, 0.7, "power2.inOut")
+       .to(3.35, {{ x: 172, y: 346, s: 1.8 }}, 0.7, "power2.inOut")
        .to(4.05, {{ s: 3.6 }}, 0.45, "power2.in")
        .to(4.5, {{ s: 8 }}, 0.5, "power2.in");
       iris("#" + SID + "-b", 4.3, 0.6, 960, 540);
@@ -100,7 +100,7 @@ js = f"""
 
       // ---------------- YOU walks in: 4 steps (contact / passing), body bob, arm swing; stubs the toe
       const Y = rig("you");
-      Y.pose(0.25, {{ x: 651 }}, 1.64, "none");
+      Y.pose(0.25, {{ x: 674 }}, 1.64, "none");
       const C = (f) => f === "A"
         ? {{ lA: [-22, 4], lB: [20, 16], aA: [18, -6], aB: [-20, -14], lean: 3, y: 0 }}
         : {{ lA: [20, 16], lB: [-22, 4], aA: [-20, -14], aB: [18, -6], lean: 3, y: 0 }};

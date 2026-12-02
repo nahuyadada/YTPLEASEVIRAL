@@ -180,7 +180,7 @@ custom programmatic visuals**.
 ## Project files
 
 - `branding/new-channel/` — the second channel's dual-theme spec + 3 reference images.
-- `tools/hf/dualtheme.py` — dual-theme helpers: `hoodie_svg` host (traced from `character-sheet.jpg` by `trace_host.py`) + `HOODIE_RIG_JS`, Mixkit foley (`foley_tags`, fetch with `tools/hf/foley/fetch_mixkit.py`), paper/blueprint layers with `iris()` zoom, HUD, `leader()` callouts, `telemetry()` box. Reference build: `videos/nc-00-look-test/`.
+- `tools/hf/dualtheme.py` — dual-theme helpers: `hoodie_svg` host (sheet style; faces traced by `trace_host.py`) + `HOODIE_RIG_JS`, Mixkit foley (`foley_tags`, fetch with `tools/hf/foley/fetch_mixkit.py`), paper/blueprint layers with `iris()` zoom, HUD, `leader()` callouts, `telemetry()` box. Reference build: `videos/nc-00-look-test/`.
 - `notes/niche_research_and_strategy.md` — full strategy (source of truth if it
   conflicts with this file). Also covers adjacent niches we are *not* doing
   right now (science paradoxes, geopolitics/chokepoint maps).
@@ -229,8 +229,12 @@ Stack Economics videos (`videos/01–06…`) keep the dark editorial look above.
   - safe / intact `#10B981`
   - energy / trigger / motion `#F59E0B`
   - water / cool / oxygen `#38BDF8`
-- **Host "YOU":** the character sheet itself, traced into rig parts by `tools/hf/trace_host.py`
-  (→ `tools/hf/host_parts.json`; re-run if the sheet changes). The six faces are the sheet's busts.
+- **Host "YOU":** the sheet's face and body style, built for animation (`hoodie_svg` + `HOODIE_RIG_JS` in
+  `tools/hf/dualtheme.py`). The six faces and head shade are traced from the sheet's busts by
+  `tools/hf/trace_host.py` (→ `tools/hf/host_parts.json`). The body is clean vector redrawn every frame
+  from the joint angles: each sleeve is one path shoulder → elbow → wrist, each leg one rounded stroke,
+  outlines painted before fills, so joints never crack. (Cutting the traced drawing into parts was rejected:
+  it cracked at the knees and shoulders.)
   - **Look:** white-head stickman with a white `#FFFFFF` head and a 4–5 px `#181A1F` outline. No nose, ears or hair.
   - **Face:** dot eyes, floating brows and a mouth line.
   - **Clothes and limbs:** a flat **burnt-orange hoodie `#E05A3A`** with two white drawstrings and no tie. Charcoal stick limbs with rounded caps and dark oval shoes.
