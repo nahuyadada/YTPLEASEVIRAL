@@ -19,30 +19,34 @@ NAVY, NAVY_GRID, LINE = "#0F172A", "#1E293B", "#F1F5F9"
 HOODIE, DANGER, SAFE, ENERGY, COOL = "#E05A3A", "#EF4444", "#10B981", "#F59E0B", "#38BDF8"
 
 # ------------------------------------------------------------------ the host "YOU"
-# Box 240x380 like the editorial rig. Pivots: shoulders (94|146, 112), elbows +54,
-# hips (108|132, 232), knees +62, feet ~y 356. Head centre (120, 54), r 46.
+# Drawn from branding/new-channel/character-sheet.jpg. Box 240x380 (feet ~y 362).
+# Big white head (centre 120,53 r 51, light grey under-shade), wide boxy hoodie wider than
+# the head, fat sleeves, black mitten hands, black waistband, long thick legs, big oval shoes.
+# Pivots: shoulders (74|166, 128), elbows y 180, hips (104|136, 248), knees y 296.
+HEAD = (120, 53, 51)
 
 
 def _hoodie_faces(p):
-    s = f'stroke="{INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"'
-    eyes = f'<circle cx="104" cy="52" r="5" fill="{INK}"/><circle cx="136" cy="52" r="5" fill="{INK}"/>'
-    brows = f'<path d="M97 39 Q104 35 111 38" {s}/><path d="M129 38 Q136 35 143 39" {s}/>'
-    spiral = lambda cx: (f'<path d="M{cx} 52 a2.5 2.5 0 1 1 2.5 2.5 a5 5 0 1 1 -5 -5 a7.5 7.5 0 1 1 7.5 7.5" '
-                         f'stroke="{INK}" stroke-width="3" stroke-linecap="round" fill="none"/>')
-    wavy = f'<path d="M105 77 q3.75 -5 7.5 0 t7.5 0 t7.5 0 t7.5 0" {s}/>'
+    s = f'stroke="{INK}" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"'
+    eyes = f'<circle cx="104" cy="57" r="6.5" fill="{INK}"/><circle cx="137" cy="57" r="6.5" fill="{INK}"/>'
+    brows = f'<path d="M94 42 Q102 37 111 40" {s}/><path d="M130 40 Q139 37 147 42" {s}/>'
+    wavy = f'<path d="M101 86 q4 -5 8 0 t8 0 t8 0 t8 0 t8 0" stroke="{INK}" stroke-width="4.5" stroke-linecap="round" fill="none"/>'
+
+    def spiral(cx):
+        return (f'<path d="M{cx} 57 a3 3 0 1 1 3 3 a6 6 0 1 1 -6 -6 a9 9 0 1 1 9 9" '
+                f'stroke="{INK}" stroke-width="3.4" stroke-linecap="round" fill="none"/>')
     f = {
-        "neutral": eyes + brows + f'<path d="M107 70 Q120 80 133 70" {s}/>',
-        "curious": eyes + f'<path d="M97 41 L111 41" {s}/><path d="M128 34 Q136 28 144 34" {s}/>'
-                          f'<path d="M113 76 Q119 71 127 75" {s}/>',
-        "shocked": f'<circle cx="104" cy="52" r="6" fill="{INK}"/><circle cx="136" cy="52" r="6" fill="{INK}"/>'
-                   f'<path d="M96 33 Q103 27 111 31" {s}/><path d="M129 31 Q137 27 144 33" {s}/>'
-                   f'<ellipse cx="120" cy="77" rx="8" ry="10" fill="{INK}"/><ellipse cx="120" cy="82" rx="4.5" ry="3.5" fill="{HOODIE}"/>',
-        "sweating": eyes + f'<path d="M97 42 L111 36" {s}/><path d="M129 36 L143 42" {s}/>' + wavy +
-                    f'<g id="{p}-drops"><path id="{p}-d1" d="M164 30 q-7 12 0 16 q7 -4 0 -16z" fill="{COOL}"/>'
-                    f'<path id="{p}-d2" d="M78 44 q-6 10 0 13 q6 -3 0 -13z" fill="{COOL}"/></g>',
-        "confident": eyes + f'<path d="M97 38 L111 43" {s}/><path d="M129 41 Q136 34 144 37" {s}/>'
-                            f'<path d="M108 72 Q123 80 135 67" {s}/>',
-        "dizzy": spiral(102) + spiral(134) + brows + wavy,
+        "neutral": eyes + brows + f'<path d="M104 80 Q120 92 137 80" {s}/>',
+        "curious": eyes + f'<path d="M94 43 L111 42" {s}/><path d="M129 37 Q138 30 147 37" {s}/>'
+                          f'<path d="M116 86 Q122 81 129 85" {s}/>',
+        "shocked": eyes + f'<path d="M93 38 Q102 31 111 36" {s}/><path d="M130 36 Q139 31 148 38" {s}/>'
+                   f'<ellipse cx="120" cy="85" rx="9" ry="11.5" fill="{INK}"/><ellipse cx="120" cy="91" rx="5.5" ry="4" fill="{HOODIE}"/>',
+        "sweating": eyes + f'<path d="M94 45 L110 38" {s}/><path d="M131 38 L147 45" {s}/>' + wavy +
+                    f'<g id="{p}-drops"><path id="{p}-d1" d="M170 18 q-9 14 0 19 q9 -5 0 -19z" fill="{COOL}"/>'
+                    f'<path id="{p}-d2" d="M72 52 q-7 11 0 15 q7 -4 0 -15z" fill="{COOL}"/></g>',
+        "confident": eyes + f'<path d="M94 41 L111 47" {s}/><path d="M130 43 Q139 35 148 40" {s}/>'
+                            f'<path d="M107 84 Q122 92 136 78" {s}/>',
+        "dizzy": spiral(102) + spiral(135) + wavy,
     }
     return "".join(f'<g id="{p}-f-{k}" opacity="{1 if k == "neutral" else 0}">{v}</g>' for k, v in f.items())
 
@@ -53,36 +57,47 @@ def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
     ink = INK if world == "paper" else LINE
     shadow = "rgba(24,26,31,0.14)" if world == "paper" else "rgba(241,245,249,0.10)"
     w, h = round(240 * scale, 1), round(380 * scale, 1)
-    ol = f'stroke="{ink}" stroke-width="4.5" stroke-linejoin="round"'
+    ol = f'stroke="{ink}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
+    cx, cy, r = HEAD
 
     def arm(side, sx):
-        sleeve = (f'<path d="M{sx} 112 V166" stroke="{ink}" stroke-width="23" stroke-linecap="round"/>'
-                  f'<path d="M{sx} 112 V166" stroke="{HOODIE}" stroke-width="14" stroke-linecap="round"/>')
-        fore = (f'<path d="M{sx} 166 V212" stroke="{ink}" stroke-width="23" stroke-linecap="round"/>'
-                f'<path d="M{sx} 166 V210" stroke="{HOODIE}" stroke-width="14" stroke-linecap="round"/>'
-                f'<ellipse cx="{sx}" cy="226" rx="11" ry="13" fill="{ink}"/>')
-        return f'<g id="{pid}-a{side}">{sleeve}<g id="{pid}-e{side}">{fore}</g></g>'
+        # outlines start below the shoulder / elbow so the fills hide the seams (one continuous sleeve)
+        up = (f'<path d="M{sx} 146 V178" stroke="{ink}" stroke-width="31" stroke-linecap="round"/>'
+              f'<path d="M{sx} 128 V180" stroke="{HOODIE}" stroke-width="21" stroke-linecap="round"/>')
+        fore = (f'<path d="M{sx} 194 V218" stroke="{ink}" stroke-width="29" stroke-linecap="round"/>'
+                f'<path d="M{sx} 172 V218" stroke="{HOODIE}" stroke-width="19" stroke-linecap="round"/>')
+        hand = (f'<path d="M{sx - 12} 226 Q{sx - 16} 252 {sx} 254 Q{sx + 15} 252 {sx + 12} 226 Z" fill="{ink}"/>'
+                f'<ellipse cx="{sx + (9 if side == "B" else -9)}" cy="236" rx="6" ry="9" fill="{ink}"/>')
+        return f'<g id="{pid}-a{side}">{up}<g id="{pid}-e{side}">{hand}{fore}</g></g>'
 
-    def leg(side, hx):
-        ln = f'stroke="{ink}" stroke-width="9" stroke-linecap="round" fill="none"'
-        return (f'<g id="{pid}-l{side}"><path d="M{hx} 232 V294" {ln}/><g id="{pid}-k{side}">'
-                f'<path d="M{hx} 294 V350" {ln}/><ellipse cx="{hx + 7}" cy="355" rx="16" ry="8.5" fill="{ink}"/></g></g>')
+    def leg(side, hx, toe):
+        ln = f'stroke="{ink}" stroke-width="11" stroke-linecap="round" fill="none"'
+        return (f'<g id="{pid}-l{side}"><path d="M{hx} 248 V296" {ln}/><g id="{pid}-k{side}">'
+                f'<path d="M{hx} 296 V348" {ln}/><ellipse cx="{hx + toe}" cy="352" rx="21" ry="11" fill="{ink}"/></g></g>')
 
     lab = ""
     if label:
         lab = (f'<div class="sm-label" id="{pid}-label" style="left:{x}px;top:{round(y + h + 6, 1)}px;'
                f'width:{w}px">{label}</div>')
     return f"""<svg class="sm" id="{pid}-svg" viewBox="0 0 240 380" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px" data-layout-allow-overflow>
-  <ellipse cx="120" cy="361" rx="70" ry="11" fill="{shadow}"/>
+  <defs><clipPath id="{pid}-hc"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath></defs>
+  <ellipse cx="120" cy="362" rx="82" ry="12" fill="{shadow}"/>
   <g id="{pid}">
-    {leg("A", 108)}{leg("B", 132)}
+    {leg("A", 104, -4)}{leg("B", 136, 4)}
     <g id="{pid}-torso">
-      <rect x="82" y="84" width="76" height="40" rx="20" fill="{HOODIE}" {ol}/>
-      <path d="M92 102 Q120 94 148 102 L158 228 Q158 240 146 240 L94 240 Q82 240 82 228 Z" fill="{HOODIE}" {ol}/>
-      <path d="M112 104 V136 M128 104 V136" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
-      <path d="M109 136 L112 141 L115 136 M125 136 L128 141 L131 136" stroke="#FFFFFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-      {arm("A", 94)}{arm("B", 146)}
-      <g id="{pid}-head"><circle cx="120" cy="54" r="46" fill="#FFFFFF" stroke="{ink}" stroke-width="5"/>{_hoodie_faces(pid)}</g>
+      <rect x="70" y="226" width="100" height="24" rx="7" fill="{ink}"/>
+      <path d="M92 104 Q70 108 68 132 L66 226 Q66 236 76 236 L164 236 Q174 236 174 226 L172 132 Q170 108 148 104 Z" fill="{HOODIE}" {ol}/>
+      <path d="M78 122 Q66 92 94 82 L146 82 Q174 92 162 122 Q142 134 120 134 Q98 134 78 122 Z" fill="{HOODIE}" {ol}/>
+      <path d="M106 120 L120 136 L134 120" fill="none" stroke="{ink}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M111 124 V154 M129 124 V154" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <path d="M107 154 L111 162 L115 154 Z M125 154 L129 162 L133 154 Z" fill="#FFFFFF"/>
+      {arm("A", 74)}{arm("B", 166)}
+      <g id="{pid}-head">
+        <circle cx="{cx}" cy="{cy}" r="{r}" fill="#E4E4E7"/>
+        <circle cx="{cx + 5}" cy="{cy - 6}" r="{r}" fill="#FFFFFF" clip-path="url(#{pid}-hc)"/>
+        <circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{ink}" stroke-width="5.5"/>
+        {_hoodie_faces(pid)}
+      </g>
     </g>
   </g>
 </svg>{lab}"""
@@ -90,16 +105,16 @@ def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
 
 # Same rig API as the editorial host, with this figure's pivots
 HOODIE_RIG_JS = (RIG_JS
-                 .replace('aA: ["#" + p + "-aA", "120 122"]', 'aA: ["#" + p + "-aA", "94 112"]')
-                 .replace('aB: ["#" + p + "-aB", "120 122"]', 'aB: ["#" + p + "-aB", "146 112"]')
-                 .replace('eA: ["#" + p + "-eA", "120 178"]', 'eA: ["#" + p + "-eA", "94 166"]')
-                 .replace('eB: ["#" + p + "-eB", "120 178"]', 'eB: ["#" + p + "-eB", "146 166"]')
-                 .replace('lA: ["#" + p + "-lA", "120 228"]', 'lA: ["#" + p + "-lA", "108 232"]')
-                 .replace('lB: ["#" + p + "-lB", "120 228"]', 'lB: ["#" + p + "-lB", "132 232"]')
-                 .replace('kA: ["#" + p + "-kA", "120 292"]', 'kA: ["#" + p + "-kA", "108 294"]')
-                 .replace('kB: ["#" + p + "-kB", "120 292"]', 'kB: ["#" + p + "-kB", "132 294"]')
-                 .replace("aA: 8, aB: -8,", "aA: 6, aB: -6,").replace("lA: 9, lB: -9,", "lA: 3, lB: -3,"))
-assert HOODIE_RIG_JS.count('"94 112"') == 1 and HOODIE_RIG_JS.count('"132 294"') == 1
+                 .replace('aA: ["#" + p + "-aA", "120 122"]', 'aA: ["#" + p + "-aA", "74 128"]')
+                 .replace('aB: ["#" + p + "-aB", "120 122"]', 'aB: ["#" + p + "-aB", "166 128"]')
+                 .replace('eA: ["#" + p + "-eA", "120 178"]', 'eA: ["#" + p + "-eA", "74 180"]')
+                 .replace('eB: ["#" + p + "-eB", "120 178"]', 'eB: ["#" + p + "-eB", "166 180"]')
+                 .replace('lA: ["#" + p + "-lA", "120 228"]', 'lA: ["#" + p + "-lA", "104 248"]')
+                 .replace('lB: ["#" + p + "-lB", "120 228"]', 'lB: ["#" + p + "-lB", "136 248"]')
+                 .replace('kA: ["#" + p + "-kA", "120 292"]', 'kA: ["#" + p + "-kA", "104 296"]')
+                 .replace('kB: ["#" + p + "-kB", "120 292"]', 'kB: ["#" + p + "-kB", "136 296"]')
+                 .replace("aA: 8, aB: -8,", "aA: 4, aB: -4,").replace("lA: 9, lB: -9,", "lA: 2, lB: -2,"))
+assert HOODIE_RIG_JS.count('"74 128"') == 1 and HOODIE_RIG_JS.count('"136 296"') == 1
 
 # ------------------------------------------------------------------ CSS
 DUAL_CSS = f"""
@@ -265,3 +280,45 @@ def dual_root_doc(total, hosts, audio_html):
   </body>
 </html>
 """
+
+
+# ------------------------------------------------------------------ foley (earshot)
+# Custom foley for this channel, made with earshot (github.com/Leonxlnx/earshot, MIT; every sound
+# rendered by code, ours to use). Regenerate: cd tools/hf/foley && earshot make --spec spec.json -o .
+# name -> (file, volume, file duration s, peak s). A cue at t starts the file at t - peak so the hit
+# lands on the frame (earshot: "start it at t minus peak_s").
+FOLEY_DIR = __import__("os").path.join(__import__("os").path.dirname(__file__), "foley")
+FOLEY = {
+    "step":      ("step.mp3", 0.30, 0.408, 0.12),       # step/wood
+    "bump":      ("bump.mp3", 0.50, 0.360, 0.02),       # knock/table - a stubbed toe, a hit on wood
+    "pill":      ("pill.mp3", 0.55, 0.096, 0.01),       # thump/appear - pill badge / card appears
+    "click":     ("click.mp3", 0.32, 0.096, 0.00),      # tick/key - a word or callout highlighted
+    "tick":      ("tick.mp3", 0.28, 0.288, 0.04),       # stopwatch/tick - HUD step / timer
+    "whoosh":    ("whoosh.mp3", 0.32, 0.264, 0.08),     # flick/thin - quick move, signal travelling
+    "zoom":      ("zoom.mp3", 0.40, 2.016, 0.55),       # whoosh/deep - Story -> X-Ray zoom
+    "heartbeat": ("heartbeat.mp3", 0.45, 3.480, 2.73),  # heart/beat - lub-dub lub-dub
+    "thud":      ("thud.mp3", 0.50, 0.240, 0.03),       # thump/door - red warning / failure
+    "blip":      ("blip.mp3", 0.28, 0.192, 0.01),       # blip/soft - status pill change
+}
+
+
+def foley_tags(events, track=4):
+    """events: [(t_hit_seconds, name)] -> <audio> clips from assets/foley/, peak placed on t_hit."""
+    out, lane_end = [], {}
+    for i, (t, name) in enumerate(sorted(events)):
+        f, vol, dur, peak = FOLEY[name]
+        start = max(0.0, round(t - peak, 3))
+        lane = track
+        while lane_end.get(lane, -1) > start:
+            lane += 1
+        lane_end[lane] = start + dur
+        out.append(f'      <audio id="fx{i}" class="clip" src="assets/foley/{f}" data-start="{start}" '
+                   f'data-duration="{dur}" data-track-index="{lane}" data-volume="{vol}"></audio>')
+    return "\n".join(out)
+
+
+def copy_foley(project_dir):
+    import os, shutil
+    os.makedirs(os.path.join(project_dir, "assets/foley"), exist_ok=True)
+    for f, *_ in FOLEY.values():
+        shutil.copy(os.path.join(FOLEY_DIR, f), os.path.join(project_dir, "assets/foley", f))

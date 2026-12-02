@@ -1,0 +1,12 @@
+{"format": "mp3", "seed": 7, "sounds": [
+  {"name": "step",      "want": "a footstep on a wooden floor", "sound": "step/wood"},
+  {"name": "bump",      "want": "a dull knock on a wooden table", "sound": "knock/table"},
+  {"name": "pill",      "want": "a soft pop for a UI badge appearing", "sound": "thump/appear"},
+  {"name": "click",     "want": "a bright dry ui tick", "sound": "tick/key"},
+  {"name": "tick",      "want": "a small stopwatch tick", "sound": "stopwatch/tick"},
+  {"name": "whoosh",    "want": "a quick soft swish for a camera pan", "sound": "flick/thin"},
+  {"name": "zoom",      "want": "a deep whoosh for a zoom transition", "sound": "whoosh/deep"},
+  {"name": "heartbeat", "want": "a heart beating up close", "sound": "heart/beat"},
+  {"name": "thud",      "want": "a door falling shut, short and low", "sound": "thump/door"},
+  {"name": "blip",      "want": "a short soft digital blip", "sound": "blip/soft"}
+]}

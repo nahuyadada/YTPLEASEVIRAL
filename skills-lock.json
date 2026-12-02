@@ -36,6 +36,13 @@
       "skillPath": "skills/diagram-animation/SKILL.md",
       "computedHash": "66ff5001feaeabfe500f66e52c5547f0ef09fd1475a6242cacd7a829c2b41e2a"
     },
+    "earshot": {
+      "source": "Leonxlnx/earshot",
+      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "sourceType": "github",
+      "skillPath": "skills/earshot/SKILL.md",
+      "computedHash": "4ce67786e15c6018bd50254c159494d6d70c6b051177fc4b4f9aadd5390872d7"
+    },
     "explainer-video": {
       "source": "iart-ai/explainer-video-skills",
       "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
@@ -154,6 +161,13 @@
       "sourceType": "github",
       "skillPath": "skills/media-use/SKILL.md",
       "computedHash": "251986dc3d16275ff87c88f31909bd8eef4aa3aee40415e0ec4a87e65f42b784"
+    },
+    "real-sound": {
+      "source": "Leonxlnx/earshot",
+      "commit": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+      "sourceType": "github",
+      "skillPath": "skills/real-sound/SKILL.md",
+      "computedHash": "0caed483c0c11a7b3dcc7e449d2856a1845a9ea13251f2708ff0e9c4397045fb"
     },
     "remotion-to-hyperframes": {
       "source": "heygen-com/hyperframes",

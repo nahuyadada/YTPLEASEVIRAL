@@ -180,7 +180,7 @@ custom programmatic visuals**.
 ## Project files
 
 - `branding/new-channel/` — the second channel's dual-theme spec + 3 reference images.
-- `tools/hf/dualtheme.py` — dual-theme helpers: `hoodie_svg` host + `HOODIE_RIG_JS`, paper/blueprint layers with `iris()` zoom, HUD, `leader()` callouts, `telemetry()` box. Reference build: `videos/nc-00-look-test/`.
+- `tools/hf/dualtheme.py` — dual-theme helpers: `hoodie_svg` host (drawn from `character-sheet.jpg`) + `HOODIE_RIG_JS`, earshot foley (`foley_tags`), paper/blueprint layers with `iris()` zoom, HUD, `leader()` callouts, `telemetry()` box. Reference build: `videos/nc-00-look-test/`.
 - `notes/niche_research_and_strategy.md` — full strategy (source of truth if it
   conflicts with this file). Also covers adjacent niches we are *not* doing
   right now (science paradoxes, geopolitics/chokepoint maps).
@@ -246,11 +246,17 @@ Stack Economics videos (`videos/01–06…`) keep the dark editorial look above.
 - **Motion and audio:**
   - Everything sits inside the GSAP camera wrapper. **No static hold longer than 2 s.**
   - Tight SFX on every click, pop, swoosh, heartbeat, pill-pop and timer tick.
+  - **Foley comes from earshot** (`pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`; skills
+    `earshot` + `real-sound`), not the Pixabay library. The channel set lives in `tools/hf/foley/`, made from
+    `spec.json` with named design ids and a fixed seed: step, bump, pill, click, tick, whoosh, zoom, heartbeat,
+    thud, blip. Use `foley_tags([(t_hit, name)])` + `copy_foley()` from `tools/hf/dualtheme.py`: each file starts
+    at `t − peak`, so the hit lands on the frame. A sound the set lacks gets a new `spec.json` entry
+    (`earshot sounds` lists the catalogue; `earshot build` makes what it lacks). Keep it to the few moments that
+    matter. Never use synthesised notes, chimes or marimba as effects.
 - **Carried over from Stack Economics:**
   - Inter and tabular figures.
   - Word-level cues from `vo_words.json`, with punchline holds of 0.3–0.4 s.
   - The Cartesia make_vo → build pipeline.
-  - The SFX library.
   - Sourced facts: real numbers get a small on-screen source, and dramatised scenarios say "Illustrative".
 - **Banned:** generic 3D renders, photoreal stock footage, neon purple AI gradients, messy sketch lines.
 
