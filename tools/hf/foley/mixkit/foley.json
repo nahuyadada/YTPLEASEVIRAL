@@ -110,5 +110,173 @@
   "mixkit_id": 2596,
   "title": "Electric whoosh (whoosh)",
   "source": "https://assets.mixkit.co/active_storage/sfx/2596/2596.wav"
+ },
+ "watch_click": {
+  "file": "watch_click.wav",
+  "dur": 0.204,
+  "peak": 0.097,
+  "mixkit_id": 2857,
+  "title": "Gear fast lock tap (click)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2857/2857.wav"
+ },
+ "clock_tick": {
+  "file": "clock_tick.wav",
+  "dur": 6.0,
+  "peak": 0.368,
+  "mixkit_id": 1060,
+  "title": "Wall clock tick tock (clock)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1060/1060.wav"
+ },
+ "room": {
+  "file": "room.wav",
+  "dur": 8.0,
+  "peak": 4.388,
+  "mixkit_id": 1172,
+  "title": "Wind cold interior (wind)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1172/1172.wav"
+ },
+ "powerdown": {
+  "file": "powerdown.wav",
+  "dur": 1.8,
+  "peak": 0.042,
+  "mixkit_id": 2939,
+  "title": "Futuristic device fail (electricity)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2939/2939.wav"
+ },
+ "shimmer": {
+  "file": "shimmer.wav",
+  "dur": 1.4,
+  "peak": 1.377,
+  "mixkit_id": 2352,
+  "title": "Magic glitter or particles (magic)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2352/2352.wav"
+ },
+ "air_whoosh": {
+  "file": "air_whoosh.wav",
+  "dur": 1.4,
+  "peak": 0.489,
+  "mixkit_id": 2604,
+  "title": "Deep air woosh (wind)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2604/2604.wav"
+ },
+ "heart_fast": {
+  "file": "heart_fast.wav",
+  "dur": 3.0,
+  "peak": 2.54,
+  "mixkit_id": 493,
+  "title": "Fast Heartbeat (heartbeat)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/493/493.wav"
+ },
+ "ice": {
+  "file": "ice.wav",
+  "dur": 1.2,
+  "peak": 0.373,
+  "mixkit_id": 2834,
+  "title": "Dropping ice into a glass (glass)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2834/2834.wav"
+ },
+ "heat_drone": {
+  "file": "heat_drone.wav",
+  "dur": 5.0,
+  "peak": 3.573,
+  "mixkit_id": 2745,
+  "title": "Low drone engine hum (sci-fi)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2745/2745.wav"
+ },
+ "impact": {
+  "file": "impact.wav",
+  "dur": 2.5,
+  "peak": 2.172,
+  "mixkit_id": 788,
+  "title": "Big cinematic impact (wind)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/788/788.wav"
+ },
+ "plasma": {
+  "file": "plasma.wav",
+  "dur": 1.82,
+  "peak": 0.059,
+  "mixkit_id": 1679,
+  "title": "Sci fi plasma gun power up (sci-fi)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1679/1679.wav"
+ },
+ "boom": {
+  "file": "boom.wav",
+  "dur": 3.065,
+  "peak": 0.094,
+  "mixkit_id": 1686,
+  "title": "Underground explosion impact echo (explosion)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1686/1686.wav"
+ },
+ "dizzy": {
+  "file": "dizzy.wav",
+  "dur": 1.74,
+  "peak": 0.045,
+  "mixkit_id": 746,
+  "title": "Cartoon dazzle hit and birds (cartoon)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/746/746.wav"
+ },
+ "rewind": {
+  "file": "rewind.wav",
+  "dur": 2.5,
+  "peak": 2.42,
+  "mixkit_id": 1089,
+  "title": "Slow tape rewind cinematic transition (rewind)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1089/1089.wav"
+ },
+ "wade": {
+  "file": "wade.wav",
+  "dur": 1.5,
+  "peak": 1.123,
+  "mixkit_id": 1181,
+  "title": "Sea swimming loop (water)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1181/1181.wav"
+ },
+ "clink": {
+  "file": "clink.wav",
+  "dur": 0.8,
+  "peak": 0.116,
+  "mixkit_id": 154,
+  "title": "A couple of glasses clink (glass)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/154/154.wav"
+ },
+ "glass_ring": {
+  "file": "glass_ring.wav",
+  "dur": 0.382,
+  "peak": 0.012,
+  "mixkit_id": 2936,
+  "title": "Wine glass clink (glass)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/2936/2936.wav"
+ },
+ "sip": {
+  "file": "sip.wav",
+  "dur": 1.464,
+  "peak": 1.247,
+  "mixkit_id": 153,
+  "title": "Mouth sipping a hot small drink (glass)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/153/153.wav"
+ },
+ "end_swoosh": {
+  "file": "end_swoosh.wav",
+  "dur": 2.0,
+  "peak": 0.939,
+  "mixkit_id": 1482,
+  "title": "Ending wind swoosh (wind)",
+  "source": "https://assets.mixkit.co/active_storage/sfx/1482/1482.wav"
+ },
+ "breath": {
+  "file": "breath.wav",
+  "dur": 0.576,
+  "peak": 0.28,
+  "mixkit_id": null,
+  "title": "earshot gasp/breath",
+  "source": "earshot (github.com/Leonxlnx/earshot)"
+ },
+ "steam": {
+  "file": "steam.wav",
+  "dur": 2.469,
+  "peak": 0.133,
+  "mixkit_id": null,
+  "title": "earshot swell/air",
+  "source": "earshot (github.com/Leonxlnx/earshot)"
  }
 }

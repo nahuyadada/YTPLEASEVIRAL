@@ -257,7 +257,13 @@ def telemetry(tid, x, y, w, h, title, color=ENERGY, calm=6, burst=34, length=240
 IRIS_JS = r"""
 // Story -> X-Ray: the blueprint layer opens as a circle from screen point (cx, cy)
 const iris = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(0px at " + cx + "px " + cy + "px)" },
-  { clipPath: "circle(1150px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in" }, t);
+  { clipPath: "circle(1150px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.in", immediateRender: false }, t);
+// The world a scene opens in: startMode(sel, true) = X-Ray already open, false = Story (call once, first)
+const startMode = (sel, open) => tl.fromTo(sel, { clipPath: open ? "circle(1150px at 960px 540px)" : "circle(0px at 960px 540px)" },
+  { clipPath: open ? "circle(1150px at 960px 540px)" : "circle(0px at 960px 540px)", duration: 0.001 }, 0);
+// X-Ray -> Story: the blueprint layer closes back to a point
+const irisClose = (sel, t, d, cx, cy) => tl.fromTo(sel, { clipPath: "circle(1150px at " + cx + "px " + cy + "px)" },
+  { clipPath: "circle(0px at " + cx + "px " + cy + "px)", duration: d, ease: "power2.inOut", immediateRender: false }, t);
 // Stopwatch: shows scene time (scaled) as mm:ss.cc
 function stopwatch(sel, t0, t1, rate) {
   const e = document.querySelector(sel), o = { v: 0 };
@@ -268,7 +274,7 @@ function stopwatch(sel, t0, t1, rate) {
 """
 
 
-def dual_scene_doc(sid, css, paper_html, bp_html, hud, js, world_w=1920):
+def dual_scene_doc(sid, css, paper_html, bp_html, hud, js, world_w=1920, cues=None):
     """A scene with both worlds. The blueprint layer starts hidden (clip radius 0)."""
     return f"""<template>
   <style>{DUAL_CSS}{css}</style>
@@ -290,6 +296,7 @@ def dual_scene_doc(sid, css, paper_html, bp_html, hud, js, world_w=1920):
   <script>
     (function () {{
       const SID = "{sid}";
+      const T = {json.dumps(cues or {})};
       const PARALLAX = {PARALLAX};
 {V2_JS}
 {DOC_JS}

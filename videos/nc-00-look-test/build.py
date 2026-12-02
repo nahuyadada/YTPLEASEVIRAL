@@ -87,7 +87,7 @@ js = f"""
        .to(3.35, {{ x: 172, y: 346, s: 1.8 }}, 0.7, "power2.inOut")
        .to(4.05, {{ s: 3.6 }}, 0.45, "power2.in")
        .to(4.5, {{ s: 8 }}, 0.5, "power2.in");
-      iris("#" + SID + "-b", 4.3, 0.6, 960, 540);
+      startMode("#" + SID + "-b", false); iris("#" + SID + "-b", 4.3, 0.6, 960, 540);
       const B = camera(SID + "-b", {{ x: 428, y: 258, s: 2.4 }});
       B.to(4.3, {{ x: 0, y: 0, s: 1 }}, 1.5, "power3.out").to(5.8, {{ s: 1.035, x: 10 }}, 4.2, "sine.inOut");
 

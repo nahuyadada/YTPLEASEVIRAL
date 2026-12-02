@@ -35,6 +35,33 @@ SOUNDS = {
     "thud":      (2299, "Short bass hit (hit)", 0.0, 1.10, -10),
     "alarm":     (2569, "Negative tone interface tap (click)", 0.0, 0.80, -16),
     "signal":    (2596, "Electric whoosh (whoosh)", 0.0, 1.60, -18),
+    # Episode 1 (time freeze)
+    "watch_click": (2857, "Gear fast lock tap (click)", 0.0, 0.40, -9),
+    "clock_tick":  (1060, "Wall clock tick tock (clock)", 0.0, 6.0, -22),
+    "room":        (1172, "Wind cold interior (wind)", 0.0, 8.0, -32),
+    "powerdown":   (2939, "Futuristic device fail (electricity)", 0.0, 1.8, -14),
+    "shimmer":     (2352, "Magic glitter or particles (magic)", 0.0, 1.4, -18),
+    "air_whoosh":  (2604, "Deep air woosh (wind)", 0.0, 1.4, -12),
+    "heart_fast":  (493, "Fast Heartbeat (heartbeat)", 0.0, 3.0, -12),
+    "ice":         (2834, "Dropping ice into a glass (glass)", 0.0, 1.2, -12),
+    "heat_drone":  (2745, "Low drone engine hum (sci-fi)", 0.0, 5.0, -20),
+    "impact":      (788, "Big cinematic impact (wind)", 0.0, 2.5, -6),
+    "plasma":      (1679, "Sci fi plasma gun power up (sci-fi)", 0.0, 2.5, -14),
+    "boom":        (1686, "Underground explosion impact echo (explosion)", 0.0, 3.5, -4),
+    "dizzy":       (746, "Cartoon dazzle hit and birds (cartoon)", 0.0, 2.5, -12),
+    "rewind":      (1089, "Slow tape rewind cinematic transition (rewind)", 0.0, 2.5, -14),
+    "wade":        (1181, "Sea swimming loop (water)", 1.0, 1.5, -18),
+    "clink":       (154, "A couple of glasses clink (glass)", 0.0, 0.8, -12),
+    "glass_ring":  (2936, "Wine glass clink (glass)", 0.0, 1.5, -16),
+    "sip":         (153, "Mouth sipping a hot small drink (glass)", 0.0, 1.5, -14),
+    "end_swoosh":  (1482, "Ending wind swoosh (wind)", 0.0, 2.0, -16),
+}
+
+# Gaps Mixkit has no good match for: rendered by earshot (named design id + fixed seed; ours to use)
+# name -> (earshot design id, words, max length s, target peak dBFS)
+EARSHOT = {
+    "breath": ("gasp/breath", "a strained gasp, trying to breathe in", 0.8, -14),
+    "steam":  ("swell/air", "a rush of air or steam swelling", 2.8, -18),
 }
 
 
@@ -61,10 +88,24 @@ def step_onsets(x, sr, k=3):
 def main():
     os.makedirs(RAW, exist_ok=True)
     meta, steps = {}, None
-    for name, (sid, title, start, maxlen, target) in SOUNDS.items():
-        raw = os.path.join(RAW, f"{sid}.wav")
-        if not os.path.exists(raw):
-            urllib.request.urlretrieve(URL.format(id=sid), raw)
+    items = [(n, v) for n, v in SOUNDS.items()] + \
+            [(n, (None, f"earshot {d}", 0.0, ml, tg)) for n, (d, w, ml, tg) in EARSHOT.items()]
+    for name, (sid, title, start, maxlen, target) in items:
+        if sid is None:                                   # earshot fill
+            d, words = EARSHOT[name][0], EARSHOT[name][1]
+            raw = os.path.join(RAW, f"earshot-{name}.wav")
+            if not os.path.exists(raw):
+                subprocess.run(["earshot", "make", words, "--sound", d, "--seed", "7", "-o", raw], check=True,
+                               capture_output=True)
+        else:
+            raw = os.path.join(RAW, f"{sid}.wav")
+            if not os.path.exists(raw):          # curl: Mixkit refuses Python's default user agent (403)
+                r = subprocess.run(["curl", "-sfL", "--max-time", "60", "-o", raw, URL.format(id=sid)])
+                if r.returncode != 0:            # some items only have the mp3 preview: fetch and convert
+                    mp3 = raw[:-4] + ".mp3"
+                    subprocess.run(["curl", "-sfL", "--max-time", "60", "-o", mp3,
+                                    URL.format(id=sid).replace(".wav", "-preview.mp3")], check=True)
+                    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp3, raw], check=True)
         x, sr = sf.read(raw, always_2d=True)
         mono = x.mean(axis=1)
         if name.startswith("step"):
@@ -84,7 +125,8 @@ def main():
         sf.write(out, seg, sr, subtype="PCM_16")
         e = env(seg.mean(axis=1), sr, 0.005)
         meta[name] = {"file": f"{name}.wav", "dur": round(len(seg) / sr, 3), "peak": round(int(np.argmax(e)) / sr, 3),
-                      "mixkit_id": sid, "title": title, "source": URL.format(id=sid)}
+                      "mixkit_id": sid, "title": title,
+                      "source": URL.format(id=sid) if sid else "earshot (github.com/Leonxlnx/earshot)"}
         print(f"{name:10s} {meta[name]['dur']:5.2f}s  peak {meta[name]['peak']:.3f}s  <- {title}")
     json.dump(meta, open(os.path.join(OUT, "foley.json"), "w"), indent=1)
 
