@@ -102,11 +102,11 @@ js = f"""
       const Y = rig("you");
       Y.pose(0.25, {{ x: 674 }}, 1.64, "none");
       const C = (f) => f === "A"
-        ? {{ lA: [-22, 4], lB: [20, 16], aA: [15, -4], aB: [-6, -2], lean: 3, y: 0 }}
-        : {{ lA: [20, 16], lB: [-22, 4], aA: [6, -2], aB: [-15, 4], lean: 3, y: 0 }};
+        ? {{ lA: [-22, 4], lB: [20, 16], aA: [26, -6], aB: [-12, -4], lean: 3, y: 0 }}
+        : {{ lA: [20, 16], lB: [-22, 4], aA: [12, -4], aB: [-26, 6], lean: 3, y: 0 }};
       const P = (sw) => sw === "A"
-        ? {{ lA: [-4, 42], lB: [2, 0], aA: [8, -6], aB: [-8, -6], lean: 4, y: -14 }}
-        : {{ lA: [2, 0], lB: [-4, 42], aA: [8, -6], aB: [-8, -6], lean: 4, y: -14 }};
+        ? {{ lA: [-4, 42], lB: [2, 0], aA: [18, -6], aB: [-18, 6], lean: 4, y: -14 }}
+        : {{ lA: [2, 0], lB: [-4, 42], aA: [18, -6], aB: [-18, 6], lean: 4, y: -14 }};
       ["P:A", "C:A", "P:B", "C:B", "P:A", "C:A", "P:B", "C:B"].forEach((k, i) => {{
         const [kind, leg] = k.split(":"), t = 0.25 + 0.205 * i;
         Y.pose(t, kind === "C" ? C(leg) : P(leg), 0.205, kind === "C" ? "power1.in" : "power1.out");
@@ -120,7 +120,7 @@ js = f"""
       hops.forEach(([t, yy]) => Y.pose(t, {{ y: yy }}, 0.16, yy < -20 ? "power2.out" : "power2.in"));
       Y.shake(2.2, 0.6, 1.6);
       Y.face(2.5, "sweating").sweat(2.5, 4.4);
-      Y.pose(2.98, {{ lB: [-3, 0], lA: [3, 0], aA: [10, -6], aB: [-10, 6], lean: 0, y: 0 }}, 0.3, "power2.inOut");
+      Y.pose(2.98, {{ lB: [-3, 0], lA: [3, 0], aA: [20, -8], aB: [-20, 8], lean: 0, y: 0 }}, 0.3, "power2.inOut");
       Y.face(3.3, "curious").pose(3.3, {{ lean: 5, aB: [-28, -24] }}, 0.35, "power2.inOut");
 
       // ---------------- paper headline: words as said, punchline in a pill

@@ -21,9 +21,9 @@ HOODIE, DANGER, SAFE, ENERGY, COOL = "#E05A3A", "#EF4444", "#10B981", "#F59E0B",
 # ------------------------------------------------------------------ the host "YOU"
 # Body and face style of branding/new-channel/character-sheet.jpg, built for animation:
 #  - the six faces (and the head shade) are traced from the sheet by tools/hf/trace_host.py
-#  - the body is clean vector drawn live by the rig: each sleeve is ONE path shoulder->elbow->wrist and each
-#    leg ONE rounded stroke, recomputed every frame from the joint angles, so joints never crack;
-#    all outlines are painted first and all fills on top, so hoodie + sleeves read as one silhouette.
+#  - the body is clean vector drawn live by the rig: a sleeveless hoodie, and stick arms and legs, each ONE
+#    rounded stroke (shoulder->elbow->wrist, hip->knee->foot) recomputed every frame from the joint angles,
+#    so joints never crack.
 # Box 240 x 380 (scale 1 = 380 px tall), feet at y ~362.
 _HP = None
 
@@ -37,8 +37,8 @@ def _host_parts():
 
 
 HEAD_C, HEAD_R = (120, 60), 53
-GEOM = {"sA": [90, 126], "sB": [150, 126], "hA": [109, 246], "hB": [131, 246],
-        "upper": 58, "fore": 50, "thigh": 60, "shin": 56, "sleeve": 25, "ol": 5, "leg": 11}
+GEOM = {"sA": [83, 128], "sB": [157, 128], "hA": [109, 246], "hB": [131, 246],
+        "upper": 56, "fore": 50, "arm": 10, "thigh": 60, "shin": 56, "ol": 5, "leg": 11}
 TORSO = "M96 108 Q81 112 79 138 L75 228 Q74 241 87 241 L153 241 Q166 241 165 228 L161 138 Q159 112 144 108 Z"
 HOOD = "M79 128 Q66 98 95 88 L145 88 Q174 98 161 128 Q142 140 120 140 Q98 140 79 128 Z"
 
@@ -63,16 +63,12 @@ def hoodie_svg(pid, x, y, scale=1.0, world="paper", label=None):
             parts += f'<g id="{pid}-d1"><path d="{f["blue"]}" fill="{COOL}"/></g><g id="{pid}-d2"></g>'
         faces += f'<g id="{pid}-f-{name}" opacity="{1 if name == "neutral" else 0}">{parts}</g>'
     def arm(s):
-        # an arm is its own outlined shape in front of the torso: outline from just below the shoulder (so no
-        # seam where it joins the body), fill from the shoulder, a round cuff, then the mitten
-        ow, fw = G["sleeve"] + 2 * o, G["sleeve"]
-        return (f'<g id="{pid}-arm{s}"><path id="{pid}-o{s}" fill="none" stroke="{ink}" stroke-width="{ow}" '
-                f'stroke-linecap="butt" stroke-linejoin="round"/><circle id="{pid}-co{s}" r="{ow / 2}" fill="{ink}"/>'
-                f'<path id="{pid}-i{s}" fill="none" stroke="{HOODIE}" stroke-width="{fw}" stroke-linecap="butt" '
-                f'stroke-linejoin="round"/><circle id="{pid}-ci{s}" r="{fw / 2}" fill="{HOODIE}"/>'
-                f'<g id="{pid}-h{s}"><ellipse cx="0" cy="13" rx="12.5" ry="15" fill="{ink}"/>'
-                f'<ellipse cx="{-11 if s == "A" else 11}" cy="7" rx="5.5" ry="8.5" fill="{ink}" '
-                f'transform="rotate({25 if s == "A" else -25} {-11 if s == "A" else 11} 7)"/></g></g>')
+        # no sleeves: a stick arm (same ink stroke as the legs) from the hoodie's shoulder, and a small mitten
+        return (f'<g id="{pid}-arm{s}"><path id="{pid}-o{s}" fill="none" stroke="{ink}" stroke-width="{G["arm"]}" '
+                f'stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<g id="{pid}-h{s}"><ellipse cx="0" cy="8" rx="8.5" ry="10" fill="{ink}"/>'
+                f'<ellipse cx="{-7.5 if s == "A" else 7.5}" cy="3" rx="3.8" ry="6" fill="{ink}" '
+                f'transform="rotate({25 if s == "A" else -25} {-7.5 if s == "A" else 7.5} 3)"/></g></g>')
     leg = lambda s: (f'<path id="{pid}-g{s}" fill="none" stroke="{ink}" stroke-width="{G["leg"]}" stroke-linecap="round" stroke-linejoin="round"/>'
                      f'<ellipse id="{pid}-s{s}" cx="0" cy="0" rx="21" ry="11" fill="{ink}"/>')
     lab = ""
@@ -105,7 +101,7 @@ SHADE = "#E4E4E7"
 HOODIE_RIG_JS = r"""
 function rig(p) {
   const G = __GEOM__;
-  const st = { aA: 11, eA: -6, aB: -11, eB: 6, lA: 2, kA: 0, lB: -2, kB: 0, lean: 0 };
+  const st = { aA: 20, eA: -8, aB: -20, eB: 8, lA: 2, kA: 0, lB: -2, kB: 0, lean: 0 };
   const el = (id) => document.getElementById(p + "-" + id);
   const root = el("svg").querySelector("#" + p);
   const dir = (a) => { const r = a * Math.PI / 180; return [-Math.sin(r), Math.cos(r)]; };
@@ -117,10 +113,7 @@ function rig(p) {
       const elb = [sh[0] + G.upper * d1[0], sh[1] + G.upper * d1[1]];
       const wr = [elb[0] + G.fore * d2[0], elb[1] + G.fore * d2[1]];
       const P = (q) => f1(q[0]) + " " + f1(q[1]);
-      const p0 = [sh[0] + 10 * d1[0], sh[1] + 10 * d1[1]];
-      el("o" + s).setAttribute("d", "M" + P(p0) + " L" + P(elb) + " L" + P(wr));
-      el("i" + s).setAttribute("d", "M" + P(sh) + " L" + P(elb) + " L" + P(wr));
-      ["co", "ci"].forEach((c) => { el(c + s).setAttribute("cx", f1(wr[0])); el(c + s).setAttribute("cy", f1(wr[1])); });
+      el("o" + s).setAttribute("d", "M" + P(sh) + " L" + P(elb) + " L" + P(wr));
       el("h" + s).setAttribute("transform", "translate(" + f1(wr[0]) + " " + f1(wr[1]) + ") rotate(" + f1(a + e) + ")");
       const hp = G["h" + s], l = st["l" + s], k = st["k" + s];
       const t1 = dir(l), t2 = dir(l + k);
