@@ -341,7 +341,7 @@ function rideLoop(id, pathSel, t0, t1, period, phase) {
       pop("#p-crater", T.crater);
       // the mug falls in slow motion; YOU catch it
       tl.fromTo("#mug8", { rotation: 0, x: 0, y: 0, transformOrigin: "50% 100%" }, { rotation: 60, x: -20, y: 40, duration: T.mug - T.infinite, ease: "power1.in" }, T.infinite);
-      tl.fromTo("#mug8", { rotation: 60, x: -20, y: 40 }, { rotation: 12, x: -110, y: 150, duration: 0.5, ease: "power2.out", immediateRender: false }, T.mug + 0.2);
+      tl.fromTo("#mug8", { rotation: 60, x: -20, y: 40 }, { rotation: 0, x: 173, y: -33, duration: 0.5, ease: "power2.out", immediateRender: false }, T.mug + 0.2);
       Y.pose(T.mug, { aB: [-55, -20] }, 0.5, "power2.out");
       pop("#use0", T.mug + 0.3); pop("#use1", T.test); pop("#use2", T.nap);
       Y.face(T.nap, "neutral");

@@ -578,8 +578,8 @@ def s5():
            background:radial-gradient(ellipse, rgba(239,68,68,0.65) 0%, rgba(239,68,68,0.2) 45%, rgba(239,68,68,0) 70%)"></div>
       <div id="ice5" style="position:absolute;left:{hx - 60}px;top:{hy - 20}px;width:{240 * hs + 120}px;height:{380 * hs + 40}px;border-radius:60px;border:4px dashed {COOL};opacity:0"></div>
       {"".join(f'<svg class="heat hide" id="hw{i}" style="position:absolute;left:{hx + (60 + i * 40) * hs}px;top:{hy + 170 * hs}px;width:30px;height:120px;overflow:visible" viewBox="0 0 30 120"><path d="M15 110 Q0 90 15 70 Q30 50 15 30 Q0 15 15 0" fill="none" stroke="{DANGER}" stroke-width="5" stroke-linecap="round"/></svg>' for i in range(3))}
-      {pill("p-out", 1150, 300, "OUTSIDE: −459 °F (0 K)", COOL, INK, size=38)}
-      {pill("p-in", 1150, 375, "INSIDE HOODIE: 105 °F+", DANGER, size=38)}
+      {pill("p-out", 1290, 300, "OUTSIDE: −459 °F (0 K)", COOL, INK, size=38)}
+      {pill("p-in", 1290, 375, "INSIDE HOODIE: 105 °F+", DANGER, size=38)}
       <div class="lab hide" id="w100" style="left:{hx - 220}px;top:{hy + 120 * hs}px;color:{ENERGY};font-size:40px">≈100 W</div>
       {pill("p-thermos", 104, 260, "THE PERFECT THERMOS", SLATE, size=48)}
       <div class="cmp hide" id="cmpH" style="left:120px;top:760px;font-size:26px;color:{SLATE}">CORE TEMPERATURE</div>
@@ -614,7 +614,7 @@ def s5():
       pop("#p-out", T.skin + 0.6); Y.face(T.opposite, "curious");
       pop("#w100", T.watts);
       [0, 1, 2].forEach((i) => { show("#hw" + i, T.normally + i * 0.2, 0.2);
-        for (let t = T.normally + i * 0.2; t < T.frozen_t; t += 1.2) tl.fromTo("#hw" + i, { y: 0, x: 0, opacity: 1 }, { y: -90, x: 120 + i * 40, opacity: 0, duration: 1.2, ease: "power1.out", immediateRender: false }, t);
+        for (let t = T.normally + i * 0.2; t < T.frozen_t - 1.0; t += 1.2) tl.fromTo("#hw" + i, { y: 0, x: 0, opacity: 1 }, { y: -90, x: 120 + i * 40, opacity: 0, duration: 1.2, ease: "power1.out", immediateRender: false }, t);
         tl.fromTo("#hw" + i, { opacity: 0, y: 0, x: 0 }, { opacity: 1, y: -20, x: 10, duration: 0.4, immediateRender: false }, T.frozen_t + 0.3);
       });
       pop("#p-thermos", T.thermos);
@@ -856,11 +856,13 @@ def s8():
       pop("#p-crater", T.crater);
       // the mug falls in slow motion; YOU catch it
       tl.fromTo("#mug8", { rotation: 0, x: 0, y: 0, transformOrigin: "50% 100%" }, { rotation: 60, x: -20, y: 40, duration: T.mug - T.infinite, ease: "power1.in" }, T.infinite);
-      tl.fromTo("#mug8", { rotation: 60, x: -20, y: 40 }, { rotation: 12, x: -110, y: 150, duration: 0.5, ease: "power2.out", immediateRender: false }, T.mug + 0.2);
+      tl.fromTo("#mug8", { rotation: 60, x: -20, y: 40 }, { rotation: 0, x: __MDX__, y: __MDY__, duration: 0.5, ease: "power2.out", immediateRender: false }, T.mug + 0.2);
       Y.pose(T.mug, { aB: [-55, -20] }, 0.5, "power2.out");
       pop("#use0", T.mug + 0.3); pop("#use1", T.test); pop("#use2", T.nap);
       Y.face(T.nap, "neutral");
     """
+    mwx, mwy = wrist("B", -55, -20, hx + 220, HOST_Y, HOST_S)
+    js = js.replace("__MDX__", str(round(mwx - 31 - 1262))).replace("__MDY__", str(round(mwy - 30 - 584)))
     sc.fx(T["impossible"], "click"); sc.fx(T["slow"], "rewind"); sc.fx(T["slow"] + 0.6, "pill"); sc.fx(T["hours"], "pill")
     sc.fx(T["photons"], "click"); sc.fx(T["pool"] - 0.2, "wade"); sc.fx(T["pool"] + 1.0, "wade", 0.7)
     sc.fx(T["crater"], "pill"); sc.fx(T["mug"] + 0.65, "clink"); sc.fx(T["mug"] + 0.3, "pill", 0.6)

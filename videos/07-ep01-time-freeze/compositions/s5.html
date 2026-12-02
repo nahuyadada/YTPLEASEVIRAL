@@ -82,8 +82,8 @@
            background:radial-gradient(ellipse, rgba(239,68,68,0.65) 0%, rgba(239,68,68,0.2) 45%, rgba(239,68,68,0) 70%)"></div>
       <div id="ice5" style="position:absolute;left:940px;top:355px;width:468.0px;height:591.0px;border-radius:60px;border:4px dashed #38BDF8;opacity:0"></div>
       <svg class="heat hide" id="hw0" style="position:absolute;left:1087.0px;top:621.5px;width:30px;height:120px;overflow:visible" viewBox="0 0 30 120"><path d="M15 110 Q0 90 15 70 Q30 50 15 30 Q0 15 15 0" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/></svg><svg class="heat hide" id="hw1" style="position:absolute;left:1145.0px;top:621.5px;width:30px;height:120px;overflow:visible" viewBox="0 0 30 120"><path d="M15 110 Q0 90 15 70 Q30 50 15 30 Q0 15 15 0" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/></svg><svg class="heat hide" id="hw2" style="position:absolute;left:1203.0px;top:621.5px;width:30px;height:120px;overflow:visible" viewBox="0 0 30 120"><path d="M15 110 Q0 90 15 70 Q30 50 15 30 Q0 15 15 0" fill="none" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/></svg>
-      <div class="pl hide" id="p-out" style="left:1150px;top:300px;background:#38BDF8;color:#181A1F;font-size:38px" data-layout-allow-overlap>OUTSIDE: −459 °F (0 K)</div>
-      <div class="pl hide" id="p-in" style="left:1150px;top:375px;background:#EF4444;color:#FFFFFF;font-size:38px" data-layout-allow-overlap>INSIDE HOODIE: 105 °F+</div>
+      <div class="pl hide" id="p-out" style="left:1290px;top:300px;background:#38BDF8;color:#181A1F;font-size:38px" data-layout-allow-overlap>OUTSIDE: −459 °F (0 K)</div>
+      <div class="pl hide" id="p-in" style="left:1290px;top:375px;background:#EF4444;color:#FFFFFF;font-size:38px" data-layout-allow-overlap>INSIDE HOODIE: 105 °F+</div>
       <div class="lab hide" id="w100" style="left:780px;top:549.0px;color:#F59E0B;font-size:40px">≈100 W</div>
       <div class="pl hide" id="p-thermos" style="left:104px;top:260px;background:#94A3B8;color:#FFFFFF;font-size:48px" data-layout-allow-overlap>THE PERFECT THERMOS</div>
       <div class="cmp hide" id="cmpH" style="left:120px;top:760px;font-size:26px;color:#94A3B8">CORE TEMPERATURE</div>
@@ -324,7 +324,7 @@ function rideLoop(id, pathSel, t0, t1, period, phase) {
       pop("#p-out", T.skin + 0.6); Y.face(T.opposite, "curious");
       pop("#w100", T.watts);
       [0, 1, 2].forEach((i) => { show("#hw" + i, T.normally + i * 0.2, 0.2);
-        for (let t = T.normally + i * 0.2; t < T.frozen_t; t += 1.2) tl.fromTo("#hw" + i, { y: 0, x: 0, opacity: 1 }, { y: -90, x: 120 + i * 40, opacity: 0, duration: 1.2, ease: "power1.out", immediateRender: false }, t);
+        for (let t = T.normally + i * 0.2; t < T.frozen_t - 1.0; t += 1.2) tl.fromTo("#hw" + i, { y: 0, x: 0, opacity: 1 }, { y: -90, x: 120 + i * 40, opacity: 0, duration: 1.2, ease: "power1.out", immediateRender: false }, t);
         tl.fromTo("#hw" + i, { opacity: 0, y: 0, x: 0 }, { opacity: 1, y: -20, x: 10, duration: 0.4, immediateRender: false }, T.frozen_t + 0.3);
       });
       pop("#p-thermos", T.thermos);

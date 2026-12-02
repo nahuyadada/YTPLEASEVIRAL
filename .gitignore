@@ -19,3 +19,6 @@ work-*/
 tools/hf/foley/mixkit/*.wav
 tools/hf/foley/mixkit/raw/
 videos/*/assets/foley/
+
+# render masters (large; the CRF-compressed upload copy is committed)
+*-master.mp4
