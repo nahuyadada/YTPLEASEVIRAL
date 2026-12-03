@@ -38,3 +38,7 @@ videos/08-ep02-breathe-underwater/ep02-breathe-underwater.mp4
 # Mixkit music: fetched, never committed (no redistribution)
 videos/*/assets/music/
 videos/*/assets/music_bed_v2.wav
+videos/*/assets/vo_cache/
+videos/06-salesforce-seats/render.log
+videos/06-salesforce-seats/assets/music_bed.wav
+videos/06-salesforce-seats/.hyperframes/

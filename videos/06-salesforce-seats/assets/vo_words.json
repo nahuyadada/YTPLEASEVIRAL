@@ -1,0 +1,8880 @@
+{
+ "voice_id": "47c38ca4-5f35-497b-b1a3-415245fb35e1",
+ "model_id": "sonic-3.6",
+ "speed": 0.93,
+ "duration": 511.68,
+ "beats": [
+  {
+   "beat": 1,
+   "title": "The empty chairs",
+   "start": 0.3,
+   "end": 46.86,
+   "words": 142
+  },
+  {
+   "beat": 2,
+   "title": "The seat machine",
+   "start": 48.36,
+   "end": 102.12,
+   "words": 151
+  },
+  {
+   "beat": 3,
+   "title": "A product that works too well",
+   "start": 103.62,
+   "end": 160.34,
+   "words": 158
+  },
+  {
+   "beat": 4,
+   "title": "Three new meters",
+   "start": 161.84,
+   "end": 244.24,
+   "words": 231
+  },
+  {
+   "beat": 5,
+   "title": "The twist",
+   "start": 245.74,
+   "end": 295.82,
+   "words": 147
+  },
+  {
+   "beat": 6,
+   "title": "What the numbers show",
+   "start": 297.32,
+   "end": 399.16,
+   "words": 293
+  },
+  {
+   "beat": 7,
+   "title": "Why this hits your desk",
+   "start": 400.66,
+   "end": 479.54,
+   "words": 244
+  },
+  {
+   "beat": 8,
+   "title": "Close",
+   "start": 481.04,
+   "end": 511.68,
+   "words": 103
+  }
+ ],
+ "words": [
+  {
+   "beat": 1,
+   "word": "Here's",
+   "start": 0.465,
+   "end": 0.82
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 0.9,
+   "end": 0.9
+  },
+  {
+   "beat": 1,
+   "word": "customer",
+   "start": 0.9,
+   "end": 1.38
+  },
+  {
+   "beat": 1,
+   "word": "support",
+   "start": 1.38,
+   "end": 1.7
+  },
+  {
+   "beat": 1,
+   "word": "team.",
+   "start": 1.7,
+   "end": 2.02
+  },
+  {
+   "beat": 1,
+   "word": "Ten",
+   "start": 2.235,
+   "end": 2.5
+  },
+  {
+   "beat": 1,
+   "word": "people,",
+   "start": 2.5,
+   "end": 3.14
+  },
+  {
+   "beat": 1,
+   "word": "ten",
+   "start": 3.22,
+   "end": 3.46
+  },
+  {
+   "beat": 1,
+   "word": "desks,",
+   "start": 3.46,
+   "end": 4.1
+  },
+  {
+   "beat": 1,
+   "word": "ten",
+   "start": 4.181,
+   "end": 4.5
+  },
+  {
+   "beat": 1,
+   "word": "logins.",
+   "start": 4.5,
+   "end": 5.06
+  },
+  {
+   "beat": 1,
+   "word": "Salesforce",
+   "start": 5.38,
+   "end": 5.94
+  },
+  {
+   "beat": 1,
+   "word": "charges",
+   "start": 5.94,
+   "end": 6.34
+  },
+  {
+   "beat": 1,
+   "word": "one",
+   "start": 6.34,
+   "end": 6.58
+  },
+  {
+   "beat": 1,
+   "word": "hundred",
+   "start": 6.58,
+   "end": 6.82
+  },
+  {
+   "beat": 1,
+   "word": "and",
+   "start": 6.82,
+   "end": 6.9
+  },
+  {
+   "beat": 1,
+   "word": "ninety-five",
+   "start": 6.9,
+   "end": 7.46
+  },
+  {
+   "beat": 1,
+   "word": "dollars",
+   "start": 7.46,
+   "end": 7.7
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 7.7,
+   "end": 7.78
+  },
+  {
+   "beat": 1,
+   "word": "month",
+   "start": 7.78,
+   "end": 8.1
+  },
+  {
+   "beat": 1,
+   "word": "for",
+   "start": 8.1,
+   "end": 8.26
+  },
+  {
+   "beat": 1,
+   "word": "each",
+   "start": 8.265,
+   "end": 8.5
+  },
+  {
+   "beat": 1,
+   "word": "of",
+   "start": 8.58,
+   "end": 8.58
+  },
+  {
+   "beat": 1,
+   "word": "those",
+   "start": 8.58,
+   "end": 8.74
+  },
+  {
+   "beat": 1,
+   "word": "logins.",
+   "start": 8.74,
+   "end": 9.38
+  },
+  {
+   "beat": 1,
+   "word": "That's",
+   "start": 9.639,
+   "end": 9.86
+  },
+  {
+   "beat": 1,
+   "word": "called",
+   "start": 9.86,
+   "end": 10.02
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 10.1,
+   "end": 10.1
+  },
+  {
+   "beat": 1,
+   "word": "seat.",
+   "start": 10.1,
+   "end": 10.58
+  },
+  {
+   "beat": 1,
+   "word": "Ten",
+   "start": 10.9,
+   "end": 11.22
+  },
+  {
+   "beat": 1,
+   "word": "seats",
+   "start": 11.22,
+   "end": 11.62
+  },
+  {
+   "beat": 1,
+   "word": "comes",
+   "start": 11.62,
+   "end": 11.86
+  },
+  {
+   "beat": 1,
+   "word": "to",
+   "start": 11.86,
+   "end": 12.02
+  },
+  {
+   "beat": 1,
+   "word": "nineteen",
+   "start": 12.02,
+   "end": 12.5
+  },
+  {
+   "beat": 1,
+   "word": "hundred",
+   "start": 12.5,
+   "end": 12.74
+  },
+  {
+   "beat": 1,
+   "word": "and",
+   "start": 12.82,
+   "end": 12.82
+  },
+  {
+   "beat": 1,
+   "word": "fifty",
+   "start": 12.82,
+   "end": 13.14
+  },
+  {
+   "beat": 1,
+   "word": "dollars,",
+   "start": 13.14,
+   "end": 13.62
+  },
+  {
+   "beat": 1,
+   "word": "every",
+   "start": 13.761,
+   "end": 14.26
+  },
+  {
+   "beat": 1,
+   "word": "single",
+   "start": 14.26,
+   "end": 14.74
+  },
+  {
+   "beat": 1,
+   "word": "month.",
+   "start": 14.74,
+   "end": 15.14
+  },
+  {
+   "beat": 1,
+   "word": "Now",
+   "start": 15.535,
+   "end": 15.7
+  },
+  {
+   "beat": 1,
+   "word": "give",
+   "start": 15.7,
+   "end": 15.94
+  },
+  {
+   "beat": 1,
+   "word": "that",
+   "start": 16.02,
+   "end": 16.02
+  },
+  {
+   "beat": 1,
+   "word": "team",
+   "start": 16.02,
+   "end": 16.34
+  },
+  {
+   "beat": 1,
+   "word": "an",
+   "start": 16.34,
+   "end": 16.42
+  },
+  {
+   "beat": 1,
+   "word": "AI",
+   "start": 16.42,
+   "end": 16.74
+  },
+  {
+   "beat": 1,
+   "word": "agent.",
+   "start": 16.74,
+   "end": 17.14
+  },
+  {
+   "beat": 1,
+   "word": "A",
+   "start": 17.374,
+   "end": 17.46
+  },
+  {
+   "beat": 1,
+   "word": "good",
+   "start": 17.46,
+   "end": 17.62
+  },
+  {
+   "beat": 1,
+   "word": "one.",
+   "start": 17.62,
+   "end": 17.86
+  },
+  {
+   "beat": 1,
+   "word": "It",
+   "start": 18.079,
+   "end": 18.18
+  },
+  {
+   "beat": 1,
+   "word": "answers",
+   "start": 18.18,
+   "end": 18.5
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 18.58,
+   "end": 18.58
+  },
+  {
+   "beat": 1,
+   "word": "easy",
+   "start": 18.58,
+   "end": 18.9
+  },
+  {
+   "beat": 1,
+   "word": "tickets.",
+   "start": 18.9,
+   "end": 19.38
+  },
+  {
+   "beat": 1,
+   "word": "Then",
+   "start": 19.692,
+   "end": 19.86
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 19.86,
+   "end": 19.94
+  },
+  {
+   "beat": 1,
+   "word": "medium",
+   "start": 19.94,
+   "end": 20.34
+  },
+  {
+   "beat": 1,
+   "word": "ones.",
+   "start": 20.34,
+   "end": 20.82
+  },
+  {
+   "beat": 1,
+   "word": "Then",
+   "start": 20.951,
+   "end": 21.3
+  },
+  {
+   "beat": 1,
+   "word": "most",
+   "start": 21.3,
+   "end": 21.62
+  },
+  {
+   "beat": 1,
+   "word": "of",
+   "start": 21.62,
+   "end": 21.7
+  },
+  {
+   "beat": 1,
+   "word": "them.",
+   "start": 21.7,
+   "end": 21.94
+  },
+  {
+   "beat": 1,
+   "word": "A",
+   "start": 22.259,
+   "end": 22.42
+  },
+  {
+   "beat": 1,
+   "word": "year",
+   "start": 22.42,
+   "end": 22.58
+  },
+  {
+   "beat": 1,
+   "word": "later,",
+   "start": 22.58,
+   "end": 23.06
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 23.297,
+   "end": 23.46
+  },
+  {
+   "beat": 1,
+   "word": "company",
+   "start": 23.46,
+   "end": 23.78
+  },
+  {
+   "beat": 1,
+   "word": "doesn't",
+   "start": 23.78,
+   "end": 24.02
+  },
+  {
+   "beat": 1,
+   "word": "need",
+   "start": 24.02,
+   "end": 24.34
+  },
+  {
+   "beat": 1,
+   "word": "ten",
+   "start": 24.34,
+   "end": 24.58
+  },
+  {
+   "beat": 1,
+   "word": "people",
+   "start": 24.58,
+   "end": 24.82
+  },
+  {
+   "beat": 1,
+   "word": "at",
+   "start": 24.82,
+   "end": 24.98
+  },
+  {
+   "beat": 1,
+   "word": "those",
+   "start": 24.98,
+   "end": 25.14
+  },
+  {
+   "beat": 1,
+   "word": "desks.",
+   "start": 25.14,
+   "end": 25.7
+  },
+  {
+   "beat": 1,
+   "word": "And",
+   "start": 25.985,
+   "end": 26.1
+  },
+  {
+   "beat": 1,
+   "word": "Salesforce,",
+   "start": 26.1,
+   "end": 26.9
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 27.06,
+   "end": 27.22
+  },
+  {
+   "beat": 1,
+   "word": "company",
+   "start": 27.22,
+   "end": 27.54
+  },
+  {
+   "beat": 1,
+   "word": "that",
+   "start": 27.54,
+   "end": 27.7
+  },
+  {
+   "beat": 1,
+   "word": "sold",
+   "start": 27.7,
+   "end": 27.94
+  },
+  {
+   "beat": 1,
+   "word": "them",
+   "start": 27.94,
+   "end": 28.1
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 28.1,
+   "end": 28.18
+  },
+  {
+   "beat": 1,
+   "word": "agent,",
+   "start": 28.18,
+   "end": 28.58
+  },
+  {
+   "beat": 1,
+   "word": "just",
+   "start": 28.906,
+   "end": 29.14
+  },
+  {
+   "beat": 1,
+   "word": "watched",
+   "start": 29.14,
+   "end": 29.54
+  },
+  {
+   "beat": 1,
+   "word": "nine",
+   "start": 29.54,
+   "end": 29.94
+  },
+  {
+   "beat": 1,
+   "word": "of",
+   "start": 29.94,
+   "end": 30.1
+  },
+  {
+   "beat": 1,
+   "word": "its",
+   "start": 30.1,
+   "end": 30.18
+  },
+  {
+   "beat": 1,
+   "word": "own",
+   "start": 30.18,
+   "end": 30.42
+  },
+  {
+   "beat": 1,
+   "word": "seats",
+   "start": 30.42,
+   "end": 30.82
+  },
+  {
+   "beat": 1,
+   "word": "go",
+   "start": 30.82,
+   "end": 30.98
+  },
+  {
+   "beat": 1,
+   "word": "quiet.",
+   "start": 30.98,
+   "end": 31.46
+  },
+  {
+   "beat": 1,
+   "word": "That's",
+   "start": 31.977,
+   "end": 32.18
+  },
+  {
+   "beat": 1,
+   "word": "a",
+   "start": 32.18,
+   "end": 32.26
+  },
+  {
+   "beat": 1,
+   "word": "very",
+   "start": 32.26,
+   "end": 32.58
+  },
+  {
+   "beat": 1,
+   "word": "strange",
+   "start": 32.58,
+   "end": 33.06
+  },
+  {
+   "beat": 1,
+   "word": "problem",
+   "start": 33.06,
+   "end": 33.38
+  },
+  {
+   "beat": 1,
+   "word": "to",
+   "start": 33.46,
+   "end": 33.46
+  },
+  {
+   "beat": 1,
+   "word": "have.",
+   "start": 33.46,
+   "end": 33.86
+  },
+  {
+   "beat": 1,
+   "word": "The",
+   "start": 34.182,
+   "end": 34.34
+  },
+  {
+   "beat": 1,
+   "word": "better",
+   "start": 34.34,
+   "end": 34.58
+  },
+  {
+   "beat": 1,
+   "word": "its",
+   "start": 34.58,
+   "end": 34.74
+  },
+  {
+   "beat": 1,
+   "word": "product",
+   "start": 34.74,
+   "end": 35.14
+  },
+  {
+   "beat": 1,
+   "word": "works,",
+   "start": 35.14,
+   "end": 35.62
+  },
+  {
+   "beat": 1,
+   "word": "the",
+   "start": 35.815,
+   "end": 36.02
+  },
+  {
+   "beat": 1,
+   "word": "less",
+   "start": 36.02,
+   "end": 36.26
+  },
+  {
+   "beat": 1,
+   "word": "its",
+   "start": 36.26,
+   "end": 36.42
+  },
+  {
+   "beat": 1,
+   "word": "customers",
+   "start": 36.42,
+   "end": 36.9
+  },
+  {
+   "beat": 1,
+   "word": "pay",
+   "start": 36.9,
+   "end": 37.14
+  },
+  {
+   "beat": 1,
+   "word": "for",
+   "start": 37.14,
+   "end": 37.38
+  },
+  {
+   "beat": 1,
+   "word": "it.",
+   "start": 37.38,
+   "end": 37.54
+  },
+  {
+   "beat": 1,
+   "word": "So",
+   "start": 37.935,
+   "end": 38.1
+  },
+  {
+   "beat": 1,
+   "word": "Salesforce",
+   "start": 38.1,
+   "end": 38.66
+  },
+  {
+   "beat": 1,
+   "word": "did",
+   "start": 38.66,
+   "end": 38.82
+  },
+  {
+   "beat": 1,
+   "word": "something",
+   "start": 38.82,
+   "end": 39.22
+  },
+  {
+   "beat": 1,
+   "word": "even",
+   "start": 39.22,
+   "end": 39.38
+  },
+  {
+   "beat": 1,
+   "word": "stranger.",
+   "start": 39.38,
+   "end": 40.02
+  },
+  {
+   "beat": 1,
+   "word": "It",
+   "start": 40.334,
+   "end": 40.5
+  },
+  {
+   "beat": 1,
+   "word": "went",
+   "start": 40.5,
+   "end": 40.66
+  },
+  {
+   "beat": 1,
+   "word": "shopping.",
+   "start": 40.66,
+   "end": 41.22
+  },
+  {
+   "beat": 1,
+   "word": "Let's",
+   "start": 41.527,
+   "end": 41.78
+  },
+  {
+   "beat": 1,
+   "word": "look",
+   "start": 41.78,
+   "end": 41.94
+  },
+  {
+   "beat": 1,
+   "word": "at",
+   "start": 41.94,
+   "end": 42.02
+  },
+  {
+   "beat": 1,
+   "word": "what",
+   "start": 42.02,
+   "end": 42.18
+  },
+  {
+   "beat": 1,
+   "word": "it",
+   "start": 42.18,
+   "end": 42.26
+  },
+  {
+   "beat": 1,
+   "word": "bought,",
+   "start": 42.26,
+   "end": 42.58
+  },
+  {
+   "beat": 1,
+   "word": "and",
+   "start": 42.733,
+   "end": 42.98
+  },
+  {
+   "beat": 1,
+   "word": "why",
+   "start": 42.98,
+   "end": 43.22
+  },
+  {
+   "beat": 1,
+   "word": "it",
+   "start": 43.22,
+   "end": 43.3
+  },
+  {
+   "beat": 1,
+   "word": "matters",
+   "start": 43.3,
+   "end": 43.7
+  },
+  {
+   "beat": 1,
+   "word": "for",
+   "start": 43.7,
+   "end": 43.86
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 43.94,
+   "end": 43.94
+  },
+  {
+   "beat": 1,
+   "word": "company's",
+   "start": 43.94,
+   "end": 44.34
+  },
+  {
+   "beat": 1,
+   "word": "software",
+   "start": 44.34,
+   "end": 44.82
+  },
+  {
+   "beat": 1,
+   "word": "bill.",
+   "start": 44.82,
+   "end": 45.22
+  },
+  {
+   "beat": 1,
+   "word": "And",
+   "start": 45.508,
+   "end": 45.78
+  },
+  {
+   "beat": 1,
+   "word": "maybe",
+   "start": 45.78,
+   "end": 46.02
+  },
+  {
+   "beat": 1,
+   "word": "for",
+   "start": 46.02,
+   "end": 46.18
+  },
+  {
+   "beat": 1,
+   "word": "your",
+   "start": 46.26,
+   "end": 46.26
+  },
+  {
+   "beat": 1,
+   "word": "job.",
+   "start": 46.26,
+   "end": 46.74
+  },
+  {
+   "beat": 2,
+   "word": "For",
+   "start": 48.48,
+   "end": 48.64
+  },
+  {
+   "beat": 2,
+   "word": "twenty",
+   "start": 48.64,
+   "end": 48.96
+  },
+  {
+   "beat": 2,
+   "word": "years,",
+   "start": 48.96,
+   "end": 49.44
+  },
+  {
+   "beat": 2,
+   "word": "business",
+   "start": 49.586,
+   "end": 49.92
+  },
+  {
+   "beat": 2,
+   "word": "software",
+   "start": 49.92,
+   "end": 50.4
+  },
+  {
+   "beat": 2,
+   "word": "ran",
+   "start": 50.4,
+   "end": 50.72
+  },
+  {
+   "beat": 2,
+   "word": "on",
+   "start": 50.72,
+   "end": 50.88
+  },
+  {
+   "beat": 2,
+   "word": "one",
+   "start": 50.88,
+   "end": 51.36
+  },
+  {
+   "beat": 2,
+   "word": "simple",
+   "start": 51.36,
+   "end": 51.84
+  },
+  {
+   "beat": 2,
+   "word": "formula.",
+   "start": 51.84,
+   "end": 52.4
+  },
+  {
+   "beat": 2,
+   "word": "Price,",
+   "start": 52.709,
+   "end": 53.44
+  },
+  {
+   "beat": 2,
+   "word": "times",
+   "start": 53.52,
+   "end": 53.84
+  },
+  {
+   "beat": 2,
+   "word": "people.",
+   "start": 53.84,
+   "end": 54.32
+  },
+  {
+   "beat": 2,
+   "word": "Salesforce's",
+   "start": 54.876,
+   "end": 55.6
+  },
+  {
+   "beat": 2,
+   "word": "price",
+   "start": 55.6,
+   "end": 55.92
+  },
+  {
+   "beat": 2,
+   "word": "list",
+   "start": 55.92,
+   "end": 56.16
+  },
+  {
+   "beat": 2,
+   "word": "for",
+   "start": 56.16,
+   "end": 56.24
+  },
+  {
+   "beat": 2,
+   "word": "customer",
+   "start": 56.24,
+   "end": 56.64
+  },
+  {
+   "beat": 2,
+   "word": "service",
+   "start": 56.64,
+   "end": 57.12
+  },
+  {
+   "beat": 2,
+   "word": "starts",
+   "start": 57.12,
+   "end": 57.44
+  },
+  {
+   "beat": 2,
+   "word": "at",
+   "start": 57.44,
+   "end": 57.52
+  },
+  {
+   "beat": 2,
+   "word": "twenty-five",
+   "start": 57.52,
+   "end": 58.0
+  },
+  {
+   "beat": 2,
+   "word": "dollars",
+   "start": 58.0,
+   "end": 58.4
+  },
+  {
+   "beat": 2,
+   "word": "per",
+   "start": 58.4,
+   "end": 58.64
+  },
+  {
+   "beat": 2,
+   "word": "user,",
+   "start": 58.64,
+   "end": 59.12
+  },
+  {
+   "beat": 2,
+   "word": "per",
+   "start": 59.211,
+   "end": 59.44
+  },
+  {
+   "beat": 2,
+   "word": "month.",
+   "start": 59.44,
+   "end": 59.84
+  },
+  {
+   "beat": 2,
+   "word": "The",
+   "start": 60.24,
+   "end": 60.32
+  },
+  {
+   "beat": 2,
+   "word": "top",
+   "start": 60.32,
+   "end": 60.64
+  },
+  {
+   "beat": 2,
+   "word": "edition",
+   "start": 60.64,
+   "end": 60.96
+  },
+  {
+   "beat": 2,
+   "word": "costs",
+   "start": 60.96,
+   "end": 61.36
+  },
+  {
+   "beat": 2,
+   "word": "five",
+   "start": 61.36,
+   "end": 61.6
+  },
+  {
+   "beat": 2,
+   "word": "hundred",
+   "start": 61.6,
+   "end": 61.84
+  },
+  {
+   "beat": 2,
+   "word": "and",
+   "start": 61.84,
+   "end": 61.92
+  },
+  {
+   "beat": 2,
+   "word": "fifty.",
+   "start": 61.92,
+   "end": 62.32
+  },
+  {
+   "beat": 2,
+   "word": "Everything",
+   "start": 62.871,
+   "end": 63.28
+  },
+  {
+   "beat": 2,
+   "word": "in",
+   "start": 63.28,
+   "end": 63.44
+  },
+  {
+   "beat": 2,
+   "word": "between",
+   "start": 63.44,
+   "end": 63.92
+  },
+  {
+   "beat": 2,
+   "word": "follows",
+   "start": 63.92,
+   "end": 64.24
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 64.24,
+   "end": 64.4
+  },
+  {
+   "beat": 2,
+   "word": "same",
+   "start": 64.4,
+   "end": 64.64
+  },
+  {
+   "beat": 2,
+   "word": "idea.",
+   "start": 64.64,
+   "end": 65.12
+  },
+  {
+   "beat": 2,
+   "word": "Every",
+   "start": 65.483,
+   "end": 65.76
+  },
+  {
+   "beat": 2,
+   "word": "person",
+   "start": 65.76,
+   "end": 66.08
+  },
+  {
+   "beat": 2,
+   "word": "who",
+   "start": 66.08,
+   "end": 66.24
+  },
+  {
+   "beat": 2,
+   "word": "logs",
+   "start": 66.24,
+   "end": 66.56
+  },
+  {
+   "beat": 2,
+   "word": "in",
+   "start": 66.56,
+   "end": 66.8
+  },
+  {
+   "beat": 2,
+   "word": "is",
+   "start": 66.878,
+   "end": 67.04
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 67.12,
+   "end": 67.12
+  },
+  {
+   "beat": 2,
+   "word": "seat,",
+   "start": 67.12,
+   "end": 67.52
+  },
+  {
+   "beat": 2,
+   "word": "and",
+   "start": 67.615,
+   "end": 67.76
+  },
+  {
+   "beat": 2,
+   "word": "every",
+   "start": 67.76,
+   "end": 68.0
+  },
+  {
+   "beat": 2,
+   "word": "seat",
+   "start": 68.0,
+   "end": 68.32
+  },
+  {
+   "beat": 2,
+   "word": "is",
+   "start": 68.395,
+   "end": 68.56
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 68.56,
+   "end": 68.64
+  },
+  {
+   "beat": 2,
+   "word": "bill.",
+   "start": 68.64,
+   "end": 69.04
+  },
+  {
+   "beat": 2,
+   "word": "Hiring",
+   "start": 69.437,
+   "end": 70.08
+  },
+  {
+   "beat": 2,
+   "word": "was",
+   "start": 70.089,
+   "end": 70.32
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 70.32,
+   "end": 70.4
+  },
+  {
+   "beat": 2,
+   "word": "engine.",
+   "start": 70.4,
+   "end": 70.8
+  },
+  {
+   "beat": 2,
+   "word": "A",
+   "start": 71.101,
+   "end": 71.2
+  },
+  {
+   "beat": 2,
+   "word": "company",
+   "start": 71.2,
+   "end": 71.68
+  },
+  {
+   "beat": 2,
+   "word": "adds",
+   "start": 71.68,
+   "end": 71.92
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 71.92,
+   "end": 72.0
+  },
+  {
+   "beat": 2,
+   "word": "support",
+   "start": 72.0,
+   "end": 72.4
+  },
+  {
+   "beat": 2,
+   "word": "rep,",
+   "start": 72.4,
+   "end": 72.72
+  },
+  {
+   "beat": 2,
+   "word": "Salesforce",
+   "start": 72.958,
+   "end": 73.6
+  },
+  {
+   "beat": 2,
+   "word": "adds",
+   "start": 73.6,
+   "end": 73.84
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 73.92,
+   "end": 73.92
+  },
+  {
+   "beat": 2,
+   "word": "seat.",
+   "start": 73.92,
+   "end": 74.24
+  },
+  {
+   "beat": 2,
+   "word": "A",
+   "start": 74.639,
+   "end": 74.72
+  },
+  {
+   "beat": 2,
+   "word": "company",
+   "start": 74.72,
+   "end": 75.12
+  },
+  {
+   "beat": 2,
+   "word": "opens",
+   "start": 75.12,
+   "end": 75.36
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 75.36,
+   "end": 75.44
+  },
+  {
+   "beat": 2,
+   "word": "new",
+   "start": 75.44,
+   "end": 75.6
+  },
+  {
+   "beat": 2,
+   "word": "office,",
+   "start": 75.6,
+   "end": 76.24
+  },
+  {
+   "beat": 2,
+   "word": "Salesforce",
+   "start": 76.396,
+   "end": 77.04
+  },
+  {
+   "beat": 2,
+   "word": "adds",
+   "start": 77.04,
+   "end": 77.28
+  },
+  {
+   "beat": 2,
+   "word": "fifty.",
+   "start": 77.28,
+   "end": 77.84
+  },
+  {
+   "beat": 2,
+   "word": "For",
+   "start": 78.357,
+   "end": 78.56
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 78.64,
+   "end": 78.64
+  },
+  {
+   "beat": 2,
+   "word": "vendor,",
+   "start": 78.64,
+   "end": 79.2
+  },
+  {
+   "beat": 2,
+   "word": "it",
+   "start": 79.328,
+   "end": 79.44
+  },
+  {
+   "beat": 2,
+   "word": "was",
+   "start": 79.44,
+   "end": 79.6
+  },
+  {
+   "beat": 2,
+   "word": "beautiful.",
+   "start": 79.6,
+   "end": 80.24
+  },
+  {
+   "beat": 2,
+   "word": "Revenue",
+   "start": 80.479,
+   "end": 80.96
+  },
+  {
+   "beat": 2,
+   "word": "grew",
+   "start": 80.96,
+   "end": 81.28
+  },
+  {
+   "beat": 2,
+   "word": "as",
+   "start": 81.28,
+   "end": 81.36
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 81.36,
+   "end": 81.44
+  },
+  {
+   "beat": 2,
+   "word": "customer",
+   "start": 81.44,
+   "end": 81.92
+  },
+  {
+   "beat": 2,
+   "word": "grew,",
+   "start": 81.92,
+   "end": 82.24
+  },
+  {
+   "beat": 2,
+   "word": "without",
+   "start": 82.399,
+   "end": 82.72
+  },
+  {
+   "beat": 2,
+   "word": "anyone",
+   "start": 82.72,
+   "end": 83.04
+  },
+  {
+   "beat": 2,
+   "word": "selling",
+   "start": 83.04,
+   "end": 83.36
+  },
+  {
+   "beat": 2,
+   "word": "anything",
+   "start": 83.36,
+   "end": 83.76
+  },
+  {
+   "beat": 2,
+   "word": "new.",
+   "start": 83.76,
+   "end": 84.08
+  },
+  {
+   "beat": 2,
+   "word": "For",
+   "start": 84.495,
+   "end": 84.72
+  },
+  {
+   "beat": 2,
+   "word": "you,",
+   "start": 84.72,
+   "end": 85.2
+  },
+  {
+   "beat": 2,
+   "word": "it",
+   "start": 85.316,
+   "end": 85.52
+  },
+  {
+   "beat": 2,
+   "word": "meant",
+   "start": 85.52,
+   "end": 85.68
+  },
+  {
+   "beat": 2,
+   "word": "something",
+   "start": 85.68,
+   "end": 86.08
+  },
+  {
+   "beat": 2,
+   "word": "you",
+   "start": 86.08,
+   "end": 86.16
+  },
+  {
+   "beat": 2,
+   "word": "probably",
+   "start": 86.16,
+   "end": 86.56
+  },
+  {
+   "beat": 2,
+   "word": "never",
+   "start": 86.56,
+   "end": 86.8
+  },
+  {
+   "beat": 2,
+   "word": "noticed.",
+   "start": 86.8,
+   "end": 87.36
+  },
+  {
+   "beat": 2,
+   "word": "If",
+   "start": 87.835,
+   "end": 88.0
+  },
+  {
+   "beat": 2,
+   "word": "your",
+   "start": 88.08,
+   "end": 88.08
+  },
+  {
+   "beat": 2,
+   "word": "company",
+   "start": 88.08,
+   "end": 88.48
+  },
+  {
+   "beat": 2,
+   "word": "uses",
+   "start": 88.48,
+   "end": 88.88
+  },
+  {
+   "beat": 2,
+   "word": "software",
+   "start": 88.88,
+   "end": 89.28
+  },
+  {
+   "beat": 2,
+   "word": "like",
+   "start": 89.28,
+   "end": 89.52
+  },
+  {
+   "beat": 2,
+   "word": "this,",
+   "start": 89.52,
+   "end": 89.84
+  },
+  {
+   "beat": 2,
+   "word": "there's",
+   "start": 90.151,
+   "end": 90.32
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 90.4,
+   "end": 90.4
+  },
+  {
+   "beat": 2,
+   "word": "line",
+   "start": 90.4,
+   "end": 90.72
+  },
+  {
+   "beat": 2,
+   "word": "in",
+   "start": 90.8,
+   "end": 90.8
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 90.8,
+   "end": 90.88
+  },
+  {
+   "beat": 2,
+   "word": "budget",
+   "start": 90.88,
+   "end": 91.2
+  },
+  {
+   "beat": 2,
+   "word": "that",
+   "start": 91.2,
+   "end": 91.36
+  },
+  {
+   "beat": 2,
+   "word": "goes",
+   "start": 91.36,
+   "end": 91.6
+  },
+  {
+   "beat": 2,
+   "word": "up",
+   "start": 91.6,
+   "end": 91.84
+  },
+  {
+   "beat": 2,
+   "word": "every",
+   "start": 91.84,
+   "end": 92.16
+  },
+  {
+   "beat": 2,
+   "word": "time",
+   "start": 92.16,
+   "end": 92.48
+  },
+  {
+   "beat": 2,
+   "word": "it",
+   "start": 92.48,
+   "end": 92.56
+  },
+  {
+   "beat": 2,
+   "word": "hires",
+   "start": 92.56,
+   "end": 92.88
+  },
+  {
+   "beat": 2,
+   "word": "someone.",
+   "start": 92.88,
+   "end": 93.28
+  },
+  {
+   "beat": 2,
+   "word": "Possibly,",
+   "start": 93.564,
+   "end": 94.24
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 94.399,
+   "end": 94.48
+  },
+  {
+   "beat": 2,
+   "word": "day",
+   "start": 94.48,
+   "end": 94.72
+  },
+  {
+   "beat": 2,
+   "word": "it",
+   "start": 94.72,
+   "end": 94.8
+  },
+  {
+   "beat": 2,
+   "word": "hired",
+   "start": 94.8,
+   "end": 95.12
+  },
+  {
+   "beat": 2,
+   "word": "you.",
+   "start": 95.12,
+   "end": 95.36
+  },
+  {
+   "beat": 2,
+   "word": "For",
+   "start": 95.836,
+   "end": 96.0
+  },
+  {
+   "beat": 2,
+   "word": "two",
+   "start": 96.0,
+   "end": 96.16
+  },
+  {
+   "beat": 2,
+   "word": "decades,",
+   "start": 96.16,
+   "end": 96.88
+  },
+  {
+   "beat": 2,
+   "word": "nobody",
+   "start": 97.118,
+   "end": 97.44
+  },
+  {
+   "beat": 2,
+   "word": "had",
+   "start": 97.44,
+   "end": 97.6
+  },
+  {
+   "beat": 2,
+   "word": "a",
+   "start": 97.6,
+   "end": 97.68
+  },
+  {
+   "beat": 2,
+   "word": "reason",
+   "start": 97.68,
+   "end": 98.0
+  },
+  {
+   "beat": 2,
+   "word": "to",
+   "start": 98.0,
+   "end": 98.08
+  },
+  {
+   "beat": 2,
+   "word": "question",
+   "start": 98.08,
+   "end": 98.48
+  },
+  {
+   "beat": 2,
+   "word": "that",
+   "start": 98.48,
+   "end": 98.64
+  },
+  {
+   "beat": 2,
+   "word": "formula.",
+   "start": 98.64,
+   "end": 99.2
+  },
+  {
+   "beat": 2,
+   "word": "Then",
+   "start": 99.668,
+   "end": 100.0
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 100.0,
+   "end": 100.16
+  },
+  {
+   "beat": 2,
+   "word": "software",
+   "start": 100.16,
+   "end": 100.56
+  },
+  {
+   "beat": 2,
+   "word": "started",
+   "start": 100.56,
+   "end": 100.88
+  },
+  {
+   "beat": 2,
+   "word": "doing",
+   "start": 100.88,
+   "end": 101.04
+  },
+  {
+   "beat": 2,
+   "word": "the",
+   "start": 101.04,
+   "end": 101.2
+  },
+  {
+   "beat": 2,
+   "word": "work",
+   "start": 101.2,
+   "end": 101.36
+  },
+  {
+   "beat": 2,
+   "word": "itself.",
+   "start": 101.36,
+   "end": 102.0
+  },
+  {
+   "beat": 3,
+   "word": "Here's",
+   "start": 103.738,
+   "end": 103.98
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 103.98,
+   "end": 104.06
+  },
+  {
+   "beat": 3,
+   "word": "problem,",
+   "start": 104.06,
+   "end": 104.46
+  },
+  {
+   "beat": 3,
+   "word": "in",
+   "start": 104.681,
+   "end": 104.86
+  },
+  {
+   "beat": 3,
+   "word": "one",
+   "start": 104.86,
+   "end": 105.02
+  },
+  {
+   "beat": 3,
+   "word": "picture.",
+   "start": 105.02,
+   "end": 105.5
+  },
+  {
+   "beat": 3,
+   "word": "On",
+   "start": 105.794,
+   "end": 105.98
+  },
+  {
+   "beat": 3,
+   "word": "one",
+   "start": 105.98,
+   "end": 106.14
+  },
+  {
+   "beat": 3,
+   "word": "side",
+   "start": 106.14,
+   "end": 106.38
+  },
+  {
+   "beat": 3,
+   "word": "of",
+   "start": 106.46,
+   "end": 106.46
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 106.46,
+   "end": 106.54
+  },
+  {
+   "beat": 3,
+   "word": "seesaw:",
+   "start": 106.54,
+   "end": 107.18
+  },
+  {
+   "beat": 3,
+   "word": "how",
+   "start": 107.414,
+   "end": 107.66
+  },
+  {
+   "beat": 3,
+   "word": "well",
+   "start": 107.66,
+   "end": 107.9
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 107.9,
+   "end": 108.06
+  },
+  {
+   "beat": 3,
+   "word": "AI",
+   "start": 108.06,
+   "end": 108.38
+  },
+  {
+   "beat": 3,
+   "word": "works.",
+   "start": 108.38,
+   "end": 108.94
+  },
+  {
+   "beat": 3,
+   "word": "On",
+   "start": 109.259,
+   "end": 109.34
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 109.34,
+   "end": 109.42
+  },
+  {
+   "beat": 3,
+   "word": "other",
+   "start": 109.42,
+   "end": 109.66
+  },
+  {
+   "beat": 3,
+   "word": "side:",
+   "start": 109.66,
+   "end": 110.06
+  },
+  {
+   "beat": 3,
+   "word": "how",
+   "start": 110.299,
+   "end": 110.46
+  },
+  {
+   "beat": 3,
+   "word": "many",
+   "start": 110.46,
+   "end": 110.7
+  },
+  {
+   "beat": 3,
+   "word": "people",
+   "start": 110.7,
+   "end": 111.02
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 111.02,
+   "end": 111.1
+  },
+  {
+   "beat": 3,
+   "word": "customer",
+   "start": 111.1,
+   "end": 111.5
+  },
+  {
+   "beat": 3,
+   "word": "needs.",
+   "start": 111.5,
+   "end": 112.06
+  },
+  {
+   "beat": 3,
+   "word": "Push",
+   "start": 112.453,
+   "end": 112.7
+  },
+  {
+   "beat": 3,
+   "word": "one",
+   "start": 112.7,
+   "end": 113.02
+  },
+  {
+   "beat": 3,
+   "word": "up,",
+   "start": 113.02,
+   "end": 113.34
+  },
+  {
+   "beat": 3,
+   "word": "and",
+   "start": 113.472,
+   "end": 113.58
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 113.58,
+   "end": 113.66
+  },
+  {
+   "beat": 3,
+   "word": "other",
+   "start": 113.66,
+   "end": 113.9
+  },
+  {
+   "beat": 3,
+   "word": "comes",
+   "start": 113.9,
+   "end": 114.14
+  },
+  {
+   "beat": 3,
+   "word": "down.",
+   "start": 114.14,
+   "end": 114.46
+  },
+  {
+   "beat": 3,
+   "word": "And",
+   "start": 114.938,
+   "end": 115.1
+  },
+  {
+   "beat": 3,
+   "word": "in",
+   "start": 115.1,
+   "end": 115.18
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 115.18,
+   "end": 115.26
+  },
+  {
+   "beat": 3,
+   "word": "seat",
+   "start": 115.26,
+   "end": 115.5
+  },
+  {
+   "beat": 3,
+   "word": "model,",
+   "start": 115.5,
+   "end": 115.98
+  },
+  {
+   "beat": 3,
+   "word": "people",
+   "start": 116.22,
+   "end": 116.78
+  },
+  {
+   "beat": 3,
+   "word": "are",
+   "start": 116.78,
+   "end": 116.86
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 116.94,
+   "end": 116.94
+  },
+  {
+   "beat": 3,
+   "word": "thing",
+   "start": 116.94,
+   "end": 117.18
+  },
+  {
+   "beat": 3,
+   "word": "you",
+   "start": 117.26,
+   "end": 117.26
+  },
+  {
+   "beat": 3,
+   "word": "charge",
+   "start": 117.26,
+   "end": 117.66
+  },
+  {
+   "beat": 3,
+   "word": "for.",
+   "start": 117.66,
+   "end": 117.98
+  },
+  {
+   "beat": 3,
+   "word": "So",
+   "start": 118.294,
+   "end": 118.46
+  },
+  {
+   "beat": 3,
+   "word": "every",
+   "start": 118.46,
+   "end": 118.7
+  },
+  {
+   "beat": 3,
+   "word": "time",
+   "start": 118.7,
+   "end": 118.94
+  },
+  {
+   "beat": 3,
+   "word": "Salesforce",
+   "start": 118.94,
+   "end": 119.58
+  },
+  {
+   "beat": 3,
+   "word": "makes",
+   "start": 119.58,
+   "end": 119.82
+  },
+  {
+   "beat": 3,
+   "word": "its",
+   "start": 119.9,
+   "end": 119.9
+  },
+  {
+   "beat": 3,
+   "word": "agent",
+   "start": 119.9,
+   "end": 120.3
+  },
+  {
+   "beat": 3,
+   "word": "smarter,",
+   "start": 120.3,
+   "end": 120.86
+  },
+  {
+   "beat": 3,
+   "word": "it's",
+   "start": 121.178,
+   "end": 121.34
+  },
+  {
+   "beat": 3,
+   "word": "quietly",
+   "start": 121.34,
+   "end": 121.82
+  },
+  {
+   "beat": 3,
+   "word": "making",
+   "start": 121.82,
+   "end": 122.14
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 122.22,
+   "end": 122.22
+  },
+  {
+   "beat": 3,
+   "word": "case",
+   "start": 122.22,
+   "end": 122.62
+  },
+  {
+   "beat": 3,
+   "word": "for",
+   "start": 122.62,
+   "end": 122.7
+  },
+  {
+   "beat": 3,
+   "word": "fewer",
+   "start": 122.7,
+   "end": 123.02
+  },
+  {
+   "beat": 3,
+   "word": "seats.",
+   "start": 123.02,
+   "end": 123.58
+  },
+  {
+   "beat": 3,
+   "word": "Imagine",
+   "start": 123.868,
+   "end": 124.22
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 124.3,
+   "end": 124.3
+  },
+  {
+   "beat": 3,
+   "word": "car",
+   "start": 124.3,
+   "end": 124.62
+  },
+  {
+   "beat": 3,
+   "word": "maker",
+   "start": 124.62,
+   "end": 125.02
+  },
+  {
+   "beat": 3,
+   "word": "paid",
+   "start": 125.08,
+   "end": 125.42
+  },
+  {
+   "beat": 3,
+   "word": "per",
+   "start": 125.42,
+   "end": 125.58
+  },
+  {
+   "beat": 3,
+   "word": "mechanic,",
+   "start": 125.58,
+   "end": 126.14
+  },
+  {
+   "beat": 3,
+   "word": "that",
+   "start": 126.375,
+   "end": 126.54
+  },
+  {
+   "beat": 3,
+   "word": "invents",
+   "start": 126.54,
+   "end": 126.86
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 126.86,
+   "end": 126.94
+  },
+  {
+   "beat": 3,
+   "word": "car",
+   "start": 126.94,
+   "end": 127.26
+  },
+  {
+   "beat": 3,
+   "word": "that",
+   "start": 127.26,
+   "end": 127.42
+  },
+  {
+   "beat": 3,
+   "word": "never",
+   "start": 127.42,
+   "end": 127.82
+  },
+  {
+   "beat": 3,
+   "word": "breaks",
+   "start": 127.82,
+   "end": 128.06
+  },
+  {
+   "beat": 3,
+   "word": "down.",
+   "start": 128.06,
+   "end": 128.46
+  },
+  {
+   "beat": 3,
+   "word": "Great",
+   "start": 128.76,
+   "end": 129.02
+  },
+  {
+   "beat": 3,
+   "word": "car.",
+   "start": 129.02,
+   "end": 129.42
+  },
+  {
+   "beat": 3,
+   "word": "Terrible",
+   "start": 129.827,
+   "end": 130.3
+  },
+  {
+   "beat": 3,
+   "word": "business",
+   "start": 130.3,
+   "end": 130.62
+  },
+  {
+   "beat": 3,
+   "word": "model.",
+   "start": 130.62,
+   "end": 131.1
+  },
+  {
+   "beat": 3,
+   "word": "Salesforce",
+   "start": 131.418,
+   "end": 132.06
+  },
+  {
+   "beat": 3,
+   "word": "saw",
+   "start": 132.06,
+   "end": 132.22
+  },
+  {
+   "beat": 3,
+   "word": "this",
+   "start": 132.22,
+   "end": 132.38
+  },
+  {
+   "beat": 3,
+   "word": "coming.",
+   "start": 132.38,
+   "end": 132.78
+  },
+  {
+   "beat": 3,
+   "word": "In",
+   "start": 133.258,
+   "end": 133.42
+  },
+  {
+   "beat": 3,
+   "word": "May",
+   "start": 133.42,
+   "end": 133.58
+  },
+  {
+   "beat": 3,
+   "word": "twenty",
+   "start": 133.58,
+   "end": 133.82
+  },
+  {
+   "beat": 3,
+   "word": "twenty-five,",
+   "start": 133.82,
+   "end": 134.54
+  },
+  {
+   "beat": 3,
+   "word": "it",
+   "start": 134.78,
+   "end": 134.94
+  },
+  {
+   "beat": 3,
+   "word": "introduced",
+   "start": 134.94,
+   "end": 135.34
+  },
+  {
+   "beat": 3,
+   "word": "something",
+   "start": 135.34,
+   "end": 135.66
+  },
+  {
+   "beat": 3,
+   "word": "called",
+   "start": 135.66,
+   "end": 136.06
+  },
+  {
+   "beat": 3,
+   "word": "Flex",
+   "start": 136.06,
+   "end": 136.54
+  },
+  {
+   "beat": 3,
+   "word": "Credits.",
+   "start": 136.54,
+   "end": 137.18
+  },
+  {
+   "beat": 3,
+   "word": "In",
+   "start": 137.353,
+   "end": 137.5
+  },
+  {
+   "beat": 3,
+   "word": "its",
+   "start": 137.5,
+   "end": 137.66
+  },
+  {
+   "beat": 3,
+   "word": "own",
+   "start": 137.66,
+   "end": 137.82
+  },
+  {
+   "beat": 3,
+   "word": "words,",
+   "start": 137.82,
+   "end": 138.3
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 138.579,
+   "end": 138.7
+  },
+  {
+   "beat": 3,
+   "word": "consumption-based",
+   "start": 138.7,
+   "end": 139.66
+  },
+  {
+   "beat": 3,
+   "word": "model",
+   "start": 139.66,
+   "end": 140.06
+  },
+  {
+   "beat": 3,
+   "word": "that",
+   "start": 140.14,
+   "end": 140.14
+  },
+  {
+   "beat": 3,
+   "word": "aligns",
+   "start": 140.14,
+   "end": 140.62
+  },
+  {
+   "beat": 3,
+   "word": "cost",
+   "start": 140.62,
+   "end": 141.1
+  },
+  {
+   "beat": 3,
+   "word": "with",
+   "start": 141.1,
+   "end": 141.26
+  },
+  {
+   "beat": 3,
+   "word": "business",
+   "start": 141.26,
+   "end": 141.66
+  },
+  {
+   "beat": 3,
+   "word": "outcomes.",
+   "start": 141.66,
+   "end": 142.22
+  },
+  {
+   "beat": 3,
+   "word": "Translation:",
+   "start": 142.618,
+   "end": 143.26
+  },
+  {
+   "beat": 3,
+   "word": "stop",
+   "start": 143.656,
+   "end": 144.06
+  },
+  {
+   "beat": 3,
+   "word": "counting",
+   "start": 144.06,
+   "end": 144.3
+  },
+  {
+   "beat": 3,
+   "word": "people.",
+   "start": 144.3,
+   "end": 144.86
+  },
+  {
+   "beat": 3,
+   "word": "Start",
+   "start": 145.019,
+   "end": 145.34
+  },
+  {
+   "beat": 3,
+   "word": "counting",
+   "start": 145.34,
+   "end": 145.66
+  },
+  {
+   "beat": 3,
+   "word": "work.",
+   "start": 145.66,
+   "end": 146.06
+  },
+  {
+   "beat": 3,
+   "word": "Software",
+   "start": 146.448,
+   "end": 146.86
+  },
+  {
+   "beat": 3,
+   "word": "founders",
+   "start": 146.86,
+   "end": 147.26
+  },
+  {
+   "beat": 3,
+   "word": "have",
+   "start": 147.26,
+   "end": 147.34
+  },
+  {
+   "beat": 3,
+   "word": "noticed",
+   "start": 147.34,
+   "end": 147.66
+  },
+  {
+   "beat": 3,
+   "word": "too.",
+   "start": 147.66,
+   "end": 147.98
+  },
+  {
+   "beat": 3,
+   "word": "On",
+   "start": 148.281,
+   "end": 148.46
+  },
+  {
+   "beat": 3,
+   "word": "Reddit's",
+   "start": 148.46,
+   "end": 148.78
+  },
+  {
+   "beat": 3,
+   "word": "SaaS",
+   "start": 148.78,
+   "end": 149.18
+  },
+  {
+   "beat": 3,
+   "word": "forum,",
+   "start": 149.18,
+   "end": 149.74
+  },
+  {
+   "beat": 3,
+   "word": "one",
+   "start": 149.865,
+   "end": 150.14
+  },
+  {
+   "beat": 3,
+   "word": "question",
+   "start": 150.14,
+   "end": 150.54
+  },
+  {
+   "beat": 3,
+   "word": "keeps",
+   "start": 150.54,
+   "end": 150.78
+  },
+  {
+   "beat": 3,
+   "word": "coming",
+   "start": 150.78,
+   "end": 151.02
+  },
+  {
+   "beat": 3,
+   "word": "back.",
+   "start": 151.02,
+   "end": 151.5
+  },
+  {
+   "beat": 3,
+   "word": "Is",
+   "start": 151.899,
+   "end": 152.06
+  },
+  {
+   "beat": 3,
+   "word": "SaaS",
+   "start": 152.06,
+   "end": 152.46
+  },
+  {
+   "beat": 3,
+   "word": "dead",
+   "start": 152.46,
+   "end": 152.86
+  },
+  {
+   "beat": 3,
+   "word": "because",
+   "start": 152.86,
+   "end": 153.18
+  },
+  {
+   "beat": 3,
+   "word": "of",
+   "start": 153.26,
+   "end": 153.26
+  },
+  {
+   "beat": 3,
+   "word": "AI?",
+   "start": 153.26,
+   "end": 153.74
+  },
+  {
+   "beat": 3,
+   "word": "It",
+   "start": 154.192,
+   "end": 154.3
+  },
+  {
+   "beat": 3,
+   "word": "isn't",
+   "start": 154.3,
+   "end": 154.54
+  },
+  {
+   "beat": 3,
+   "word": "dead.",
+   "start": 154.54,
+   "end": 154.94
+  },
+  {
+   "beat": 3,
+   "word": "But",
+   "start": 155.344,
+   "end": 155.5
+  },
+  {
+   "beat": 3,
+   "word": "its",
+   "start": 155.5,
+   "end": 155.66
+  },
+  {
+   "beat": 3,
+   "word": "meter",
+   "start": 155.66,
+   "end": 155.9
+  },
+  {
+   "beat": 3,
+   "word": "is",
+   "start": 155.9,
+   "end": 156.06
+  },
+  {
+   "beat": 3,
+   "word": "broken.",
+   "start": 156.06,
+   "end": 156.54
+  },
+  {
+   "beat": 3,
+   "word": "And",
+   "start": 156.77,
+   "end": 156.94
+  },
+  {
+   "beat": 3,
+   "word": "right",
+   "start": 156.94,
+   "end": 157.1
+  },
+  {
+   "beat": 3,
+   "word": "now,",
+   "start": 157.1,
+   "end": 157.5
+  },
+  {
+   "beat": 3,
+   "word": "half",
+   "start": 157.659,
+   "end": 158.06
+  },
+  {
+   "beat": 3,
+   "word": "the",
+   "start": 158.06,
+   "end": 158.22
+  },
+  {
+   "beat": 3,
+   "word": "industry",
+   "start": 158.22,
+   "end": 158.62
+  },
+  {
+   "beat": 3,
+   "word": "is",
+   "start": 158.62,
+   "end": 158.78
+  },
+  {
+   "beat": 3,
+   "word": "racing",
+   "start": 158.78,
+   "end": 159.26
+  },
+  {
+   "beat": 3,
+   "word": "to",
+   "start": 159.26,
+   "end": 159.34
+  },
+  {
+   "beat": 3,
+   "word": "install",
+   "start": 159.34,
+   "end": 159.74
+  },
+  {
+   "beat": 3,
+   "word": "a",
+   "start": 159.74,
+   "end": 159.82
+  },
+  {
+   "beat": 3,
+   "word": "new",
+   "start": 159.82,
+   "end": 159.98
+  },
+  {
+   "beat": 3,
+   "word": "one.",
+   "start": 159.98,
+   "end": 160.22
+  },
+  {
+   "beat": 4,
+   "word": "Meter",
+   "start": 161.96,
+   "end": 162.28
+  },
+  {
+   "beat": 4,
+   "word": "number",
+   "start": 162.28,
+   "end": 162.52
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 162.52,
+   "end": 162.84
+  },
+  {
+   "beat": 4,
+   "word": "is",
+   "start": 162.84,
+   "end": 163.0
+  },
+  {
+   "beat": 4,
+   "word": "Salesforce's",
+   "start": 163.0,
+   "end": 163.72
+  },
+  {
+   "beat": 4,
+   "word": "own.",
+   "start": 163.72,
+   "end": 164.04
+  },
+  {
+   "beat": 4,
+   "word": "Every",
+   "start": 164.313,
+   "end": 164.6
+  },
+  {
+   "beat": 4,
+   "word": "time",
+   "start": 164.6,
+   "end": 164.84
+  },
+  {
+   "beat": 4,
+   "word": "its",
+   "start": 164.84,
+   "end": 164.92
+  },
+  {
+   "beat": 4,
+   "word": "agent",
+   "start": 164.92,
+   "end": 165.24
+  },
+  {
+   "beat": 4,
+   "word": "takes",
+   "start": 165.24,
+   "end": 165.48
+  },
+  {
+   "beat": 4,
+   "word": "an",
+   "start": 165.48,
+   "end": 165.64
+  },
+  {
+   "beat": 4,
+   "word": "action,",
+   "start": 165.64,
+   "end": 166.12
+  },
+  {
+   "beat": 4,
+   "word": "like",
+   "start": 166.201,
+   "end": 166.44
+  },
+  {
+   "beat": 4,
+   "word": "looking",
+   "start": 166.44,
+   "end": 166.76
+  },
+  {
+   "beat": 4,
+   "word": "up",
+   "start": 166.84,
+   "end": 166.84
+  },
+  {
+   "beat": 4,
+   "word": "an",
+   "start": 166.84,
+   "end": 167.0
+  },
+  {
+   "beat": 4,
+   "word": "order,",
+   "start": 167.0,
+   "end": 167.32
+  },
+  {
+   "beat": 4,
+   "word": "that",
+   "start": 167.56,
+   "end": 167.8
+  },
+  {
+   "beat": 4,
+   "word": "costs",
+   "start": 167.8,
+   "end": 168.2
+  },
+  {
+   "beat": 4,
+   "word": "twenty",
+   "start": 168.202,
+   "end": 168.6
+  },
+  {
+   "beat": 4,
+   "word": "Flex",
+   "start": 168.6,
+   "end": 169.0
+  },
+  {
+   "beat": 4,
+   "word": "Credits.",
+   "start": 169.0,
+   "end": 169.48
+  },
+  {
+   "beat": 4,
+   "word": "Credits",
+   "start": 169.792,
+   "end": 170.12
+  },
+  {
+   "beat": 4,
+   "word": "are",
+   "start": 170.12,
+   "end": 170.2
+  },
+  {
+   "beat": 4,
+   "word": "sold",
+   "start": 170.2,
+   "end": 170.52
+  },
+  {
+   "beat": 4,
+   "word": "at",
+   "start": 170.52,
+   "end": 170.68
+  },
+  {
+   "beat": 4,
+   "word": "five",
+   "start": 170.68,
+   "end": 170.92
+  },
+  {
+   "beat": 4,
+   "word": "hundred",
+   "start": 170.92,
+   "end": 171.16
+  },
+  {
+   "beat": 4,
+   "word": "dollars",
+   "start": 171.16,
+   "end": 171.56
+  },
+  {
+   "beat": 4,
+   "word": "per",
+   "start": 171.56,
+   "end": 171.72
+  },
+  {
+   "beat": 4,
+   "word": "hundred",
+   "start": 171.72,
+   "end": 171.96
+  },
+  {
+   "beat": 4,
+   "word": "thousand.",
+   "start": 171.96,
+   "end": 172.44
+  },
+  {
+   "beat": 4,
+   "word": "Do",
+   "start": 172.84,
+   "end": 173.0
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 173.0,
+   "end": 173.08
+  },
+  {
+   "beat": 4,
+   "word": "math,",
+   "start": 173.08,
+   "end": 173.48
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 173.797,
+   "end": 173.96
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 173.96,
+   "end": 174.2
+  },
+  {
+   "beat": 4,
+   "word": "action",
+   "start": 174.2,
+   "end": 174.6
+  },
+  {
+   "beat": 4,
+   "word": "costs",
+   "start": 174.6,
+   "end": 175.0
+  },
+  {
+   "beat": 4,
+   "word": "ten",
+   "start": 175.0,
+   "end": 175.32
+  },
+  {
+   "beat": 4,
+   "word": "cents.",
+   "start": 175.32,
+   "end": 175.88
+  },
+  {
+   "beat": 4,
+   "word": "Or,",
+   "start": 176.193,
+   "end": 176.68
+  },
+  {
+   "beat": 4,
+   "word": "if",
+   "start": 176.783,
+   "end": 176.92
+  },
+  {
+   "beat": 4,
+   "word": "you'd",
+   "start": 176.92,
+   "end": 177.08
+  },
+  {
+   "beat": 4,
+   "word": "rather",
+   "start": 177.08,
+   "end": 177.24
+  },
+  {
+   "beat": 4,
+   "word": "keep",
+   "start": 177.24,
+   "end": 177.48
+  },
+  {
+   "beat": 4,
+   "word": "it",
+   "start": 177.48,
+   "end": 177.56
+  },
+  {
+   "beat": 4,
+   "word": "simple,",
+   "start": 177.56,
+   "end": 178.04
+  },
+  {
+   "beat": 4,
+   "word": "Salesforce",
+   "start": 178.278,
+   "end": 178.92
+  },
+  {
+   "beat": 4,
+   "word": "charges",
+   "start": 178.92,
+   "end": 179.4
+  },
+  {
+   "beat": 4,
+   "word": "two",
+   "start": 179.4,
+   "end": 179.56
+  },
+  {
+   "beat": 4,
+   "word": "dollars",
+   "start": 179.56,
+   "end": 179.96
+  },
+  {
+   "beat": 4,
+   "word": "per",
+   "start": 180.04,
+   "end": 180.04
+  },
+  {
+   "beat": 4,
+   "word": "conversation.",
+   "start": 180.04,
+   "end": 180.76
+  },
+  {
+   "beat": 4,
+   "word": "Meter",
+   "start": 181.275,
+   "end": 181.56
+  },
+  {
+   "beat": 4,
+   "word": "number",
+   "start": 181.56,
+   "end": 181.8
+  },
+  {
+   "beat": 4,
+   "word": "two",
+   "start": 181.8,
+   "end": 182.28
+  },
+  {
+   "beat": 4,
+   "word": "is",
+   "start": 182.28,
+   "end": 182.44
+  },
+  {
+   "beat": 4,
+   "word": "HubSpot.",
+   "start": 182.44,
+   "end": 183.08
+  },
+  {
+   "beat": 4,
+   "word": "In",
+   "start": 183.399,
+   "end": 183.64
+  },
+  {
+   "beat": 4,
+   "word": "April",
+   "start": 183.64,
+   "end": 183.88
+  },
+  {
+   "beat": 4,
+   "word": "twenty",
+   "start": 183.88,
+   "end": 184.12
+  },
+  {
+   "beat": 4,
+   "word": "twenty-six,",
+   "start": 184.12,
+   "end": 184.76
+  },
+  {
+   "beat": 4,
+   "word": "it",
+   "start": 185.001,
+   "end": 185.16
+  },
+  {
+   "beat": 4,
+   "word": "stopped",
+   "start": 185.16,
+   "end": 185.48
+  },
+  {
+   "beat": 4,
+   "word": "charging",
+   "start": 185.48,
+   "end": 185.88
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 185.88,
+   "end": 186.12
+  },
+  {
+   "beat": 4,
+   "word": "dollar",
+   "start": 186.12,
+   "end": 186.44
+  },
+  {
+   "beat": 4,
+   "word": "per",
+   "start": 186.44,
+   "end": 186.6
+  },
+  {
+   "beat": 4,
+   "word": "conversation.",
+   "start": 186.6,
+   "end": 187.32
+  },
+  {
+   "beat": 4,
+   "word": "Now",
+   "start": 187.711,
+   "end": 187.88
+  },
+  {
+   "beat": 4,
+   "word": "it",
+   "start": 187.88,
+   "end": 188.04
+  },
+  {
+   "beat": 4,
+   "word": "charges",
+   "start": 188.04,
+   "end": 188.44
+  },
+  {
+   "beat": 4,
+   "word": "fifty",
+   "start": 188.44,
+   "end": 188.76
+  },
+  {
+   "beat": 4,
+   "word": "cents,",
+   "start": 188.76,
+   "end": 189.24
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 189.479,
+   "end": 189.64
+  },
+  {
+   "beat": 4,
+   "word": "only",
+   "start": 189.64,
+   "end": 189.88
+  },
+  {
+   "beat": 4,
+   "word": "for",
+   "start": 189.96,
+   "end": 189.96
+  },
+  {
+   "beat": 4,
+   "word": "conversations",
+   "start": 189.96,
+   "end": 190.84
+  },
+  {
+   "beat": 4,
+   "word": "its",
+   "start": 190.84,
+   "end": 191.0
+  },
+  {
+   "beat": 4,
+   "word": "agent",
+   "start": 191.0,
+   "end": 191.32
+  },
+  {
+   "beat": 4,
+   "word": "actually",
+   "start": 191.32,
+   "end": 191.64
+  },
+  {
+   "beat": 4,
+   "word": "resolves.",
+   "start": 191.64,
+   "end": 192.36
+  },
+  {
+   "beat": 4,
+   "word": "It",
+   "start": 192.678,
+   "end": 192.84
+  },
+  {
+   "beat": 4,
+   "word": "cut",
+   "start": 192.84,
+   "end": 193.0
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 193.0,
+   "end": 193.08
+  },
+  {
+   "beat": 4,
+   "word": "price",
+   "start": 193.08,
+   "end": 193.4
+  },
+  {
+   "beat": 4,
+   "word": "in",
+   "start": 193.48,
+   "end": 193.48
+  },
+  {
+   "beat": 4,
+   "word": "half,",
+   "start": 193.48,
+   "end": 193.96
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 194.2,
+   "end": 194.36
+  },
+  {
+   "beat": 4,
+   "word": "only",
+   "start": 194.36,
+   "end": 194.52
+  },
+  {
+   "beat": 4,
+   "word": "gets",
+   "start": 194.52,
+   "end": 194.76
+  },
+  {
+   "beat": 4,
+   "word": "paid",
+   "start": 194.76,
+   "end": 195.08
+  },
+  {
+   "beat": 4,
+   "word": "when",
+   "start": 195.16,
+   "end": 195.16
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 195.16,
+   "end": 195.24
+  },
+  {
+   "beat": 4,
+   "word": "thing",
+   "start": 195.24,
+   "end": 195.48
+  },
+  {
+   "beat": 4,
+   "word": "works.",
+   "start": 195.48,
+   "end": 196.04
+  },
+  {
+   "beat": 4,
+   "word": "Meter",
+   "start": 196.759,
+   "end": 197.0
+  },
+  {
+   "beat": 4,
+   "word": "number",
+   "start": 197.0,
+   "end": 197.24
+  },
+  {
+   "beat": 4,
+   "word": "three",
+   "start": 197.24,
+   "end": 197.8
+  },
+  {
+   "beat": 4,
+   "word": "is",
+   "start": 197.802,
+   "end": 198.04
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 198.12,
+   "end": 198.12
+  },
+  {
+   "beat": 4,
+   "word": "boldest.",
+   "start": 198.12,
+   "end": 198.76
+  },
+  {
+   "beat": 4,
+   "word": "A",
+   "start": 199.079,
+   "end": 199.16
+  },
+  {
+   "beat": 4,
+   "word": "company",
+   "start": 199.16,
+   "end": 199.48
+  },
+  {
+   "beat": 4,
+   "word": "called",
+   "start": 199.48,
+   "end": 199.8
+  },
+  {
+   "beat": 4,
+   "word": "Fin,",
+   "start": 199.8,
+   "end": 200.28
+  },
+  {
+   "beat": 4,
+   "word": "which",
+   "start": 200.437,
+   "end": 200.6
+  },
+  {
+   "beat": 4,
+   "word": "used",
+   "start": 200.6,
+   "end": 200.84
+  },
+  {
+   "beat": 4,
+   "word": "to",
+   "start": 200.84,
+   "end": 200.92
+  },
+  {
+   "beat": 4,
+   "word": "be",
+   "start": 200.92,
+   "end": 201.0
+  },
+  {
+   "beat": 4,
+   "word": "called",
+   "start": 201.0,
+   "end": 201.32
+  },
+  {
+   "beat": 4,
+   "word": "Intercom.",
+   "start": 201.32,
+   "end": 201.88
+  },
+  {
+   "beat": 4,
+   "word": "Fin",
+   "start": 202.278,
+   "end": 202.6
+  },
+  {
+   "beat": 4,
+   "word": "charges",
+   "start": 202.6,
+   "end": 203.08
+  },
+  {
+   "beat": 4,
+   "word": "ninety-nine",
+   "start": 203.08,
+   "end": 203.72
+  },
+  {
+   "beat": 4,
+   "word": "cents",
+   "start": 203.72,
+   "end": 204.04
+  },
+  {
+   "beat": 4,
+   "word": "per",
+   "start": 204.04,
+   "end": 204.2
+  },
+  {
+   "beat": 4,
+   "word": "outcome.",
+   "start": 204.2,
+   "end": 204.68
+  },
+  {
+   "beat": 4,
+   "word": "And",
+   "start": 205.061,
+   "end": 205.24
+  },
+  {
+   "beat": 4,
+   "word": "its",
+   "start": 205.32,
+   "end": 205.32
+  },
+  {
+   "beat": 4,
+   "word": "pricing",
+   "start": 205.32,
+   "end": 205.72
+  },
+  {
+   "beat": 4,
+   "word": "page",
+   "start": 205.72,
+   "end": 206.12
+  },
+  {
+   "beat": 4,
+   "word": "makes",
+   "start": 206.127,
+   "end": 206.36
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 206.44,
+   "end": 206.44
+  },
+  {
+   "beat": 4,
+   "word": "promise.",
+   "start": 206.44,
+   "end": 207.0
+  },
+  {
+   "beat": 4,
+   "word": "If",
+   "start": 207.219,
+   "end": 207.4
+  },
+  {
+   "beat": 4,
+   "word": "Fin",
+   "start": 207.4,
+   "end": 207.64
+  },
+  {
+   "beat": 4,
+   "word": "can't",
+   "start": 207.64,
+   "end": 207.88
+  },
+  {
+   "beat": 4,
+   "word": "answer,",
+   "start": 207.88,
+   "end": 208.44
+  },
+  {
+   "beat": 4,
+   "word": "or",
+   "start": 208.542,
+   "end": 208.76
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 208.84,
+   "end": 208.84
+  },
+  {
+   "beat": 4,
+   "word": "customer",
+   "start": 208.84,
+   "end": 209.32
+  },
+  {
+   "beat": 4,
+   "word": "asks",
+   "start": 209.32,
+   "end": 209.64
+  },
+  {
+   "beat": 4,
+   "word": "to",
+   "start": 209.64,
+   "end": 209.8
+  },
+  {
+   "beat": 4,
+   "word": "speak",
+   "start": 209.8,
+   "end": 210.04
+  },
+  {
+   "beat": 4,
+   "word": "to",
+   "start": 210.12,
+   "end": 210.12
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 210.12,
+   "end": 210.2
+  },
+  {
+   "beat": 4,
+   "word": "human,",
+   "start": 210.2,
+   "end": 210.68
+  },
+  {
+   "beat": 4,
+   "word": "you",
+   "start": 210.837,
+   "end": 211.0
+  },
+  {
+   "beat": 4,
+   "word": "pay",
+   "start": 211.0,
+   "end": 211.16
+  },
+  {
+   "beat": 4,
+   "word": "nothing.",
+   "start": 211.16,
+   "end": 211.56
+  },
+  {
+   "beat": 4,
+   "word": "Now",
+   "start": 212.435,
+   "end": 212.6
+  },
+  {
+   "beat": 4,
+   "word": "look",
+   "start": 212.6,
+   "end": 212.76
+  },
+  {
+   "beat": 4,
+   "word": "at",
+   "start": 212.84,
+   "end": 212.84
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 212.84,
+   "end": 212.92
+  },
+  {
+   "beat": 4,
+   "word": "seesaw",
+   "start": 212.92,
+   "end": 213.32
+  },
+  {
+   "beat": 4,
+   "word": "again.",
+   "start": 213.32,
+   "end": 213.72
+  },
+  {
+   "beat": 4,
+   "word": "Under",
+   "start": 214.271,
+   "end": 214.52
+  },
+  {
+   "beat": 4,
+   "word": "seats,",
+   "start": 214.52,
+   "end": 215.08
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 215.319,
+   "end": 215.4
+  },
+  {
+   "beat": 4,
+   "word": "better",
+   "start": 215.4,
+   "end": 215.72
+  },
+  {
+   "beat": 4,
+   "word": "agent",
+   "start": 215.72,
+   "end": 216.12
+  },
+  {
+   "beat": 4,
+   "word": "meant",
+   "start": 216.12,
+   "end": 216.36
+  },
+  {
+   "beat": 4,
+   "word": "fewer",
+   "start": 216.36,
+   "end": 216.68
+  },
+  {
+   "beat": 4,
+   "word": "people,",
+   "start": 216.68,
+   "end": 217.24
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 217.326,
+   "end": 217.48
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 217.48,
+   "end": 217.56
+  },
+  {
+   "beat": 4,
+   "word": "smaller",
+   "start": 217.56,
+   "end": 217.88
+  },
+  {
+   "beat": 4,
+   "word": "bill.",
+   "start": 217.88,
+   "end": 218.28
+  },
+  {
+   "beat": 4,
+   "word": "Under",
+   "start": 218.682,
+   "end": 219.0
+  },
+  {
+   "beat": 4,
+   "word": "outcomes,",
+   "start": 219.0,
+   "end": 219.64
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 219.877,
+   "end": 219.96
+  },
+  {
+   "beat": 4,
+   "word": "better",
+   "start": 219.96,
+   "end": 220.2
+  },
+  {
+   "beat": 4,
+   "word": "agent",
+   "start": 220.2,
+   "end": 220.6
+  },
+  {
+   "beat": 4,
+   "word": "means",
+   "start": 220.6,
+   "end": 220.84
+  },
+  {
+   "beat": 4,
+   "word": "more",
+   "start": 220.84,
+   "end": 221.08
+  },
+  {
+   "beat": 4,
+   "word": "problems",
+   "start": 221.08,
+   "end": 221.56
+  },
+  {
+   "beat": 4,
+   "word": "solved,",
+   "start": 221.56,
+   "end": 221.96
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 222.114,
+   "end": 222.2
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 222.28,
+   "end": 222.28
+  },
+  {
+   "beat": 4,
+   "word": "bigger",
+   "start": 222.28,
+   "end": 222.52
+  },
+  {
+   "beat": 4,
+   "word": "bill.",
+   "start": 222.52,
+   "end": 222.92
+  },
+  {
+   "beat": 4,
+   "word": "Same",
+   "start": 223.15,
+   "end": 223.48
+  },
+  {
+   "beat": 4,
+   "word": "technology.",
+   "start": 223.48,
+   "end": 224.2
+  },
+  {
+   "beat": 4,
+   "word": "Opposite",
+   "start": 224.591,
+   "end": 225.08
+  },
+  {
+   "beat": 4,
+   "word": "incentive.",
+   "start": 225.08,
+   "end": 225.64
+  },
+  {
+   "beat": 4,
+   "word": "For",
+   "start": 226.035,
+   "end": 226.2
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 226.2,
+   "end": 226.28
+  },
+  {
+   "beat": 4,
+   "word": "first",
+   "start": 226.28,
+   "end": 226.6
+  },
+  {
+   "beat": 4,
+   "word": "time,",
+   "start": 226.6,
+   "end": 227.0
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 227.165,
+   "end": 227.32
+  },
+  {
+   "beat": 4,
+   "word": "vendor",
+   "start": 227.32,
+   "end": 227.72
+  },
+  {
+   "beat": 4,
+   "word": "earns",
+   "start": 227.72,
+   "end": 228.04
+  },
+  {
+   "beat": 4,
+   "word": "more",
+   "start": 228.04,
+   "end": 228.6
+  },
+  {
+   "beat": 4,
+   "word": "when",
+   "start": 228.6,
+   "end": 228.76
+  },
+  {
+   "beat": 4,
+   "word": "the",
+   "start": 228.84,
+   "end": 228.84
+  },
+  {
+   "beat": 4,
+   "word": "product",
+   "start": 228.84,
+   "end": 229.16
+  },
+  {
+   "beat": 4,
+   "word": "gets",
+   "start": 229.16,
+   "end": 229.4
+  },
+  {
+   "beat": 4,
+   "word": "better.",
+   "start": 229.4,
+   "end": 229.8
+  },
+  {
+   "beat": 4,
+   "word": "Here's",
+   "start": 230.097,
+   "end": 230.36
+  },
+  {
+   "beat": 4,
+   "word": "what",
+   "start": 230.36,
+   "end": 230.52
+  },
+  {
+   "beat": 4,
+   "word": "that",
+   "start": 230.52,
+   "end": 230.68
+  },
+  {
+   "beat": 4,
+   "word": "looks",
+   "start": 230.68,
+   "end": 230.92
+  },
+  {
+   "beat": 4,
+   "word": "like",
+   "start": 230.92,
+   "end": 231.08
+  },
+  {
+   "beat": 4,
+   "word": "at",
+   "start": 231.16,
+   "end": 231.16
+  },
+  {
+   "beat": 4,
+   "word": "list",
+   "start": 231.16,
+   "end": 231.4
+  },
+  {
+   "beat": 4,
+   "word": "prices.",
+   "start": 231.4,
+   "end": 232.04
+  },
+  {
+   "beat": 4,
+   "word": "The",
+   "start": 232.319,
+   "end": 232.44
+  },
+  {
+   "beat": 4,
+   "word": "money",
+   "start": 232.44,
+   "end": 232.68
+  },
+  {
+   "beat": 4,
+   "word": "for",
+   "start": 232.68,
+   "end": 232.84
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 232.84,
+   "end": 233.16
+  },
+  {
+   "beat": 4,
+   "word": "service",
+   "start": 233.16,
+   "end": 233.56
+  },
+  {
+   "beat": 4,
+   "word": "seat,",
+   "start": 233.56,
+   "end": 233.96
+  },
+  {
+   "beat": 4,
+   "word": "for",
+   "start": 234.04,
+   "end": 234.2
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 234.2,
+   "end": 234.44
+  },
+  {
+   "beat": 4,
+   "word": "month,",
+   "start": 234.44,
+   "end": 234.84
+  },
+  {
+   "beat": 4,
+   "word": "buys",
+   "start": 235.145,
+   "end": 235.48
+  },
+  {
+   "beat": 4,
+   "word": "about",
+   "start": 235.48,
+   "end": 235.8
+  },
+  {
+   "beat": 4,
+   "word": "one",
+   "start": 235.8,
+   "end": 236.04
+  },
+  {
+   "beat": 4,
+   "word": "hundred",
+   "start": 236.04,
+   "end": 236.28
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 236.28,
+   "end": 236.36
+  },
+  {
+   "beat": 4,
+   "word": "ninety-seven",
+   "start": 236.36,
+   "end": 237.08
+  },
+  {
+   "beat": 4,
+   "word": "Fin",
+   "start": 237.08,
+   "end": 237.32
+  },
+  {
+   "beat": 4,
+   "word": "outcomes.",
+   "start": 237.32,
+   "end": 238.04
+  },
+  {
+   "beat": 4,
+   "word": "Or",
+   "start": 238.193,
+   "end": 238.52
+  },
+  {
+   "beat": 4,
+   "word": "three",
+   "start": 238.52,
+   "end": 238.76
+  },
+  {
+   "beat": 4,
+   "word": "hundred",
+   "start": 238.76,
+   "end": 239.0
+  },
+  {
+   "beat": 4,
+   "word": "and",
+   "start": 239.08,
+   "end": 239.08
+  },
+  {
+   "beat": 4,
+   "word": "ninety",
+   "start": 239.08,
+   "end": 239.56
+  },
+  {
+   "beat": 4,
+   "word": "HubSpot",
+   "start": 239.56,
+   "end": 240.04
+  },
+  {
+   "beat": 4,
+   "word": "resolutions.",
+   "start": 240.04,
+   "end": 240.76
+  },
+  {
+   "beat": 4,
+   "word": "One",
+   "start": 241.045,
+   "end": 241.48
+  },
+  {
+   "beat": 4,
+   "word": "chair,",
+   "start": 241.48,
+   "end": 241.96
+  },
+  {
+   "beat": 4,
+   "word": "versus",
+   "start": 242.278,
+   "end": 242.6
+  },
+  {
+   "beat": 4,
+   "word": "a",
+   "start": 242.68,
+   "end": 242.68
+  },
+  {
+   "beat": 4,
+   "word": "pile",
+   "start": 242.68,
+   "end": 243.08
+  },
+  {
+   "beat": 4,
+   "word": "of",
+   "start": 243.08,
+   "end": 243.16
+  },
+  {
+   "beat": 4,
+   "word": "tiny",
+   "start": 243.16,
+   "end": 243.48
+  },
+  {
+   "beat": 4,
+   "word": "receipts.",
+   "start": 243.48,
+   "end": 244.12
+  },
+  {
+   "beat": 5,
+   "word": "So",
+   "start": 245.86,
+   "end": 246.02
+  },
+  {
+   "beat": 5,
+   "word": "here's",
+   "start": 246.02,
+   "end": 246.26
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 246.26,
+   "end": 246.34
+  },
+  {
+   "beat": 5,
+   "word": "twist.",
+   "start": 246.34,
+   "end": 246.9
+  },
+  {
+   "beat": 5,
+   "word": "Remember",
+   "start": 247.109,
+   "end": 247.54
+  },
+  {
+   "beat": 5,
+   "word": "Fin?",
+   "start": 247.54,
+   "end": 247.94
+  },
+  {
+   "beat": 5,
+   "word": "The",
+   "start": 248.178,
+   "end": 248.34
+  },
+  {
+   "beat": 5,
+   "word": "company",
+   "start": 248.34,
+   "end": 248.66
+  },
+  {
+   "beat": 5,
+   "word": "charging",
+   "start": 248.66,
+   "end": 249.06
+  },
+  {
+   "beat": 5,
+   "word": "ninety-nine",
+   "start": 249.06,
+   "end": 249.62
+  },
+  {
+   "beat": 5,
+   "word": "cents",
+   "start": 249.62,
+   "end": 249.94
+  },
+  {
+   "beat": 5,
+   "word": "per",
+   "start": 249.94,
+   "end": 250.1
+  },
+  {
+   "beat": 5,
+   "word": "solved",
+   "start": 250.1,
+   "end": 250.5
+  },
+  {
+   "beat": 5,
+   "word": "problem?",
+   "start": 250.5,
+   "end": 250.98
+  },
+  {
+   "beat": 5,
+   "word": "On",
+   "start": 251.528,
+   "end": 251.7
+  },
+  {
+   "beat": 5,
+   "word": "June",
+   "start": 251.7,
+   "end": 251.94
+  },
+  {
+   "beat": 5,
+   "word": "fifteenth,",
+   "start": 251.94,
+   "end": 252.5
+  },
+  {
+   "beat": 5,
+   "word": "twenty",
+   "start": 252.581,
+   "end": 252.82
+  },
+  {
+   "beat": 5,
+   "word": "twenty-six,",
+   "start": 252.82,
+   "end": 253.54
+  },
+  {
+   "beat": 5,
+   "word": "Salesforce",
+   "start": 253.779,
+   "end": 254.42
+  },
+  {
+   "beat": 5,
+   "word": "announced",
+   "start": 254.42,
+   "end": 254.82
+  },
+  {
+   "beat": 5,
+   "word": "it",
+   "start": 254.82,
+   "end": 254.98
+  },
+  {
+   "beat": 5,
+   "word": "would",
+   "start": 254.98,
+   "end": 255.14
+  },
+  {
+   "beat": 5,
+   "word": "buy",
+   "start": 255.14,
+   "end": 255.38
+  },
+  {
+   "beat": 5,
+   "word": "Fin.",
+   "start": 255.38,
+   "end": 255.78
+  },
+  {
+   "beat": 5,
+   "word": "The",
+   "start": 256.18,
+   "end": 256.34
+  },
+  {
+   "beat": 5,
+   "word": "price",
+   "start": 256.34,
+   "end": 256.66
+  },
+  {
+   "beat": 5,
+   "word": "was",
+   "start": 256.66,
+   "end": 256.82
+  },
+  {
+   "beat": 5,
+   "word": "about",
+   "start": 256.82,
+   "end": 257.06
+  },
+  {
+   "beat": 5,
+   "word": "three",
+   "start": 257.06,
+   "end": 257.38
+  },
+  {
+   "beat": 5,
+   "word": "point",
+   "start": 257.38,
+   "end": 257.54
+  },
+  {
+   "beat": 5,
+   "word": "six",
+   "start": 257.54,
+   "end": 257.86
+  },
+  {
+   "beat": 5,
+   "word": "billion",
+   "start": 257.86,
+   "end": 258.26
+  },
+  {
+   "beat": 5,
+   "word": "dollars.",
+   "start": 258.26,
+   "end": 258.82
+  },
+  {
+   "beat": 5,
+   "word": "On",
+   "start": 259.292,
+   "end": 259.38
+  },
+  {
+   "beat": 5,
+   "word": "September",
+   "start": 259.38,
+   "end": 259.86
+  },
+  {
+   "beat": 5,
+   "word": "tenth,",
+   "start": 259.86,
+   "end": 260.26
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 260.419,
+   "end": 260.5
+  },
+  {
+   "beat": 5,
+   "word": "deal",
+   "start": 260.5,
+   "end": 260.74
+  },
+  {
+   "beat": 5,
+   "word": "was",
+   "start": 260.74,
+   "end": 260.9
+  },
+  {
+   "beat": 5,
+   "word": "done.",
+   "start": 260.9,
+   "end": 261.3
+  },
+  {
+   "beat": 5,
+   "word": "According",
+   "start": 261.7,
+   "end": 262.02
+  },
+  {
+   "beat": 5,
+   "word": "to",
+   "start": 262.02,
+   "end": 262.18
+  },
+  {
+   "beat": 5,
+   "word": "Salesforce,",
+   "start": 262.18,
+   "end": 262.9
+  },
+  {
+   "beat": 5,
+   "word": "Fin",
+   "start": 263.06,
+   "end": 263.38
+  },
+  {
+   "beat": 5,
+   "word": "is",
+   "start": 263.38,
+   "end": 263.54
+  },
+  {
+   "beat": 5,
+   "word": "used",
+   "start": 263.54,
+   "end": 263.86
+  },
+  {
+   "beat": 5,
+   "word": "by",
+   "start": 263.94,
+   "end": 263.94
+  },
+  {
+   "beat": 5,
+   "word": "more",
+   "start": 263.94,
+   "end": 264.18
+  },
+  {
+   "beat": 5,
+   "word": "than",
+   "start": 264.18,
+   "end": 264.34
+  },
+  {
+   "beat": 5,
+   "word": "thirty",
+   "start": 264.34,
+   "end": 264.9
+  },
+  {
+   "beat": 5,
+   "word": "thousand",
+   "start": 264.9,
+   "end": 265.46
+  },
+  {
+   "beat": 5,
+   "word": "companies.",
+   "start": 265.46,
+   "end": 266.1
+  },
+  {
+   "beat": 5,
+   "word": "And",
+   "start": 266.499,
+   "end": 266.66
+  },
+  {
+   "beat": 5,
+   "word": "Salesforce",
+   "start": 266.66,
+   "end": 267.14
+  },
+  {
+   "beat": 5,
+   "word": "says",
+   "start": 267.14,
+   "end": 267.46
+  },
+  {
+   "beat": 5,
+   "word": "its",
+   "start": 267.46,
+   "end": 267.62
+  },
+  {
+   "beat": 5,
+   "word": "average",
+   "start": 267.62,
+   "end": 268.02
+  },
+  {
+   "beat": 5,
+   "word": "resolution",
+   "start": 268.02,
+   "end": 268.58
+  },
+  {
+   "beat": 5,
+   "word": "rate",
+   "start": 268.58,
+   "end": 268.82
+  },
+  {
+   "beat": 5,
+   "word": "is",
+   "start": 268.837,
+   "end": 268.98
+  },
+  {
+   "beat": 5,
+   "word": "seventy-six",
+   "start": 268.98,
+   "end": 269.86
+  },
+  {
+   "beat": 5,
+   "word": "percent.",
+   "start": 269.86,
+   "end": 270.34
+  },
+  {
+   "beat": 5,
+   "word": "Think",
+   "start": 270.909,
+   "end": 271.14
+  },
+  {
+   "beat": 5,
+   "word": "about",
+   "start": 271.14,
+   "end": 271.3
+  },
+  {
+   "beat": 5,
+   "word": "what",
+   "start": 271.3,
+   "end": 271.46
+  },
+  {
+   "beat": 5,
+   "word": "that",
+   "start": 271.46,
+   "end": 271.62
+  },
+  {
+   "beat": 5,
+   "word": "means.",
+   "start": 271.62,
+   "end": 272.1
+  },
+  {
+   "beat": 5,
+   "word": "The",
+   "start": 272.419,
+   "end": 272.5
+  },
+  {
+   "beat": 5,
+   "word": "company",
+   "start": 272.5,
+   "end": 272.82
+  },
+  {
+   "beat": 5,
+   "word": "that",
+   "start": 272.82,
+   "end": 272.98
+  },
+  {
+   "beat": 5,
+   "word": "built",
+   "start": 272.98,
+   "end": 273.3
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 273.3,
+   "end": 273.38
+  },
+  {
+   "beat": 5,
+   "word": "seat",
+   "start": 273.38,
+   "end": 273.54
+  },
+  {
+   "beat": 5,
+   "word": "machine",
+   "start": 273.54,
+   "end": 274.02
+  },
+  {
+   "beat": 5,
+   "word": "just",
+   "start": 274.062,
+   "end": 274.34
+  },
+  {
+   "beat": 5,
+   "word": "bought",
+   "start": 274.34,
+   "end": 274.5
+  },
+  {
+   "beat": 5,
+   "word": "a",
+   "start": 274.5,
+   "end": 274.58
+  },
+  {
+   "beat": 5,
+   "word": "company",
+   "start": 274.58,
+   "end": 274.98
+  },
+  {
+   "beat": 5,
+   "word": "built",
+   "start": 274.98,
+   "end": 275.3
+  },
+  {
+   "beat": 5,
+   "word": "to",
+   "start": 275.3,
+   "end": 275.38
+  },
+  {
+   "beat": 5,
+   "word": "replace",
+   "start": 275.38,
+   "end": 275.78
+  },
+  {
+   "beat": 5,
+   "word": "it.",
+   "start": 275.78,
+   "end": 275.94
+  },
+  {
+   "beat": 5,
+   "word": "If",
+   "start": 276.337,
+   "end": 276.42
+  },
+  {
+   "beat": 5,
+   "word": "you",
+   "start": 276.42,
+   "end": 276.5
+  },
+  {
+   "beat": 5,
+   "word": "can't",
+   "start": 276.5,
+   "end": 276.82
+  },
+  {
+   "beat": 5,
+   "word": "beat",
+   "start": 276.82,
+   "end": 276.98
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 276.98,
+   "end": 277.14
+  },
+  {
+   "beat": 5,
+   "word": "per-outcome",
+   "start": 277.14,
+   "end": 277.54
+  },
+  {
+   "beat": 5,
+   "word": "meter,",
+   "start": 277.54,
+   "end": 278.02
+  },
+  {
+   "beat": 5,
+   "word": "you",
+   "start": 278.104,
+   "end": 278.26
+  },
+  {
+   "beat": 5,
+   "word": "buy",
+   "start": 278.26,
+   "end": 278.5
+  },
+  {
+   "beat": 5,
+   "word": "it.",
+   "start": 278.5,
+   "end": 278.74
+  },
+  {
+   "beat": 5,
+   "word": "It's",
+   "start": 279.138,
+   "end": 279.3
+  },
+  {
+   "beat": 5,
+   "word": "not",
+   "start": 279.3,
+   "end": 279.46
+  },
+  {
+   "beat": 5,
+   "word": "a",
+   "start": 279.54,
+   "end": 279.54
+  },
+  {
+   "beat": 5,
+   "word": "panic",
+   "start": 279.54,
+   "end": 279.86
+  },
+  {
+   "beat": 5,
+   "word": "move.",
+   "start": 279.86,
+   "end": 280.26
+  },
+  {
+   "beat": 5,
+   "word": "It's",
+   "start": 280.481,
+   "end": 280.66
+  },
+  {
+   "beat": 5,
+   "word": "a",
+   "start": 280.66,
+   "end": 280.74
+  },
+  {
+   "beat": 5,
+   "word": "hedge.",
+   "start": 280.74,
+   "end": 281.22
+  },
+  {
+   "beat": 5,
+   "word": "Salesforce",
+   "start": 281.538,
+   "end": 282.1
+  },
+  {
+   "beat": 5,
+   "word": "keeps",
+   "start": 282.1,
+   "end": 282.34
+  },
+  {
+   "beat": 5,
+   "word": "selling",
+   "start": 282.34,
+   "end": 282.66
+  },
+  {
+   "beat": 5,
+   "word": "seats",
+   "start": 282.66,
+   "end": 282.98
+  },
+  {
+   "beat": 5,
+   "word": "to",
+   "start": 282.98,
+   "end": 283.14
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 283.22,
+   "end": 283.22
+  },
+  {
+   "beat": 5,
+   "word": "customers",
+   "start": 283.22,
+   "end": 283.7
+  },
+  {
+   "beat": 5,
+   "word": "who",
+   "start": 283.78,
+   "end": 283.78
+  },
+  {
+   "beat": 5,
+   "word": "still",
+   "start": 283.78,
+   "end": 284.02
+  },
+  {
+   "beat": 5,
+   "word": "want",
+   "start": 284.02,
+   "end": 284.26
+  },
+  {
+   "beat": 5,
+   "word": "them.",
+   "start": 284.26,
+   "end": 284.5
+  },
+  {
+   "beat": 5,
+   "word": "And",
+   "start": 284.899,
+   "end": 285.06
+  },
+  {
+   "beat": 5,
+   "word": "now",
+   "start": 285.06,
+   "end": 285.46
+  },
+  {
+   "beat": 5,
+   "word": "it",
+   "start": 285.46,
+   "end": 285.62
+  },
+  {
+   "beat": 5,
+   "word": "owns",
+   "start": 285.622,
+   "end": 286.02
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 286.02,
+   "end": 286.18
+  },
+  {
+   "beat": 5,
+   "word": "meter",
+   "start": 286.18,
+   "end": 286.5
+  },
+  {
+   "beat": 5,
+   "word": "for",
+   "start": 286.5,
+   "end": 286.66
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 286.74,
+   "end": 286.74
+  },
+  {
+   "beat": 5,
+   "word": "ones",
+   "start": 286.74,
+   "end": 286.98
+  },
+  {
+   "beat": 5,
+   "word": "who",
+   "start": 287.06,
+   "end": 287.06
+  },
+  {
+   "beat": 5,
+   "word": "don't.",
+   "start": 287.06,
+   "end": 287.46
+  },
+  {
+   "beat": 5,
+   "word": "The",
+   "start": 287.69,
+   "end": 287.78
+  },
+  {
+   "beat": 5,
+   "word": "only",
+   "start": 287.78,
+   "end": 288.02
+  },
+  {
+   "beat": 5,
+   "word": "question",
+   "start": 288.02,
+   "end": 288.5
+  },
+  {
+   "beat": 5,
+   "word": "is",
+   "start": 288.5,
+   "end": 288.66
+  },
+  {
+   "beat": 5,
+   "word": "whether",
+   "start": 288.66,
+   "end": 288.9
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 288.9,
+   "end": 288.98
+  },
+  {
+   "beat": 5,
+   "word": "new",
+   "start": 288.98,
+   "end": 289.22
+  },
+  {
+   "beat": 5,
+   "word": "meter",
+   "start": 289.22,
+   "end": 289.54
+  },
+  {
+   "beat": 5,
+   "word": "grows",
+   "start": 289.54,
+   "end": 289.94
+  },
+  {
+   "beat": 5,
+   "word": "faster",
+   "start": 289.94,
+   "end": 290.5
+  },
+  {
+   "beat": 5,
+   "word": "than",
+   "start": 290.58,
+   "end": 290.58
+  },
+  {
+   "beat": 5,
+   "word": "the",
+   "start": 290.58,
+   "end": 290.74
+  },
+  {
+   "beat": 5,
+   "word": "old",
+   "start": 290.74,
+   "end": 290.98
+  },
+  {
+   "beat": 5,
+   "word": "one",
+   "start": 290.98,
+   "end": 291.14
+  },
+  {
+   "beat": 5,
+   "word": "shrinks.",
+   "start": 291.14,
+   "end": 291.7
+  },
+  {
+   "beat": 5,
+   "word": "On",
+   "start": 292.328,
+   "end": 292.5
+  },
+  {
+   "beat": 5,
+   "word": "December",
+   "start": 292.5,
+   "end": 292.9
+  },
+  {
+   "beat": 5,
+   "word": "second,",
+   "start": 292.9,
+   "end": 293.3
+  },
+  {
+   "beat": 5,
+   "word": "Salesforce",
+   "start": 293.539,
+   "end": 294.26
+  },
+  {
+   "beat": 5,
+   "word": "gave",
+   "start": 294.26,
+   "end": 294.5
+  },
+  {
+   "beat": 5,
+   "word": "us",
+   "start": 294.5,
+   "end": 294.66
+  },
+  {
+   "beat": 5,
+   "word": "its",
+   "start": 294.66,
+   "end": 294.82
+  },
+  {
+   "beat": 5,
+   "word": "latest",
+   "start": 294.82,
+   "end": 295.22
+  },
+  {
+   "beat": 5,
+   "word": "answer.",
+   "start": 295.22,
+   "end": 295.7
+  },
+  {
+   "beat": 6,
+   "word": "Start",
+   "start": 297.44,
+   "end": 297.76
+  },
+  {
+   "beat": 6,
+   "word": "with",
+   "start": 297.76,
+   "end": 297.92
+  },
+  {
+   "beat": 6,
+   "word": "where",
+   "start": 297.92,
+   "end": 298.08
+  },
+  {
+   "beat": 6,
+   "word": "things",
+   "start": 298.08,
+   "end": 298.32
+  },
+  {
+   "beat": 6,
+   "word": "stood",
+   "start": 298.32,
+   "end": 298.64
+  },
+  {
+   "beat": 6,
+   "word": "this",
+   "start": 298.64,
+   "end": 298.88
+  },
+  {
+   "beat": 6,
+   "word": "summer.",
+   "start": 298.88,
+   "end": 299.28
+  },
+  {
+   "beat": 6,
+   "word": "In",
+   "start": 299.664,
+   "end": 299.76
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 299.76,
+   "end": 299.84
+  },
+  {
+   "beat": 6,
+   "word": "quarter",
+   "start": 299.84,
+   "end": 300.16
+  },
+  {
+   "beat": 6,
+   "word": "that",
+   "start": 300.16,
+   "end": 300.32
+  },
+  {
+   "beat": 6,
+   "word": "ended",
+   "start": 300.32,
+   "end": 300.56
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 300.56,
+   "end": 300.64
+  },
+  {
+   "beat": 6,
+   "word": "July,",
+   "start": 300.64,
+   "end": 301.2
+  },
+  {
+   "beat": 6,
+   "word": "Salesforce",
+   "start": 301.435,
+   "end": 302.08
+  },
+  {
+   "beat": 6,
+   "word": "brought",
+   "start": 302.08,
+   "end": 302.32
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 302.32,
+   "end": 302.56
+  },
+  {
+   "beat": 6,
+   "word": "eleven",
+   "start": 302.56,
+   "end": 303.04
+  },
+  {
+   "beat": 6,
+   "word": "point",
+   "start": 303.04,
+   "end": 303.2
+  },
+  {
+   "beat": 6,
+   "word": "three",
+   "start": 303.207,
+   "end": 303.6
+  },
+  {
+   "beat": 6,
+   "word": "billion",
+   "start": 303.6,
+   "end": 304.08
+  },
+  {
+   "beat": 6,
+   "word": "dollars",
+   "start": 304.08,
+   "end": 304.48
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 304.56,
+   "end": 304.56
+  },
+  {
+   "beat": 6,
+   "word": "revenue.",
+   "start": 304.56,
+   "end": 305.04
+  },
+  {
+   "beat": 6,
+   "word": "That",
+   "start": 305.44,
+   "end": 305.6
+  },
+  {
+   "beat": 6,
+   "word": "was",
+   "start": 305.6,
+   "end": 305.76
+  },
+  {
+   "beat": 6,
+   "word": "up",
+   "start": 305.76,
+   "end": 305.84
+  },
+  {
+   "beat": 6,
+   "word": "eleven",
+   "start": 305.84,
+   "end": 306.24
+  },
+  {
+   "beat": 6,
+   "word": "percent",
+   "start": 306.24,
+   "end": 306.64
+  },
+  {
+   "beat": 6,
+   "word": "from",
+   "start": 306.64,
+   "end": 306.8
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 306.8,
+   "end": 306.88
+  },
+  {
+   "beat": 6,
+   "word": "year",
+   "start": 306.96,
+   "end": 307.12
+  },
+  {
+   "beat": 6,
+   "word": "earlier.",
+   "start": 307.12,
+   "end": 307.6
+  },
+  {
+   "beat": 6,
+   "word": "Its",
+   "start": 308.083,
+   "end": 308.32
+  },
+  {
+   "beat": 6,
+   "word": "AI",
+   "start": 308.32,
+   "end": 308.64
+  },
+  {
+   "beat": 6,
+   "word": "business,",
+   "start": 308.64,
+   "end": 309.28
+  },
+  {
+   "beat": 6,
+   "word": "called",
+   "start": 309.364,
+   "end": 309.68
+  },
+  {
+   "beat": 6,
+   "word": "Agentforce,",
+   "start": 309.68,
+   "end": 310.48
+  },
+  {
+   "beat": 6,
+   "word": "passed",
+   "start": 310.721,
+   "end": 311.12
+  },
+  {
+   "beat": 6,
+   "word": "one",
+   "start": 311.12,
+   "end": 311.36
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 311.36,
+   "end": 311.44
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 311.44,
+   "end": 311.52
+  },
+  {
+   "beat": 6,
+   "word": "half",
+   "start": 311.52,
+   "end": 311.76
+  },
+  {
+   "beat": 6,
+   "word": "billion",
+   "start": 311.76,
+   "end": 312.16
+  },
+  {
+   "beat": 6,
+   "word": "dollars",
+   "start": 312.16,
+   "end": 312.56
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 312.56,
+   "end": 312.64
+  },
+  {
+   "beat": 6,
+   "word": "annual",
+   "start": 312.64,
+   "end": 313.12
+  },
+  {
+   "beat": 6,
+   "word": "recurring",
+   "start": 313.12,
+   "end": 313.52
+  },
+  {
+   "beat": 6,
+   "word": "revenue.",
+   "start": 313.52,
+   "end": 314.0
+  },
+  {
+   "beat": 6,
+   "word": "But",
+   "start": 314.389,
+   "end": 314.56
+  },
+  {
+   "beat": 6,
+   "word": "read",
+   "start": 314.56,
+   "end": 314.72
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 314.72,
+   "end": 314.8
+  },
+  {
+   "beat": 6,
+   "word": "footnote.",
+   "start": 314.8,
+   "end": 315.28
+  },
+  {
+   "beat": 6,
+   "word": "Starting",
+   "start": 315.441,
+   "end": 315.84
+  },
+  {
+   "beat": 6,
+   "word": "that",
+   "start": 315.84,
+   "end": 316.0
+  },
+  {
+   "beat": 6,
+   "word": "quarter,",
+   "start": 316.0,
+   "end": 316.48
+  },
+  {
+   "beat": 6,
+   "word": "Salesforce",
+   "start": 316.609,
+   "end": 317.28
+  },
+  {
+   "beat": 6,
+   "word": "widened",
+   "start": 317.28,
+   "end": 317.76
+  },
+  {
+   "beat": 6,
+   "word": "what",
+   "start": 317.76,
+   "end": 318.0
+  },
+  {
+   "beat": 6,
+   "word": "counts",
+   "start": 318.0,
+   "end": 318.24
+  },
+  {
+   "beat": 6,
+   "word": "as",
+   "start": 318.24,
+   "end": 318.48
+  },
+  {
+   "beat": 6,
+   "word": "Agentforce,",
+   "start": 318.48,
+   "end": 319.28
+  },
+  {
+   "beat": 6,
+   "word": "to",
+   "start": 319.519,
+   "end": 319.68
+  },
+  {
+   "beat": 6,
+   "word": "include",
+   "start": 319.68,
+   "end": 319.92
+  },
+  {
+   "beat": 6,
+   "word": "more",
+   "start": 319.92,
+   "end": 320.16
+  },
+  {
+   "beat": 6,
+   "word": "of",
+   "start": 320.16,
+   "end": 320.24
+  },
+  {
+   "beat": 6,
+   "word": "its",
+   "start": 320.24,
+   "end": 320.4
+  },
+  {
+   "beat": 6,
+   "word": "AI",
+   "start": 320.4,
+   "end": 320.64
+  },
+  {
+   "beat": 6,
+   "word": "products,",
+   "start": 320.64,
+   "end": 321.28
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 321.44,
+   "end": 321.76
+  },
+  {
+   "beat": 6,
+   "word": "Slackbot.",
+   "start": 321.76,
+   "end": 322.48
+  },
+  {
+   "beat": 6,
+   "word": "Bigger",
+   "start": 322.858,
+   "end": 323.12
+  },
+  {
+   "beat": 6,
+   "word": "definition,",
+   "start": 323.12,
+   "end": 323.84
+  },
+  {
+   "beat": 6,
+   "word": "bigger",
+   "start": 323.999,
+   "end": 324.32
+  },
+  {
+   "beat": 6,
+   "word": "number.",
+   "start": 324.32,
+   "end": 324.72
+  },
+  {
+   "beat": 6,
+   "word": "It's",
+   "start": 324.947,
+   "end": 325.2
+  },
+  {
+   "beat": 6,
+   "word": "disclosed,",
+   "start": 325.2,
+   "end": 325.84
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 325.982,
+   "end": 326.16
+  },
+  {
+   "beat": 6,
+   "word": "it's",
+   "start": 326.16,
+   "end": 326.24
+  },
+  {
+   "beat": 6,
+   "word": "allowed.",
+   "start": 326.24,
+   "end": 326.72
+  },
+  {
+   "beat": 6,
+   "word": "It's",
+   "start": 327.097,
+   "end": 327.2
+  },
+  {
+   "beat": 6,
+   "word": "just",
+   "start": 327.2,
+   "end": 327.44
+  },
+  {
+   "beat": 6,
+   "word": "worth",
+   "start": 327.44,
+   "end": 327.6
+  },
+  {
+   "beat": 6,
+   "word": "knowing.",
+   "start": 327.6,
+   "end": 327.92
+  },
+  {
+   "beat": 6,
+   "word": "For",
+   "start": 328.399,
+   "end": 328.56
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 328.56,
+   "end": 328.64
+  },
+  {
+   "beat": 6,
+   "word": "next",
+   "start": 328.64,
+   "end": 328.88
+  },
+  {
+   "beat": 6,
+   "word": "quarter,",
+   "start": 328.88,
+   "end": 329.36
+  },
+  {
+   "beat": 6,
+   "word": "Salesforce",
+   "start": 329.509,
+   "end": 330.08
+  },
+  {
+   "beat": 6,
+   "word": "told",
+   "start": 330.08,
+   "end": 330.32
+  },
+  {
+   "beat": 6,
+   "word": "investors",
+   "start": 330.32,
+   "end": 330.88
+  },
+  {
+   "beat": 6,
+   "word": "to",
+   "start": 330.88,
+   "end": 330.96
+  },
+  {
+   "beat": 6,
+   "word": "expect",
+   "start": 330.96,
+   "end": 331.44
+  },
+  {
+   "beat": 6,
+   "word": "up",
+   "start": 331.44,
+   "end": 331.6
+  },
+  {
+   "beat": 6,
+   "word": "to",
+   "start": 331.6,
+   "end": 331.76
+  },
+  {
+   "beat": 6,
+   "word": "eleven",
+   "start": 331.76,
+   "end": 332.24
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 332.24,
+   "end": 332.4
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 332.4,
+   "end": 332.48
+  },
+  {
+   "beat": 6,
+   "word": "half",
+   "start": 332.48,
+   "end": 332.8
+  },
+  {
+   "beat": 6,
+   "word": "billion",
+   "start": 332.8,
+   "end": 333.28
+  },
+  {
+   "beat": 6,
+   "word": "dollars.",
+   "start": 333.28,
+   "end": 333.84
+  },
+  {
+   "beat": 6,
+   "word": "Now,",
+   "start": 334.055,
+   "end": 334.64
+  },
+  {
+   "beat": 6,
+   "word": "December",
+   "start": 334.739,
+   "end": 335.12
+  },
+  {
+   "beat": 6,
+   "word": "second.",
+   "start": 335.12,
+   "end": 335.52
+  },
+  {
+   "beat": 6,
+   "word": "In",
+   "start": 335.895,
+   "end": 336.0
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 336.0,
+   "end": 336.08
+  },
+  {
+   "beat": 6,
+   "word": "quarter",
+   "start": 336.08,
+   "end": 336.32
+  },
+  {
+   "beat": 6,
+   "word": "that",
+   "start": 336.32,
+   "end": 336.48
+  },
+  {
+   "beat": 6,
+   "word": "ended",
+   "start": 336.48,
+   "end": 336.8
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 336.88,
+   "end": 336.88
+  },
+  {
+   "beat": 6,
+   "word": "October,",
+   "start": 336.88,
+   "end": 337.6
+  },
+  {
+   "beat": 6,
+   "word": "revenue",
+   "start": 337.694,
+   "end": 338.08
+  },
+  {
+   "beat": 6,
+   "word": "came",
+   "start": 338.08,
+   "end": 338.4
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 338.4,
+   "end": 338.64
+  },
+  {
+   "beat": 6,
+   "word": "at",
+   "start": 338.64,
+   "end": 338.88
+  },
+  {
+   "beat": 6,
+   "word": "eleven",
+   "start": 338.88,
+   "end": 339.36
+  },
+  {
+   "beat": 6,
+   "word": "point",
+   "start": 339.36,
+   "end": 339.52
+  },
+  {
+   "beat": 6,
+   "word": "six",
+   "start": 339.569,
+   "end": 340.0
+  },
+  {
+   "beat": 6,
+   "word": "billion",
+   "start": 340.0,
+   "end": 340.4
+  },
+  {
+   "beat": 6,
+   "word": "dollars,",
+   "start": 340.4,
+   "end": 340.96
+  },
+  {
+   "beat": 6,
+   "word": "above",
+   "start": 341.04,
+   "end": 341.44
+  },
+  {
+   "beat": 6,
+   "word": "that",
+   "start": 341.44,
+   "end": 341.6
+  },
+  {
+   "beat": 6,
+   "word": "forecast.",
+   "start": 341.6,
+   "end": 342.4
+  },
+  {
+   "beat": 6,
+   "word": "About",
+   "start": 342.862,
+   "end": 343.12
+  },
+  {
+   "beat": 6,
+   "word": "four",
+   "start": 343.12,
+   "end": 343.28
+  },
+  {
+   "beat": 6,
+   "word": "hundred",
+   "start": 343.28,
+   "end": 343.52
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 343.6,
+   "end": 343.6
+  },
+  {
+   "beat": 6,
+   "word": "seventy",
+   "start": 343.6,
+   "end": 344.0
+  },
+  {
+   "beat": 6,
+   "word": "million",
+   "start": 344.0,
+   "end": 344.4
+  },
+  {
+   "beat": 6,
+   "word": "of",
+   "start": 344.4,
+   "end": 344.48
+  },
+  {
+   "beat": 6,
+   "word": "that",
+   "start": 344.48,
+   "end": 344.72
+  },
+  {
+   "beat": 6,
+   "word": "came",
+   "start": 344.72,
+   "end": 344.96
+  },
+  {
+   "beat": 6,
+   "word": "from",
+   "start": 344.96,
+   "end": 345.12
+  },
+  {
+   "beat": 6,
+   "word": "Informatica,",
+   "start": 345.12,
+   "end": 345.92
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 346.16,
+   "end": 346.24
+  },
+  {
+   "beat": 6,
+   "word": "data",
+   "start": 346.24,
+   "end": 346.56
+  },
+  {
+   "beat": 6,
+   "word": "company",
+   "start": 346.56,
+   "end": 346.96
+  },
+  {
+   "beat": 6,
+   "word": "Salesforce",
+   "start": 346.96,
+   "end": 347.52
+  },
+  {
+   "beat": 6,
+   "word": "bought",
+   "start": 347.52,
+   "end": 347.76
+  },
+  {
+   "beat": 6,
+   "word": "last",
+   "start": 347.76,
+   "end": 348.08
+  },
+  {
+   "beat": 6,
+   "word": "year.",
+   "start": 348.08,
+   "end": 348.48
+  },
+  {
+   "beat": 6,
+   "word": "And",
+   "start": 349.119,
+   "end": 349.2
+  },
+  {
+   "beat": 6,
+   "word": "that",
+   "start": 349.2,
+   "end": 349.36
+  },
+  {
+   "beat": 6,
+   "word": "Agentforce",
+   "start": 349.36,
+   "end": 349.92
+  },
+  {
+   "beat": 6,
+   "word": "revenue",
+   "start": 349.92,
+   "end": 350.32
+  },
+  {
+   "beat": 6,
+   "word": "number",
+   "start": 350.32,
+   "end": 350.56
+  },
+  {
+   "beat": 6,
+   "word": "from",
+   "start": 350.56,
+   "end": 350.72
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 350.8,
+   "end": 350.8
+  },
+  {
+   "beat": 6,
+   "word": "summer?",
+   "start": 350.8,
+   "end": 351.28
+  },
+  {
+   "beat": 6,
+   "word": "This",
+   "start": 351.757,
+   "end": 352.0
+  },
+  {
+   "beat": 6,
+   "word": "time,",
+   "start": 352.0,
+   "end": 352.4
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 352.512,
+   "end": 352.72
+  },
+  {
+   "beat": 6,
+   "word": "earnings",
+   "start": 352.72,
+   "end": 353.04
+  },
+  {
+   "beat": 6,
+   "word": "release",
+   "start": 353.04,
+   "end": 353.36
+  },
+  {
+   "beat": 6,
+   "word": "doesn't",
+   "start": 353.36,
+   "end": 353.6
+  },
+  {
+   "beat": 6,
+   "word": "report",
+   "start": 353.6,
+   "end": 353.92
+  },
+  {
+   "beat": 6,
+   "word": "it",
+   "start": 353.92,
+   "end": 354.0
+  },
+  {
+   "beat": 6,
+   "word": "at",
+   "start": 354.08,
+   "end": 354.08
+  },
+  {
+   "beat": 6,
+   "word": "all.",
+   "start": 354.08,
+   "end": 354.56
+  },
+  {
+   "beat": 6,
+   "word": "Instead,",
+   "start": 354.842,
+   "end": 355.52
+  },
+  {
+   "beat": 6,
+   "word": "it",
+   "start": 355.658,
+   "end": 355.84
+  },
+  {
+   "beat": 6,
+   "word": "counts",
+   "start": 355.84,
+   "end": 356.08
+  },
+  {
+   "beat": 6,
+   "word": "work.",
+   "start": 356.08,
+   "end": 356.48
+  },
+  {
+   "beat": 6,
+   "word": "Seven",
+   "start": 356.783,
+   "end": 357.2
+  },
+  {
+   "beat": 6,
+   "word": "point",
+   "start": 357.2,
+   "end": 357.36
+  },
+  {
+   "beat": 6,
+   "word": "two",
+   "start": 357.435,
+   "end": 357.76
+  },
+  {
+   "beat": 6,
+   "word": "billion",
+   "start": 357.76,
+   "end": 358.24
+  },
+  {
+   "beat": 6,
+   "word": "\"agentic",
+   "start": 358.24,
+   "end": 358.8
+  },
+  {
+   "beat": 6,
+   "word": "work",
+   "start": 358.8,
+   "end": 359.12
+  },
+  {
+   "beat": 6,
+   "word": "units\"",
+   "start": 359.12,
+   "end": 359.44
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 359.44,
+   "end": 359.52
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 359.52,
+   "end": 359.6
+  },
+  {
+   "beat": 6,
+   "word": "quarter:",
+   "start": 359.6,
+   "end": 360.08
+  },
+  {
+   "beat": 6,
+   "word": "tasks",
+   "start": 360.319,
+   "end": 360.88
+  },
+  {
+   "beat": 6,
+   "word": "done",
+   "start": 360.88,
+   "end": 361.04
+  },
+  {
+   "beat": 6,
+   "word": "by",
+   "start": 361.04,
+   "end": 361.28
+  },
+  {
+   "beat": 6,
+   "word": "AI.",
+   "start": 361.28,
+   "end": 361.84
+  },
+  {
+   "beat": 6,
+   "word": "And",
+   "start": 362.319,
+   "end": 362.48
+  },
+  {
+   "beat": 6,
+   "word": "once",
+   "start": 362.48,
+   "end": 362.64
+  },
+  {
+   "beat": 6,
+   "word": "again,",
+   "start": 362.64,
+   "end": 363.12
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 363.275,
+   "end": 363.36
+  },
+  {
+   "beat": 6,
+   "word": "definition",
+   "start": 363.36,
+   "end": 363.84
+  },
+  {
+   "beat": 6,
+   "word": "grew.",
+   "start": 363.84,
+   "end": 364.32
+  },
+  {
+   "beat": 6,
+   "word": "The",
+   "start": 364.72,
+   "end": 364.88
+  },
+  {
+   "beat": 6,
+   "word": "count",
+   "start": 364.88,
+   "end": 365.12
+  },
+  {
+   "beat": 6,
+   "word": "now",
+   "start": 365.12,
+   "end": 365.28
+  },
+  {
+   "beat": 6,
+   "word": "includes",
+   "start": 365.28,
+   "end": 365.68
+  },
+  {
+   "beat": 6,
+   "word": "Fin,",
+   "start": 365.68,
+   "end": 366.08
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 366.238,
+   "end": 366.32
+  },
+  {
+   "beat": 6,
+   "word": "last",
+   "start": 366.32,
+   "end": 366.64
+  },
+  {
+   "beat": 6,
+   "word": "quarter's",
+   "start": 366.64,
+   "end": 366.96
+  },
+  {
+   "beat": 6,
+   "word": "figure",
+   "start": 366.96,
+   "end": 367.28
+  },
+  {
+   "beat": 6,
+   "word": "was",
+   "start": 367.28,
+   "end": 367.44
+  },
+  {
+   "beat": 6,
+   "word": "restated,",
+   "start": 367.44,
+   "end": 368.08
+  },
+  {
+   "beat": 6,
+   "word": "from",
+   "start": 368.318,
+   "end": 368.56
+  },
+  {
+   "beat": 6,
+   "word": "three",
+   "start": 368.56,
+   "end": 368.8
+  },
+  {
+   "beat": 6,
+   "word": "point",
+   "start": 368.8,
+   "end": 368.96
+  },
+  {
+   "beat": 6,
+   "word": "two",
+   "start": 368.961,
+   "end": 369.2
+  },
+  {
+   "beat": 6,
+   "word": "billion",
+   "start": 369.2,
+   "end": 369.76
+  },
+  {
+   "beat": 6,
+   "word": "up",
+   "start": 369.768,
+   "end": 370.0
+  },
+  {
+   "beat": 6,
+   "word": "to",
+   "start": 370.0,
+   "end": 370.08
+  },
+  {
+   "beat": 6,
+   "word": "four.",
+   "start": 370.08,
+   "end": 370.56
+  },
+  {
+   "beat": 6,
+   "word": "Meanwhile,",
+   "start": 371.112,
+   "end": 371.68
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 371.92,
+   "end": 372.0
+  },
+  {
+   "beat": 6,
+   "word": "seat",
+   "start": 372.0,
+   "end": 372.32
+  },
+  {
+   "beat": 6,
+   "word": "side",
+   "start": 372.32,
+   "end": 372.64
+  },
+  {
+   "beat": 6,
+   "word": "got",
+   "start": 372.64,
+   "end": 372.8
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 372.8,
+   "end": 372.88
+  },
+  {
+   "beat": 6,
+   "word": "headline",
+   "start": 372.88,
+   "end": 373.2
+  },
+  {
+   "beat": 6,
+   "word": "of",
+   "start": 373.2,
+   "end": 373.36
+  },
+  {
+   "beat": 6,
+   "word": "its",
+   "start": 373.44,
+   "end": 373.44
+  },
+  {
+   "beat": 6,
+   "word": "own.",
+   "start": 373.44,
+   "end": 373.84
+  },
+  {
+   "beat": 6,
+   "word": "The",
+   "start": 374.23,
+   "end": 374.32
+  },
+  {
+   "beat": 6,
+   "word": "priciest",
+   "start": 374.32,
+   "end": 374.88
+  },
+  {
+   "beat": 6,
+   "word": "per-user",
+   "start": 374.88,
+   "end": 375.36
+  },
+  {
+   "beat": 6,
+   "word": "editions",
+   "start": 375.36,
+   "end": 375.92
+  },
+  {
+   "beat": 6,
+   "word": "now",
+   "start": 376.0,
+   "end": 376.0
+  },
+  {
+   "beat": 6,
+   "word": "make",
+   "start": 376.0,
+   "end": 376.24
+  },
+  {
+   "beat": 6,
+   "word": "up",
+   "start": 376.32,
+   "end": 376.32
+  },
+  {
+   "beat": 6,
+   "word": "about",
+   "start": 376.32,
+   "end": 376.64
+  },
+  {
+   "beat": 6,
+   "word": "six",
+   "start": 376.64,
+   "end": 376.96
+  },
+  {
+   "beat": 6,
+   "word": "percent",
+   "start": 376.96,
+   "end": 377.36
+  },
+  {
+   "beat": 6,
+   "word": "of",
+   "start": 377.44,
+   "end": 377.44
+  },
+  {
+   "beat": 6,
+   "word": "Sales",
+   "start": 377.44,
+   "end": 377.68
+  },
+  {
+   "beat": 6,
+   "word": "and",
+   "start": 377.68,
+   "end": 377.84
+  },
+  {
+   "beat": 6,
+   "word": "Service",
+   "start": 377.84,
+   "end": 378.16
+  },
+  {
+   "beat": 6,
+   "word": "Cloud",
+   "start": 378.16,
+   "end": 378.4
+  },
+  {
+   "beat": 6,
+   "word": "licenses,",
+   "start": 378.4,
+   "end": 379.04
+  },
+  {
+   "beat": 6,
+   "word": "up",
+   "start": 379.31,
+   "end": 379.52
+  },
+  {
+   "beat": 6,
+   "word": "nearly",
+   "start": 379.52,
+   "end": 379.84
+  },
+  {
+   "beat": 6,
+   "word": "thirty",
+   "start": 379.84,
+   "end": 380.24
+  },
+  {
+   "beat": 6,
+   "word": "percent",
+   "start": 380.24,
+   "end": 380.64
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 380.64,
+   "end": 380.8
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 380.88,
+   "end": 380.88
+  },
+  {
+   "beat": 6,
+   "word": "single",
+   "start": 380.88,
+   "end": 381.2
+  },
+  {
+   "beat": 6,
+   "word": "quarter.",
+   "start": 381.2,
+   "end": 381.6
+  },
+  {
+   "beat": 6,
+   "word": "So",
+   "start": 382.012,
+   "end": 382.24
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 382.24,
+   "end": 382.32
+  },
+  {
+   "beat": 6,
+   "word": "seats",
+   "start": 382.32,
+   "end": 382.56
+  },
+  {
+   "beat": 6,
+   "word": "are",
+   "start": 382.56,
+   "end": 382.64
+  },
+  {
+   "beat": 6,
+   "word": "still",
+   "start": 382.64,
+   "end": 382.88
+  },
+  {
+   "beat": 6,
+   "word": "counted",
+   "start": 382.88,
+   "end": 383.2
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 383.2,
+   "end": 383.28
+  },
+  {
+   "beat": 6,
+   "word": "dollars.",
+   "start": 383.28,
+   "end": 383.84
+  },
+  {
+   "beat": 6,
+   "word": "The",
+   "start": 384.08,
+   "end": 384.4
+  },
+  {
+   "beat": 6,
+   "word": "AI",
+   "start": 384.4,
+   "end": 384.56
+  },
+  {
+   "beat": 6,
+   "word": "meter",
+   "start": 384.56,
+   "end": 384.88
+  },
+  {
+   "beat": 6,
+   "word": "is",
+   "start": 384.88,
+   "end": 385.04
+  },
+  {
+   "beat": 6,
+   "word": "now",
+   "start": 385.04,
+   "end": 385.2
+  },
+  {
+   "beat": 6,
+   "word": "counted",
+   "start": 385.2,
+   "end": 385.52
+  },
+  {
+   "beat": 6,
+   "word": "in",
+   "start": 385.52,
+   "end": 385.68
+  },
+  {
+   "beat": 6,
+   "word": "tasks.",
+   "start": 385.68,
+   "end": 386.32
+  },
+  {
+   "beat": 6,
+   "word": "Here's",
+   "start": 386.685,
+   "end": 386.88
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 386.88,
+   "end": 386.96
+  },
+  {
+   "beat": 6,
+   "word": "simple",
+   "start": 386.96,
+   "end": 387.28
+  },
+  {
+   "beat": 6,
+   "word": "way",
+   "start": 387.28,
+   "end": 387.44
+  },
+  {
+   "beat": 6,
+   "word": "to",
+   "start": 387.52,
+   "end": 387.52
+  },
+  {
+   "beat": 6,
+   "word": "read",
+   "start": 387.52,
+   "end": 387.68
+  },
+  {
+   "beat": 6,
+   "word": "all",
+   "start": 387.68,
+   "end": 387.84
+  },
+  {
+   "beat": 6,
+   "word": "of",
+   "start": 387.84,
+   "end": 387.92
+  },
+  {
+   "beat": 6,
+   "word": "this.",
+   "start": 387.92,
+   "end": 388.24
+  },
+  {
+   "beat": 6,
+   "word": "If",
+   "start": 388.643,
+   "end": 388.88
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 388.96,
+   "end": 388.96
+  },
+  {
+   "beat": 6,
+   "word": "AI",
+   "start": 388.96,
+   "end": 389.28
+  },
+  {
+   "beat": 6,
+   "word": "meter",
+   "start": 389.28,
+   "end": 389.6
+  },
+  {
+   "beat": 6,
+   "word": "grows",
+   "start": 389.6,
+   "end": 389.92
+  },
+  {
+   "beat": 6,
+   "word": "faster",
+   "start": 389.92,
+   "end": 390.48
+  },
+  {
+   "beat": 6,
+   "word": "than",
+   "start": 390.486,
+   "end": 390.64
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 390.64,
+   "end": 390.8
+  },
+  {
+   "beat": 6,
+   "word": "seat",
+   "start": 390.8,
+   "end": 391.04
+  },
+  {
+   "beat": 6,
+   "word": "business",
+   "start": 391.04,
+   "end": 391.44
+  },
+  {
+   "beat": 6,
+   "word": "slows,",
+   "start": 391.44,
+   "end": 392.0
+  },
+  {
+   "beat": 6,
+   "word": "the",
+   "start": 392.165,
+   "end": 392.32
+  },
+  {
+   "beat": 6,
+   "word": "bet",
+   "start": 392.32,
+   "end": 392.56
+  },
+  {
+   "beat": 6,
+   "word": "is",
+   "start": 392.56,
+   "end": 392.72
+  },
+  {
+   "beat": 6,
+   "word": "working.",
+   "start": 392.72,
+   "end": 393.2
+  },
+  {
+   "beat": 6,
+   "word": "If",
+   "start": 393.478,
+   "end": 393.68
+  },
+  {
+   "beat": 6,
+   "word": "it",
+   "start": 393.68,
+   "end": 393.76
+  },
+  {
+   "beat": 6,
+   "word": "doesn't,",
+   "start": 393.76,
+   "end": 394.16
+  },
+  {
+   "beat": 6,
+   "word": "Salesforce",
+   "start": 394.474,
+   "end": 395.04
+  },
+  {
+   "beat": 6,
+   "word": "just",
+   "start": 395.04,
+   "end": 395.28
+  },
+  {
+   "beat": 6,
+   "word": "paid",
+   "start": 395.28,
+   "end": 395.52
+  },
+  {
+   "beat": 6,
+   "word": "three",
+   "start": 395.52,
+   "end": 395.84
+  },
+  {
+   "beat": 6,
+   "word": "point",
+   "start": 395.84,
+   "end": 396.0
+  },
+  {
+   "beat": 6,
+   "word": "six",
+   "start": 396.033,
+   "end": 396.4
+  },
+  {
+   "beat": 6,
+   "word": "billion",
+   "start": 396.4,
+   "end": 396.96
+  },
+  {
+   "beat": 6,
+   "word": "dollars",
+   "start": 396.96,
+   "end": 397.44
+  },
+  {
+   "beat": 6,
+   "word": "for",
+   "start": 397.44,
+   "end": 397.6
+  },
+  {
+   "beat": 6,
+   "word": "a",
+   "start": 397.6,
+   "end": 397.68
+  },
+  {
+   "beat": 6,
+   "word": "very",
+   "start": 397.68,
+   "end": 398.0
+  },
+  {
+   "beat": 6,
+   "word": "nice",
+   "start": 398.0,
+   "end": 398.32
+  },
+  {
+   "beat": 6,
+   "word": "receipt",
+   "start": 398.32,
+   "end": 398.64
+  },
+  {
+   "beat": 6,
+   "word": "printer.",
+   "start": 398.64,
+   "end": 399.04
+  },
+  {
+   "beat": 7,
+   "word": "So",
+   "start": 400.78,
+   "end": 400.94
+  },
+  {
+   "beat": 7,
+   "word": "why",
+   "start": 400.94,
+   "end": 401.18
+  },
+  {
+   "beat": 7,
+   "word": "should",
+   "start": 401.18,
+   "end": 401.34
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 401.34,
+   "end": 401.42
+  },
+  {
+   "beat": 7,
+   "word": "care,",
+   "start": 401.42,
+   "end": 402.06
+  },
+  {
+   "beat": 7,
+   "word": "if",
+   "start": 402.145,
+   "end": 402.3
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 402.3,
+   "end": 402.38
+  },
+  {
+   "beat": 7,
+   "word": "don't",
+   "start": 402.38,
+   "end": 402.62
+  },
+  {
+   "beat": 7,
+   "word": "own",
+   "start": 402.62,
+   "end": 402.7
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 402.78,
+   "end": 402.78
+  },
+  {
+   "beat": 7,
+   "word": "single",
+   "start": 402.78,
+   "end": 403.26
+  },
+  {
+   "beat": 7,
+   "word": "Salesforce",
+   "start": 403.26,
+   "end": 403.74
+  },
+  {
+   "beat": 7,
+   "word": "share?",
+   "start": 403.74,
+   "end": 404.22
+  },
+  {
+   "beat": 7,
+   "word": "Two",
+   "start": 404.732,
+   "end": 405.02
+  },
+  {
+   "beat": 7,
+   "word": "reasons.",
+   "start": 405.02,
+   "end": 405.58
+  },
+  {
+   "beat": 7,
+   "word": "Your",
+   "start": 405.901,
+   "end": 406.06
+  },
+  {
+   "beat": 7,
+   "word": "company's",
+   "start": 406.06,
+   "end": 406.46
+  },
+  {
+   "beat": 7,
+   "word": "bill,",
+   "start": 406.46,
+   "end": 407.02
+  },
+  {
+   "beat": 7,
+   "word": "and",
+   "start": 407.172,
+   "end": 407.34
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 407.42,
+   "end": 407.42
+  },
+  {
+   "beat": 7,
+   "word": "job.",
+   "start": 407.42,
+   "end": 407.82
+  },
+  {
+   "beat": 7,
+   "word": "Start",
+   "start": 408.45,
+   "end": 408.86
+  },
+  {
+   "beat": 7,
+   "word": "with",
+   "start": 408.86,
+   "end": 408.94
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 409.02,
+   "end": 409.02
+  },
+  {
+   "beat": 7,
+   "word": "bill.",
+   "start": 409.02,
+   "end": 409.42
+  },
+  {
+   "beat": 7,
+   "word": "A",
+   "start": 409.658,
+   "end": 409.74
+  },
+  {
+   "beat": 7,
+   "word": "seat",
+   "start": 409.74,
+   "end": 409.98
+  },
+  {
+   "beat": 7,
+   "word": "bill",
+   "start": 409.98,
+   "end": 410.22
+  },
+  {
+   "beat": 7,
+   "word": "is",
+   "start": 410.22,
+   "end": 410.38
+  },
+  {
+   "beat": 7,
+   "word": "boring.",
+   "start": 410.38,
+   "end": 410.86
+  },
+  {
+   "beat": 7,
+   "word": "You",
+   "start": 411.013,
+   "end": 411.18
+  },
+  {
+   "beat": 7,
+   "word": "know",
+   "start": 411.26,
+   "end": 411.26
+  },
+  {
+   "beat": 7,
+   "word": "how",
+   "start": 411.34,
+   "end": 411.34
+  },
+  {
+   "beat": 7,
+   "word": "many",
+   "start": 411.34,
+   "end": 411.58
+  },
+  {
+   "beat": 7,
+   "word": "people",
+   "start": 411.58,
+   "end": 411.82
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 411.82,
+   "end": 411.98
+  },
+  {
+   "beat": 7,
+   "word": "have,",
+   "start": 411.98,
+   "end": 412.38
+  },
+  {
+   "beat": 7,
+   "word": "so",
+   "start": 412.537,
+   "end": 412.7
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 412.7,
+   "end": 412.86
+  },
+  {
+   "beat": 7,
+   "word": "know",
+   "start": 412.94,
+   "end": 412.94
+  },
+  {
+   "beat": 7,
+   "word": "what",
+   "start": 412.94,
+   "end": 413.1
+  },
+  {
+   "beat": 7,
+   "word": "you'll",
+   "start": 413.1,
+   "end": 413.18
+  },
+  {
+   "beat": 7,
+   "word": "pay.",
+   "start": 413.18,
+   "end": 413.66
+  },
+  {
+   "beat": 7,
+   "word": "A",
+   "start": 413.98,
+   "end": 414.06
+  },
+  {
+   "beat": 7,
+   "word": "meter",
+   "start": 414.14,
+   "end": 414.3
+  },
+  {
+   "beat": 7,
+   "word": "bill",
+   "start": 414.3,
+   "end": 414.54
+  },
+  {
+   "beat": 7,
+   "word": "moves.",
+   "start": 414.54,
+   "end": 415.02
+  },
+  {
+   "beat": 7,
+   "word": "A",
+   "start": 415.258,
+   "end": 415.34
+  },
+  {
+   "beat": 7,
+   "word": "busy",
+   "start": 415.34,
+   "end": 415.66
+  },
+  {
+   "beat": 7,
+   "word": "month",
+   "start": 415.66,
+   "end": 415.98
+  },
+  {
+   "beat": 7,
+   "word": "means",
+   "start": 415.98,
+   "end": 416.22
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 416.22,
+   "end": 416.3
+  },
+  {
+   "beat": 7,
+   "word": "bigger",
+   "start": 416.3,
+   "end": 416.54
+  },
+  {
+   "beat": 7,
+   "word": "invoice.",
+   "start": 416.54,
+   "end": 417.1
+  },
+  {
+   "beat": 7,
+   "word": "Finance",
+   "start": 417.415,
+   "end": 417.9
+  },
+  {
+   "beat": 7,
+   "word": "teams",
+   "start": 417.9,
+   "end": 418.22
+  },
+  {
+   "beat": 7,
+   "word": "are",
+   "start": 418.22,
+   "end": 418.3
+  },
+  {
+   "beat": 7,
+   "word": "swapping",
+   "start": 418.3,
+   "end": 418.7
+  },
+  {
+   "beat": 7,
+   "word": "one",
+   "start": 418.7,
+   "end": 418.94
+  },
+  {
+   "beat": 7,
+   "word": "question,",
+   "start": 418.94,
+   "end": 419.58
+  },
+  {
+   "beat": 7,
+   "word": "how",
+   "start": 419.66,
+   "end": 419.82
+  },
+  {
+   "beat": 7,
+   "word": "many",
+   "start": 419.82,
+   "end": 419.98
+  },
+  {
+   "beat": 7,
+   "word": "people",
+   "start": 419.98,
+   "end": 420.3
+  },
+  {
+   "beat": 7,
+   "word": "do",
+   "start": 420.38,
+   "end": 420.38
+  },
+  {
+   "beat": 7,
+   "word": "we",
+   "start": 420.38,
+   "end": 420.54
+  },
+  {
+   "beat": 7,
+   "word": "have,",
+   "start": 420.54,
+   "end": 420.94
+  },
+  {
+   "beat": 7,
+   "word": "for",
+   "start": 421.02,
+   "end": 421.18
+  },
+  {
+   "beat": 7,
+   "word": "another.",
+   "start": 421.18,
+   "end": 421.66
+  },
+  {
+   "beat": 7,
+   "word": "How",
+   "start": 421.98,
+   "end": 422.14
+  },
+  {
+   "beat": 7,
+   "word": "many",
+   "start": 422.14,
+   "end": 422.3
+  },
+  {
+   "beat": 7,
+   "word": "problems",
+   "start": 422.3,
+   "end": 422.78
+  },
+  {
+   "beat": 7,
+   "word": "did",
+   "start": 422.78,
+   "end": 422.94
+  },
+  {
+   "beat": 7,
+   "word": "we",
+   "start": 422.94,
+   "end": 423.02
+  },
+  {
+   "beat": 7,
+   "word": "solve?",
+   "start": 423.02,
+   "end": 423.5
+  },
+  {
+   "beat": 7,
+   "word": "And",
+   "start": 423.721,
+   "end": 423.9
+  },
+  {
+   "beat": 7,
+   "word": "somebody",
+   "start": 423.9,
+   "end": 424.3
+  },
+  {
+   "beat": 7,
+   "word": "has",
+   "start": 424.3,
+   "end": 424.46
+  },
+  {
+   "beat": 7,
+   "word": "to",
+   "start": 424.46,
+   "end": 424.62
+  },
+  {
+   "beat": 7,
+   "word": "decide",
+   "start": 424.62,
+   "end": 425.1
+  },
+  {
+   "beat": 7,
+   "word": "what",
+   "start": 425.1,
+   "end": 425.26
+  },
+  {
+   "beat": 7,
+   "word": "counts",
+   "start": 425.26,
+   "end": 425.58
+  },
+  {
+   "beat": 7,
+   "word": "as",
+   "start": 425.58,
+   "end": 425.74
+  },
+  {
+   "beat": 7,
+   "word": "solved.",
+   "start": 425.74,
+   "end": 426.3
+  },
+  {
+   "beat": 7,
+   "word": "Here's",
+   "start": 426.67,
+   "end": 427.02
+  },
+  {
+   "beat": 7,
+   "word": "how",
+   "start": 427.02,
+   "end": 427.1
+  },
+  {
+   "beat": 7,
+   "word": "Fin",
+   "start": 427.1,
+   "end": 427.42
+  },
+  {
+   "beat": 7,
+   "word": "defines",
+   "start": 427.42,
+   "end": 427.82
+  },
+  {
+   "beat": 7,
+   "word": "an",
+   "start": 427.9,
+   "end": 427.9
+  },
+  {
+   "beat": 7,
+   "word": "outcome,",
+   "start": 427.9,
+   "end": 428.54
+  },
+  {
+   "beat": 7,
+   "word": "on",
+   "start": 428.665,
+   "end": 428.86
+  },
+  {
+   "beat": 7,
+   "word": "its",
+   "start": 428.86,
+   "end": 428.94
+  },
+  {
+   "beat": 7,
+   "word": "own",
+   "start": 428.94,
+   "end": 429.18
+  },
+  {
+   "beat": 7,
+   "word": "pricing",
+   "start": 429.18,
+   "end": 429.58
+  },
+  {
+   "beat": 7,
+   "word": "page.",
+   "start": 429.58,
+   "end": 429.98
+  },
+  {
+   "beat": 7,
+   "word": "A",
+   "start": 430.459,
+   "end": 430.54
+  },
+  {
+   "beat": 7,
+   "word": "customer",
+   "start": 430.54,
+   "end": 431.02
+  },
+  {
+   "beat": 7,
+   "word": "confirms",
+   "start": 431.02,
+   "end": 431.58
+  },
+  {
+   "beat": 7,
+   "word": "their",
+   "start": 431.58,
+   "end": 431.74
+  },
+  {
+   "beat": 7,
+   "word": "issue",
+   "start": 431.74,
+   "end": 431.98
+  },
+  {
+   "beat": 7,
+   "word": "is",
+   "start": 431.98,
+   "end": 432.14
+  },
+  {
+   "beat": 7,
+   "word": "resolved.",
+   "start": 432.14,
+   "end": 432.78
+  },
+  {
+   "beat": 7,
+   "word": "Or,",
+   "start": 433.081,
+   "end": 433.66
+  },
+  {
+   "beat": 7,
+   "word": "they",
+   "start": 433.976,
+   "end": 434.06
+  },
+  {
+   "beat": 7,
+   "word": "don't",
+   "start": 434.06,
+   "end": 434.3
+  },
+  {
+   "beat": 7,
+   "word": "ask",
+   "start": 434.3,
+   "end": 434.54
+  },
+  {
+   "beat": 7,
+   "word": "for",
+   "start": 434.62,
+   "end": 434.62
+  },
+  {
+   "beat": 7,
+   "word": "more",
+   "start": 434.62,
+   "end": 434.78
+  },
+  {
+   "beat": 7,
+   "word": "help",
+   "start": 434.78,
+   "end": 435.1
+  },
+  {
+   "beat": 7,
+   "word": "after",
+   "start": 435.1,
+   "end": 435.34
+  },
+  {
+   "beat": 7,
+   "word": "Fin",
+   "start": 435.34,
+   "end": 435.58
+  },
+  {
+   "beat": 7,
+   "word": "responds.",
+   "start": 435.58,
+   "end": 436.3
+  },
+  {
+   "beat": 7,
+   "word": "In",
+   "start": 436.776,
+   "end": 436.86
+  },
+  {
+   "beat": 7,
+   "word": "other",
+   "start": 436.86,
+   "end": 437.02
+  },
+  {
+   "beat": 7,
+   "word": "words,",
+   "start": 437.02,
+   "end": 437.5
+  },
+  {
+   "beat": 7,
+   "word": "if",
+   "start": 437.737,
+   "end": 437.9
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 437.9,
+   "end": 437.98
+  },
+  {
+   "beat": 7,
+   "word": "customer",
+   "start": 437.98,
+   "end": 438.38
+  },
+  {
+   "beat": 7,
+   "word": "goes",
+   "start": 438.38,
+   "end": 438.62
+  },
+  {
+   "beat": 7,
+   "word": "quiet,",
+   "start": 438.62,
+   "end": 439.1
+  },
+  {
+   "beat": 7,
+   "word": "that's",
+   "start": 439.314,
+   "end": 439.58
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 439.58,
+   "end": 439.66
+  },
+  {
+   "beat": 7,
+   "word": "win.",
+   "start": 439.66,
+   "end": 439.98
+  },
+  {
+   "beat": 7,
+   "word": "Maybe",
+   "start": 440.363,
+   "end": 440.62
+  },
+  {
+   "beat": 7,
+   "word": "they",
+   "start": 440.62,
+   "end": 440.7
+  },
+  {
+   "beat": 7,
+   "word": "got",
+   "start": 440.7,
+   "end": 440.94
+  },
+  {
+   "beat": 7,
+   "word": "their",
+   "start": 440.94,
+   "end": 441.02
+  },
+  {
+   "beat": 7,
+   "word": "answer.",
+   "start": 441.02,
+   "end": 441.5
+  },
+  {
+   "beat": 7,
+   "word": "Maybe",
+   "start": 441.742,
+   "end": 441.98
+  },
+  {
+   "beat": 7,
+   "word": "they",
+   "start": 441.98,
+   "end": 442.14
+  },
+  {
+   "beat": 7,
+   "word": "gave",
+   "start": 442.14,
+   "end": 442.38
+  },
+  {
+   "beat": 7,
+   "word": "up.",
+   "start": 442.38,
+   "end": 442.7
+  },
+  {
+   "beat": 7,
+   "word": "The",
+   "start": 443.178,
+   "end": 443.26
+  },
+  {
+   "beat": 7,
+   "word": "meter",
+   "start": 443.26,
+   "end": 443.58
+  },
+  {
+   "beat": 7,
+   "word": "can't",
+   "start": 443.58,
+   "end": 443.82
+  },
+  {
+   "beat": 7,
+   "word": "tell",
+   "start": 443.82,
+   "end": 443.98
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 443.98,
+   "end": 444.06
+  },
+  {
+   "beat": 7,
+   "word": "difference.",
+   "start": 444.06,
+   "end": 444.7
+  },
+  {
+   "beat": 7,
+   "word": "To",
+   "start": 444.928,
+   "end": 445.02
+  },
+  {
+   "beat": 7,
+   "word": "be",
+   "start": 445.02,
+   "end": 445.18
+  },
+  {
+   "beat": 7,
+   "word": "fair,",
+   "start": 445.18,
+   "end": 445.74
+  },
+  {
+   "beat": 7,
+   "word": "you",
+   "start": 445.878,
+   "end": 446.06
+  },
+  {
+   "beat": 7,
+   "word": "pay",
+   "start": 446.06,
+   "end": 446.22
+  },
+  {
+   "beat": 7,
+   "word": "nothing",
+   "start": 446.22,
+   "end": 446.62
+  },
+  {
+   "beat": 7,
+   "word": "when",
+   "start": 446.62,
+   "end": 446.78
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 446.78,
+   "end": 446.86
+  },
+  {
+   "beat": 7,
+   "word": "customer",
+   "start": 446.86,
+   "end": 447.26
+  },
+  {
+   "beat": 7,
+   "word": "asks",
+   "start": 447.26,
+   "end": 447.58
+  },
+  {
+   "beat": 7,
+   "word": "for",
+   "start": 447.58,
+   "end": 447.74
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 447.74,
+   "end": 447.82
+  },
+  {
+   "beat": 7,
+   "word": "human.",
+   "start": 447.82,
+   "end": 448.22
+  },
+  {
+   "beat": 7,
+   "word": "But",
+   "start": 448.703,
+   "end": 448.86
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 448.86,
+   "end": 448.94
+  },
+  {
+   "beat": 7,
+   "word": "fine",
+   "start": 448.94,
+   "end": 449.34
+  },
+  {
+   "beat": 7,
+   "word": "print",
+   "start": 449.34,
+   "end": 449.66
+  },
+  {
+   "beat": 7,
+   "word": "is",
+   "start": 449.679,
+   "end": 449.9
+  },
+  {
+   "beat": 7,
+   "word": "where",
+   "start": 449.9,
+   "end": 450.06
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 450.06,
+   "end": 450.14
+  },
+  {
+   "beat": 7,
+   "word": "money",
+   "start": 450.14,
+   "end": 450.38
+  },
+  {
+   "beat": 7,
+   "word": "lives.",
+   "start": 450.38,
+   "end": 450.94
+  },
+  {
+   "beat": 7,
+   "word": "Now,",
+   "start": 451.248,
+   "end": 451.58
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 451.733,
+   "end": 451.82
+  },
+  {
+   "beat": 7,
+   "word": "job.",
+   "start": 451.82,
+   "end": 452.3
+  },
+  {
+   "beat": 7,
+   "word": "Under",
+   "start": 452.854,
+   "end": 453.1
+  },
+  {
+   "beat": 7,
+   "word": "seats,",
+   "start": 453.1,
+   "end": 453.58
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 453.884,
+   "end": 454.06
+  },
+  {
+   "beat": 7,
+   "word": "software",
+   "start": 454.06,
+   "end": 454.54
+  },
+  {
+   "beat": 7,
+   "word": "vendor's",
+   "start": 454.54,
+   "end": 454.86
+  },
+  {
+   "beat": 7,
+   "word": "revenue",
+   "start": 454.86,
+   "end": 455.34
+  },
+  {
+   "beat": 7,
+   "word": "grew",
+   "start": 455.34,
+   "end": 455.66
+  },
+  {
+   "beat": 7,
+   "word": "with",
+   "start": 455.66,
+   "end": 455.82
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 455.82,
+   "end": 455.9
+  },
+  {
+   "beat": 7,
+   "word": "company's",
+   "start": 455.9,
+   "end": 456.3
+  },
+  {
+   "beat": 7,
+   "word": "headcount.",
+   "start": 456.3,
+   "end": 456.86
+  },
+  {
+   "beat": 7,
+   "word": "Every",
+   "start": 457.262,
+   "end": 457.58
+  },
+  {
+   "beat": 7,
+   "word": "new",
+   "start": 457.58,
+   "end": 457.74
+  },
+  {
+   "beat": 7,
+   "word": "hire",
+   "start": 457.74,
+   "end": 458.22
+  },
+  {
+   "beat": 7,
+   "word": "was",
+   "start": 458.22,
+   "end": 458.38
+  },
+  {
+   "beat": 7,
+   "word": "a",
+   "start": 458.38,
+   "end": 458.46
+  },
+  {
+   "beat": 7,
+   "word": "small",
+   "start": 458.46,
+   "end": 458.78
+  },
+  {
+   "beat": 7,
+   "word": "bonus",
+   "start": 458.78,
+   "end": 459.18
+  },
+  {
+   "beat": 7,
+   "word": "for",
+   "start": 459.26,
+   "end": 459.26
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 459.26,
+   "end": 459.34
+  },
+  {
+   "beat": 7,
+   "word": "vendor.",
+   "start": 459.34,
+   "end": 459.82
+  },
+  {
+   "beat": 7,
+   "word": "Under",
+   "start": 460.301,
+   "end": 460.54
+  },
+  {
+   "beat": 7,
+   "word": "outcomes,",
+   "start": 460.54,
+   "end": 461.26
+  },
+  {
+   "beat": 7,
+   "word": "revenue",
+   "start": 461.464,
+   "end": 461.9
+  },
+  {
+   "beat": 7,
+   "word": "grows",
+   "start": 461.9,
+   "end": 462.3
+  },
+  {
+   "beat": 7,
+   "word": "with",
+   "start": 462.3,
+   "end": 462.46
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 462.46,
+   "end": 462.54
+  },
+  {
+   "beat": 7,
+   "word": "work",
+   "start": 462.54,
+   "end": 462.86
+  },
+  {
+   "beat": 7,
+   "word": "that",
+   "start": 462.94,
+   "end": 462.94
+  },
+  {
+   "beat": 7,
+   "word": "gets",
+   "start": 462.94,
+   "end": 463.18
+  },
+  {
+   "beat": 7,
+   "word": "done,",
+   "start": 463.18,
+   "end": 463.58
+  },
+  {
+   "beat": 7,
+   "word": "whether",
+   "start": 463.739,
+   "end": 464.06
+  },
+  {
+   "beat": 7,
+   "word": "or",
+   "start": 464.06,
+   "end": 464.14
+  },
+  {
+   "beat": 7,
+   "word": "not",
+   "start": 464.14,
+   "end": 464.3
+  },
+  {
+   "beat": 7,
+   "word": "anyone",
+   "start": 464.3,
+   "end": 464.7
+  },
+  {
+   "beat": 7,
+   "word": "is",
+   "start": 464.78,
+   "end": 464.78
+  },
+  {
+   "beat": 7,
+   "word": "hired",
+   "start": 464.78,
+   "end": 465.1
+  },
+  {
+   "beat": 7,
+   "word": "to",
+   "start": 465.1,
+   "end": 465.18
+  },
+  {
+   "beat": 7,
+   "word": "do",
+   "start": 465.18,
+   "end": 465.42
+  },
+  {
+   "beat": 7,
+   "word": "it.",
+   "start": 465.42,
+   "end": 465.58
+  },
+  {
+   "beat": 7,
+   "word": "Which",
+   "start": 465.948,
+   "end": 466.14
+  },
+  {
+   "beat": 7,
+   "word": "means,",
+   "start": 466.14,
+   "end": 466.78
+  },
+  {
+   "beat": 7,
+   "word": "for",
+   "start": 466.861,
+   "end": 467.02
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 467.1,
+   "end": 467.1
+  },
+  {
+   "beat": 7,
+   "word": "first",
+   "start": 467.1,
+   "end": 467.42
+  },
+  {
+   "beat": 7,
+   "word": "time,",
+   "start": 467.42,
+   "end": 467.9
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 468.224,
+   "end": 468.46
+  },
+  {
+   "beat": 7,
+   "word": "software",
+   "start": 468.46,
+   "end": 468.94
+  },
+  {
+   "beat": 7,
+   "word": "vendor",
+   "start": 468.94,
+   "end": 469.26
+  },
+  {
+   "beat": 7,
+   "word": "makes",
+   "start": 469.26,
+   "end": 469.5
+  },
+  {
+   "beat": 7,
+   "word": "more",
+   "start": 469.5,
+   "end": 469.82
+  },
+  {
+   "beat": 7,
+   "word": "money",
+   "start": 469.82,
+   "end": 470.22
+  },
+  {
+   "beat": 7,
+   "word": "if",
+   "start": 470.22,
+   "end": 470.3
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 470.3,
+   "end": 470.46
+  },
+  {
+   "beat": 7,
+   "word": "company",
+   "start": 470.46,
+   "end": 470.86
+  },
+  {
+   "beat": 7,
+   "word": "hires",
+   "start": 470.86,
+   "end": 471.18
+  },
+  {
+   "beat": 7,
+   "word": "fewer",
+   "start": 471.18,
+   "end": 471.5
+  },
+  {
+   "beat": 7,
+   "word": "people.",
+   "start": 471.5,
+   "end": 471.98
+  },
+  {
+   "beat": 7,
+   "word": "That",
+   "start": 472.56,
+   "end": 472.7
+  },
+  {
+   "beat": 7,
+   "word": "doesn't",
+   "start": 472.7,
+   "end": 472.94
+  },
+  {
+   "beat": 7,
+   "word": "mean",
+   "start": 472.94,
+   "end": 473.1
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 473.1,
+   "end": 473.18
+  },
+  {
+   "beat": 7,
+   "word": "job",
+   "start": 473.18,
+   "end": 473.5
+  },
+  {
+   "beat": 7,
+   "word": "disappears",
+   "start": 473.5,
+   "end": 473.98
+  },
+  {
+   "beat": 7,
+   "word": "tomorrow.",
+   "start": 473.98,
+   "end": 474.62
+  },
+  {
+   "beat": 7,
+   "word": "It",
+   "start": 475.013,
+   "end": 475.1
+  },
+  {
+   "beat": 7,
+   "word": "means",
+   "start": 475.1,
+   "end": 475.34
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 475.42,
+   "end": 475.42
+  },
+  {
+   "beat": 7,
+   "word": "companies",
+   "start": 475.42,
+   "end": 475.9
+  },
+  {
+   "beat": 7,
+   "word": "selling",
+   "start": 475.9,
+   "end": 476.3
+  },
+  {
+   "beat": 7,
+   "word": "your",
+   "start": 476.38,
+   "end": 476.38
+  },
+  {
+   "beat": 7,
+   "word": "employer",
+   "start": 476.38,
+   "end": 476.86
+  },
+  {
+   "beat": 7,
+   "word": "its",
+   "start": 476.86,
+   "end": 477.1
+  },
+  {
+   "beat": 7,
+   "word": "tools",
+   "start": 477.1,
+   "end": 477.66
+  },
+  {
+   "beat": 7,
+   "word": "are",
+   "start": 477.66,
+   "end": 477.82
+  },
+  {
+   "beat": 7,
+   "word": "no",
+   "start": 477.82,
+   "end": 478.06
+  },
+  {
+   "beat": 7,
+   "word": "longer",
+   "start": 478.06,
+   "end": 478.38
+  },
+  {
+   "beat": 7,
+   "word": "on",
+   "start": 478.38,
+   "end": 478.54
+  },
+  {
+   "beat": 7,
+   "word": "the",
+   "start": 478.62,
+   "end": 478.62
+  },
+  {
+   "beat": 7,
+   "word": "side",
+   "start": 478.62,
+   "end": 478.86
+  },
+  {
+   "beat": 7,
+   "word": "of",
+   "start": 478.94,
+   "end": 478.94
+  },
+  {
+   "beat": 7,
+   "word": "hiring.",
+   "start": 478.94,
+   "end": 479.42
+  },
+  {
+   "beat": 8,
+   "word": "Back",
+   "start": 481.17,
+   "end": 481.48
+  },
+  {
+   "beat": 8,
+   "word": "to",
+   "start": 481.48,
+   "end": 481.56
+  },
+  {
+   "beat": 8,
+   "word": "that",
+   "start": 481.56,
+   "end": 481.8
+  },
+  {
+   "beat": 8,
+   "word": "support",
+   "start": 481.8,
+   "end": 482.12
+  },
+  {
+   "beat": 8,
+   "word": "team.",
+   "start": 482.12,
+   "end": 482.52
+  },
+  {
+   "beat": 8,
+   "word": "The",
+   "start": 482.789,
+   "end": 482.92
+  },
+  {
+   "beat": 8,
+   "word": "desks",
+   "start": 482.92,
+   "end": 483.24
+  },
+  {
+   "beat": 8,
+   "word": "are",
+   "start": 483.32,
+   "end": 483.32
+  },
+  {
+   "beat": 8,
+   "word": "still",
+   "start": 483.32,
+   "end": 483.56
+  },
+  {
+   "beat": 8,
+   "word": "there.",
+   "start": 483.56,
+   "end": 483.96
+  },
+  {
+   "beat": 8,
+   "word": "Some",
+   "start": 484.111,
+   "end": 484.36
+  },
+  {
+   "beat": 8,
+   "word": "of",
+   "start": 484.36,
+   "end": 484.44
+  },
+  {
+   "beat": 8,
+   "word": "them",
+   "start": 484.44,
+   "end": 484.6
+  },
+  {
+   "beat": 8,
+   "word": "are",
+   "start": 484.68,
+   "end": 484.68
+  },
+  {
+   "beat": 8,
+   "word": "still",
+   "start": 484.68,
+   "end": 484.92
+  },
+  {
+   "beat": 8,
+   "word": "full.",
+   "start": 484.92,
+   "end": 485.4
+  },
+  {
+   "beat": 8,
+   "word": "But",
+   "start": 485.873,
+   "end": 486.04
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 486.04,
+   "end": 486.12
+  },
+  {
+   "beat": 8,
+   "word": "price",
+   "start": 486.12,
+   "end": 486.36
+  },
+  {
+   "beat": 8,
+   "word": "tags",
+   "start": 486.36,
+   "end": 486.68
+  },
+  {
+   "beat": 8,
+   "word": "have",
+   "start": 486.76,
+   "end": 486.76
+  },
+  {
+   "beat": 8,
+   "word": "changed.",
+   "start": 486.76,
+   "end": 487.32
+  },
+  {
+   "beat": 8,
+   "word": "They",
+   "start": 487.584,
+   "end": 487.72
+  },
+  {
+   "beat": 8,
+   "word": "don't",
+   "start": 487.72,
+   "end": 487.88
+  },
+  {
+   "beat": 8,
+   "word": "say",
+   "start": 487.88,
+   "end": 488.12
+  },
+  {
+   "beat": 8,
+   "word": "per",
+   "start": 488.12,
+   "end": 488.36
+  },
+  {
+   "beat": 8,
+   "word": "person",
+   "start": 488.36,
+   "end": 488.76
+  },
+  {
+   "beat": 8,
+   "word": "anymore.",
+   "start": 488.76,
+   "end": 489.4
+  },
+  {
+   "beat": 8,
+   "word": "They",
+   "start": 489.54,
+   "end": 489.64
+  },
+  {
+   "beat": 8,
+   "word": "say",
+   "start": 489.64,
+   "end": 489.8
+  },
+  {
+   "beat": 8,
+   "word": "per",
+   "start": 489.8,
+   "end": 490.04
+  },
+  {
+   "beat": 8,
+   "word": "outcome.",
+   "start": 490.04,
+   "end": 490.6
+  },
+  {
+   "beat": 8,
+   "word": "Salesforce",
+   "start": 491.31,
+   "end": 491.88
+  },
+  {
+   "beat": 8,
+   "word": "isn't",
+   "start": 491.88,
+   "end": 492.04
+  },
+  {
+   "beat": 8,
+   "word": "failing.",
+   "start": 492.04,
+   "end": 492.6
+  },
+  {
+   "beat": 8,
+   "word": "It's",
+   "start": 492.997,
+   "end": 493.16
+  },
+  {
+   "beat": 8,
+   "word": "doing",
+   "start": 493.16,
+   "end": 493.4
+  },
+  {
+   "beat": 8,
+   "word": "what",
+   "start": 493.4,
+   "end": 493.56
+  },
+  {
+   "beat": 8,
+   "word": "a",
+   "start": 493.64,
+   "end": 493.64
+  },
+  {
+   "beat": 8,
+   "word": "smart",
+   "start": 493.64,
+   "end": 493.88
+  },
+  {
+   "beat": 8,
+   "word": "incumbent",
+   "start": 493.88,
+   "end": 494.36
+  },
+  {
+   "beat": 8,
+   "word": "does,",
+   "start": 494.36,
+   "end": 494.92
+  },
+  {
+   "beat": 8,
+   "word": "and",
+   "start": 494.999,
+   "end": 495.16
+  },
+  {
+   "beat": 8,
+   "word": "moving",
+   "start": 495.16,
+   "end": 495.48
+  },
+  {
+   "beat": 8,
+   "word": "its",
+   "start": 495.48,
+   "end": 495.64
+  },
+  {
+   "beat": 8,
+   "word": "meter",
+   "start": 495.64,
+   "end": 496.04
+  },
+  {
+   "beat": 8,
+   "word": "before",
+   "start": 496.04,
+   "end": 496.36
+  },
+  {
+   "beat": 8,
+   "word": "someone",
+   "start": 496.36,
+   "end": 496.6
+  },
+  {
+   "beat": 8,
+   "word": "else",
+   "start": 496.6,
+   "end": 496.84
+  },
+  {
+   "beat": 8,
+   "word": "moves",
+   "start": 496.84,
+   "end": 497.08
+  },
+  {
+   "beat": 8,
+   "word": "it",
+   "start": 497.08,
+   "end": 497.16
+  },
+  {
+   "beat": 8,
+   "word": "for",
+   "start": 497.24,
+   "end": 497.4
+  },
+  {
+   "beat": 8,
+   "word": "them.",
+   "start": 497.4,
+   "end": 497.64
+  },
+  {
+   "beat": 8,
+   "word": "But",
+   "start": 498.137,
+   "end": 498.28
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 498.36,
+   "end": 498.36
+  },
+  {
+   "beat": 8,
+   "word": "shift",
+   "start": 498.36,
+   "end": 498.68
+  },
+  {
+   "beat": 8,
+   "word": "is",
+   "start": 498.68,
+   "end": 498.76
+  },
+  {
+   "beat": 8,
+   "word": "real,",
+   "start": 498.76,
+   "end": 499.24
+  },
+  {
+   "beat": 8,
+   "word": "and",
+   "start": 499.398,
+   "end": 499.56
+  },
+  {
+   "beat": 8,
+   "word": "it's",
+   "start": 499.56,
+   "end": 499.72
+  },
+  {
+   "beat": 8,
+   "word": "bigger",
+   "start": 499.72,
+   "end": 499.96
+  },
+  {
+   "beat": 8,
+   "word": "than",
+   "start": 499.96,
+   "end": 500.12
+  },
+  {
+   "beat": 8,
+   "word": "one",
+   "start": 500.12,
+   "end": 500.36
+  },
+  {
+   "beat": 8,
+   "word": "company.",
+   "start": 500.36,
+   "end": 500.84
+  },
+  {
+   "beat": 8,
+   "word": "For",
+   "start": 501.101,
+   "end": 501.24
+  },
+  {
+   "beat": 8,
+   "word": "twenty",
+   "start": 501.24,
+   "end": 501.56
+  },
+  {
+   "beat": 8,
+   "word": "years,",
+   "start": 501.56,
+   "end": 502.12
+  },
+  {
+   "beat": 8,
+   "word": "software",
+   "start": 502.202,
+   "end": 502.68
+  },
+  {
+   "beat": 8,
+   "word": "got",
+   "start": 502.68,
+   "end": 502.92
+  },
+  {
+   "beat": 8,
+   "word": "paid",
+   "start": 502.92,
+   "end": 503.24
+  },
+  {
+   "beat": 8,
+   "word": "when",
+   "start": 503.32,
+   "end": 503.32
+  },
+  {
+   "beat": 8,
+   "word": "you",
+   "start": 503.32,
+   "end": 503.48
+  },
+  {
+   "beat": 8,
+   "word": "hired.",
+   "start": 503.48,
+   "end": 503.96
+  },
+  {
+   "beat": 8,
+   "word": "Now",
+   "start": 504.178,
+   "end": 504.6
+  },
+  {
+   "beat": 8,
+   "word": "it",
+   "start": 504.6,
+   "end": 504.68
+  },
+  {
+   "beat": 8,
+   "word": "gets",
+   "start": 504.68,
+   "end": 504.92
+  },
+  {
+   "beat": 8,
+   "word": "paid",
+   "start": 504.92,
+   "end": 505.16
+  },
+  {
+   "beat": 8,
+   "word": "when",
+   "start": 505.16,
+   "end": 505.32
+  },
+  {
+   "beat": 8,
+   "word": "you",
+   "start": 505.4,
+   "end": 505.4
+  },
+  {
+   "beat": 8,
+   "word": "don't",
+   "start": 505.4,
+   "end": 505.56
+  },
+  {
+   "beat": 8,
+   "word": "have",
+   "start": 505.56,
+   "end": 505.8
+  },
+  {
+   "beat": 8,
+   "word": "to.",
+   "start": 505.8,
+   "end": 506.04
+  },
+  {
+   "beat": 8,
+   "word": "If",
+   "start": 506.594,
+   "end": 506.68
+  },
+  {
+   "beat": 8,
+   "word": "you",
+   "start": 506.68,
+   "end": 506.76
+  },
+  {
+   "beat": 8,
+   "word": "want",
+   "start": 506.76,
+   "end": 506.92
+  },
+  {
+   "beat": 8,
+   "word": "to",
+   "start": 507.0,
+   "end": 507.0
+  },
+  {
+   "beat": 8,
+   "word": "know",
+   "start": 507.0,
+   "end": 507.16
+  },
+  {
+   "beat": 8,
+   "word": "who's",
+   "start": 507.16,
+   "end": 507.4
+  },
+  {
+   "beat": 8,
+   "word": "really",
+   "start": 507.4,
+   "end": 507.8
+  },
+  {
+   "beat": 8,
+   "word": "paying",
+   "start": 507.8,
+   "end": 508.12
+  },
+  {
+   "beat": 8,
+   "word": "for",
+   "start": 508.12,
+   "end": 508.28
+  },
+  {
+   "beat": 8,
+   "word": "all",
+   "start": 508.28,
+   "end": 508.36
+  },
+  {
+   "beat": 8,
+   "word": "this",
+   "start": 508.36,
+   "end": 508.52
+  },
+  {
+   "beat": 8,
+   "word": "AI,",
+   "start": 508.52,
+   "end": 509.08
+  },
+  {
+   "beat": 8,
+   "word": "our",
+   "start": 509.359,
+   "end": 509.56
+  },
+  {
+   "beat": 8,
+   "word": "video",
+   "start": 509.56,
+   "end": 509.96
+  },
+  {
+   "beat": 8,
+   "word": "on",
+   "start": 509.96,
+   "end": 510.04
+  },
+  {
+   "beat": 8,
+   "word": "the",
+   "start": 510.04,
+   "end": 510.2
+  },
+  {
+   "beat": 8,
+   "word": "AI",
+   "start": 510.2,
+   "end": 510.44
+  },
+  {
+   "beat": 8,
+   "word": "money",
+   "start": 510.44,
+   "end": 510.76
+  },
+  {
+   "beat": 8,
+   "word": "loop",
+   "start": 510.76,
+   "end": 510.92
+  },
+  {
+   "beat": 8,
+   "word": "is",
+   "start": 510.92,
+   "end": 511.08
+  },
+  {
+   "beat": 8,
+   "word": "next.",
+   "start": 511.08,
+   "end": 511.56
+  }
+ ]
+}

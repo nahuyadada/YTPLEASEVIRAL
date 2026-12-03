@@ -1,0 +1,313 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #ece8df; overflow: hidden; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 1700px;
+        background-image: radial-gradient(circle, rgba(236, 232, 223, 0.08) 1.4px, transparent 1.6px);
+        background-size: 40px 40px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.card { position: absolute; background: #17181b; border: 2px solid #2a2b2e; border-radius: 16px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35); }
+.persp { position: absolute; perspective: 1400px; }
+.h { position: absolute; font-size: 76px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+.lbl { position: absolute; font-size: 32px; color: #77777b; white-space: nowrap; }
+.lbl b { color: #ece8df; }
+.tag { position: absolute; font-size: 28px; color: #77777b; }
+.red { color: #e5484d; } .green { color: #4cc38a; }
+.packet { position: absolute; left: 0; top: 0; padding: 8px 14px; border-radius: 8px; background: #4cc38a;
+          color: #111214; font-weight: 900; font-size: 30px; white-space: nowrap;
+          box-shadow: 0 0 26px 4px rgba(76, 195, 138, 0.45); }
+.trail { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #4cc38a; }
+.hide { opacity: 0; }
+
+.sm { position: absolute; overflow: visible; }
+.sm-label { position: absolute; text-align: center; font-size: 32px; font-weight: 700; color: #ece8df; }
+
+.doc { position: absolute; background: #ece8df; color: #111214; border-radius: 10px; padding: 30px 38px 34px;
+       box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35); font-size: 32px; line-height: 1.45; }
+.doc .src { font-size: 28px; color: #5c5c60; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.01em; }
+.doc .src span { font-weight: 400; }
+.doc p { margin: 0 0 10px; }
+.hl { background-image: linear-gradient(rgba(250, 204, 21, 0.62), rgba(250, 204, 21, 0.62)); background-repeat: no-repeat;
+      background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; color: inherit; }
+.hl.r { background-image: linear-gradient(rgba(229, 72, 77, 0.45), rgba(229, 72, 77, 0.45)); }
+.badge { position: absolute; height: 64px; padding: 0 26px; border-radius: 32px; background: #1a1b1e; border: 3px solid #3a3b3f;
+         display: flex; align-items: center; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.badge i { width: 14px; height: 14px; border-radius: 50%; margin-right: 12px; display: inline-block; }
+.big { position: absolute; font-size: 170px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.val { position: absolute; font-size: 52px; font-weight: 900; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: absolute; height: 110px; border-radius: 14px; clip-path: inset(0 100% 0 0 round 14px); }
+.seg { position: absolute; top: 0; height: 110px; display: flex; align-items: center; padding-left: 22px; font-size: 30px;
+       font-weight: 700; color: #111214; white-space: nowrap; overflow: hidden; }
+.dash { position: absolute; width: 0; border-left: 3px dashed rgba(236, 232, 223, 0.45); }
+.node { position: absolute; display: flex; align-items: center; justify-content: center; background: #1a1b1e;
+        border: 3px solid #3a3b3f; border-radius: 10px; font-size: 32px; font-weight: 700; text-align: center; }
+.cap { position: absolute; font-size: 44px; font-weight: 800; line-height: 1.2; }
+.w { display: inline-block; }
+
+.ptag { position: absolute; padding: 12px 22px; border-radius: 10px; background: #1a1b1e; border: 3px solid #3a3b3f;
+        font-size: 34px; font-weight: 900; white-space: nowrap; transform-origin: 50% -46px; font-variant-numeric: tabular-nums; }
+.ptag::before { content: ""; position: absolute; left: 50%; top: -46px; height: 43px; border-left: 3px solid #55565b; }
+.ptag::after { content: ""; position: absolute; left: calc(50% - 8px); top: -56px; width: 13px; height: 13px; border-radius: 50%;
+        border: 3px solid #77777b; }
+.ptag small { display: block; font-size: 28px; font-weight: 600; color: #77777b; }
+.dtag { position: absolute; padding: 4px 10px; border-radius: 6px; background: #1a1b1e; border: 2px solid #3a3b3f;
+        font-size: 28px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.desk { position: absolute; height: 16px; border-radius: 4px; background: #2a2b2e; }
+.stamp { position: absolute; border: 5px solid #e5484d; color: #e5484d; font-size: 40px; font-weight: 900; padding: 6px 18px;
+         border-radius: 8px; letter-spacing: 0.04em; white-space: nowrap; transform: rotate(-8deg); }
+.strike { position: absolute; height: 5px; background: #e5484d; border-radius: 3px; transform-origin: 0 50%; }
+.post { position: absolute; background: #17181b; border: 2px solid #2a2b2e; border-radius: 14px; padding: 26px 32px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.45); }
+.post .sub { font-size: 28px; color: #77777b; font-weight: 700; }
+.post .ttl { font-size: 52px; font-weight: 900; margin-top: 10px; }
+.chip { position: absolute; padding: 10px 22px; border-radius: 30px; border: 3px solid #3a3b3f; background: #1a1b1e;
+        font-size: 30px; font-weight: 800; white-space: nowrap; }
+.rcpt { position: absolute; width: 190px; border-radius: 6px 6px 0 0;
+        background: repeating-linear-gradient(180deg, #ece8df 0 10px, #111214 10px 13px); clip-path: inset(100% 0 0 0); }
+</style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="grid" id="s3-grid" data-layout-ignore></div>
+    <div class="cam" id="s3-cam" style="width:7680px" data-layout-allow-overflow>
+
+      <h1 class="h hide" id="s3-h" style="left:200px;top:120px;font-size:76px;width:1520px">A product that works too well</h1>
+      <svg id="s3-ss" viewBox="0 0 1400 460" style="position:absolute;left:260px;top:330px;width:1400px;height:460px;overflow:visible">
+        <path d="M700 330 L770 450 H630 Z" fill="#2a2b2e" stroke="#3a3b3f" stroke-width="4"/>
+        <g id="s3-pl">
+          <rect x="80" y="316" width="1240" height="16" rx="8" fill="#ece8df"/>
+          <rect x="80" y="196" width="420" height="110" rx="10" fill="#1a1b1e" stroke="#4cc38a" stroke-width="4"/>
+          <text x="290" y="262" text-anchor="middle" font-family="Inter" font-size="34" font-weight="800" fill="#ece8df">How well the AI works</text>
+          <rect x="900" y="196" width="420" height="110" rx="10" fill="#1a1b1e" stroke="#e5484d" stroke-width="4"/>
+          <text x="1110" y="262" text-anchor="middle" font-family="Inter" font-size="34" font-weight="800" fill="#ece8df">Seats you need</text>
+          <g id="s3-dl" opacity="0"><rect x="1050" y="120" width="120" height="60" rx="8" fill="#e5484d"/>
+          <text x="1110" y="162" text-anchor="middle" font-family="Inter" font-size="34" font-weight="900" fill="#111214">$ $ $</text></g>
+        </g></svg>
+      <div class="lbl hide" id="s3-up" style="left:340px;top:820px"><b class="green">↑ better AI</b></div>
+      <div class="lbl hide" id="s3-dn" style="left:1250px;top:820px"><b class="red">↓ fewer seats</b></div>
+      <div class="tag hide" id="s3-ill" style="left:200px;top:1000px">Illustrative</div>
+
+      <h1 class="h hide" id="s3-h2" style="left:2120px;top:120px;font-size:76px;width:1520px">Paid per mechanic</h1>
+      <svg class="hide" id="s3-car" viewBox="0 0 520 240" style="position:absolute;left:2140px;top:470px;width:620px;height:286px">
+        <path d="M30 170 V120 Q40 90 90 88 L150 40 Q170 26 200 26 H330 Q360 26 380 44 L430 88 Q490 92 500 130 V170 Z" fill="#1a1b1e" stroke="#ece8df" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="130" cy="178" r="38" fill="#111214" stroke="#ece8df" stroke-width="7"/><circle cx="400" cy="178" r="38" fill="#111214" stroke="#ece8df" stroke-width="7"/></svg>
+      <div class="chip hide" id="s3-nb" style="left:2300px;top:420px;border-color:#4cc38a">✓ never breaks</div>
+      <svg class="sm" id="s3-mech-svg" viewBox="0 0 240 380" style="left:2860px;top:420px;width:240.0px;height:380.0px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="360" rx="62" ry="11" fill="#000" opacity="0.45"/><g><g id="s3-mech">
+    <g id="s3-mech-lA"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s3-mech-kA"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="s3-mech-lB"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s3-mech-kB"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="s3-mech-torso">
+      <path d="M120 96 V228" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g id="s3-mech-aA"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s3-mech-eA"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g id="s3-mech-aB"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s3-mech-eB"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s3-mech-p-bill" opacity="0"><rect x="84" y="226" width="72" height="38" rx="5" fill="#4cc38a"/><text x="120" y="252" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111214">$1B</text></g><g id="s3-mech-p-laptop" opacity="0"><rect x="88" y="218" width="64" height="40" rx="4" fill="#111214" stroke="#ece8df" stroke-width="4"/><path d="M80 262 H160" stroke="#ece8df" stroke-width="5" stroke-linecap="round"/></g><g id="s3-mech-p-gpu" opacity="0"><rect x="78" y="222" width="84" height="40" rx="5" fill="#111214" stroke="#ece8df" stroke-width="4"/><circle cx="101" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/><circle cx="139" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/></g></g></g>
+      <g id="s3-mech-tie"><path d="M113 98 H127 L123 109 H117 Z" fill="#ef4444"/><path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#ef4444"/></g>
+      <g id="s3-mech-head"><circle cx="120" cy="52" r="44" fill="#111214" stroke="#f4f4f5" stroke-width="9.5"/><g transform="translate(120 52) scale(1.294) translate(-120 -62)"><g id="s3-mech-f-neutral" opacity="1"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M108 80 H132" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="s3-mech-f-confident" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M104 76 Q120 92 136 76" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M125 45 L141 42" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="s3-mech-f-confused" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M126 42 L141 37" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M100 47 L114 48" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M106 81 Q113 75 120 81 T134 81" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="s3-mech-f-sweating" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M99 50 L114 44" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M126 44 L141 50" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M105 84 Q112 77 120 84 T135 84" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><g id="s3-mech-drops"><path id="s3-mech-d1" d="M156 36 q-6 10 0 14 q6 -4 0 -14z" fill="#f4f4f5" opacity="0.75"/><path id="s3-mech-d2" d="M86 50 q-5 8 0 11 q5 -3 0 -11z" fill="#f4f4f5" opacity="0.6"/></g></g><g id="s3-mech-f-shocked" opacity="0"><circle cx="106" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="134" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="106" cy="57" r="2.5" fill="#f4f4f5"/><circle cx="134" cy="57" r="2.5" fill="#f4f4f5"/><ellipse cx="120" cy="84" rx="8" ry="11" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M97 40 L113 36" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M127 36 L143 40" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g></g>
+    </g>
+  </g></g>
+</svg><div class="sm-label" id="s3-mech-label" style="left:2860px;top:806.0px;width:240.0px">mechanic</div>
+      <div class="ptag hide" id="s3-pay" style="left:3260px;top:420px;border-color:#4cc38a;">$ per repair</div>
+      <div class="cap" id="s3-c1" style="left:2120px;top:850px;font-size:64px;font-weight:900;width:1500px"><span class="w hide">Great</span> <span class="w hide">car.</span> <span class="w hide red">Terrible</span> <span class="w hide red">business</span> <span class="w hide red">model.</span></div>
+
+      <h1 class="h hide" id="s3-h3" style="left:4040px;top:120px;font-size:76px;width:1520px">May 2025: Flex Credits</h1>
+      <div class="doc hide" id="s3-doc" style="left:4040px;top:300px;width:1300px"><div class="src">Salesforce Newsroom <span>· May 15, 2025</span></div><p>Now, Salesforce introduces Flex Credits … <mark class="hl" id="s3-m1">a consumption-based model that aligns cost with business outcomes</mark>.</p></div>
+      <div class="cap" id="s3-c2" style="left:4040px;top:640px;font-size:64px;font-weight:900;width:1500px"><span class="w hide">Stop</span> <span class="w hide">counting</span> <span class="w hide red">people.</span> <span class="w hide">Start</span> <span class="w hide">counting</span> <span class="w hide">work.</span></div>
+      <div class="tag hide" id="s3-src" style="left:4040px;top:1000px;width:1520px;font-size:28px">Source: Salesforce press release, “Agentforce flexible pricing”, May 15, 2025</div>
+
+      <h1 class="h hide" id="s3-h4" style="left:5960px;top:120px;font-size:76px;width:1520px">Is SaaS dead?</h1>
+      <div class="post hide" id="s3-post" style="left:5960px;top:300px;width:900px"><div class="sub">r/SaaS · Nov 24, 2026</div><div class="ttl">Is SaaS dead because of AI?</div></div>
+      <div class="tag hide" id="s3-com" style="left:5960px;top:510px">community discussion, not a source of fact</div>
+      <svg class="hide" id="s3-meter" viewBox="-160 -160 320 230" style="position:absolute;left:7000px;top:300px;width:384px;height:276px;overflow:visible"><path d="M-140 0 A140 140 0 0 1 140 0" fill="none" stroke="#3a3b3f" stroke-width="10" stroke-linecap="round"/><line x1="-122.2" y1="-44.5" x2="-105.2" y2="-38.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-99.6" y1="-83.6" x2="-85.8" y2="-72.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-65.0" y1="-112.6" x2="-56.0" y2="-97.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-22.6" y1="-128.0" x2="-19.4" y2="-110.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="22.6" y1="-128.0" x2="19.4" y2="-110.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="65.0" y1="-112.6" x2="56.0" y2="-97.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="99.6" y1="-83.6" x2="85.8" y2="-72.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="122.2" y1="-44.5" x2="105.2" y2="-38.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line id="s3-meter-n" x1="0" y1="0" x2="0" y2="-118" stroke="#ece8df" stroke-width="8" stroke-linecap="round"/><circle r="14" fill="#ece8df"/><text y="58" text-anchor="middle" font-family="Inter" font-size="32" font-weight="800" fill="#ece8df">the seat meter</text></svg>
+      <div class="cap hide" id="s3-brk" style="left:6990px;top:640px;color:#e5484d">meter: broken</div>
+      <div class="ptag hide" id="s3-q0" style="left:5980px;top:760px;border-color:#3a3b3f;">?</div><div class="ptag hide" id="s3-q1" style="left:6310px;top:760px;border-color:#3a3b3f;">?</div><div class="ptag hide" id="s3-q2" style="left:6640px;top:760px;border-color:#3a3b3f;">?</div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const T = {"prob": 0.568, "left": 2.624, "right": 6.089, "push": 9.283, "charge": 13.05, "smarter": 16.41, "fewer": 19.05, "imagine": 20.698, "never": 24.25, "great": 25.59, "terrible": 26.657, "saw": 28.248, "may": 30.088, "flex": 32.89, "words": 34.183, "cons": 35.53, "founders": 43.278, "reddit": 45.29, "dead": 48.729, "isnt": 51.022, "broken": 52.49, "racing": 55.61, "say1": [25.59, 25.85, 26.657, 27.13, 27.45], "say2": [40.486, 40.89, 41.13, 41.849, 42.17, 42.49]};
+      const PARALLAX = 0.35;
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a";
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false }, t);
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Camera: one state {x, y, s} drives the world wrapper and the parallax grid together
+function camera(sid, start) {
+  const cam = document.getElementById(sid + "-cam"), grid = document.getElementById(sid + "-grid");
+  const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
+  let prev = { ...c }, first = true;
+  const paint = () => {
+    // the screen centre looks at world point (x + W/2, y + H/2), zoomed by s (W x H = 1920 x 1080 unless SCREEN_W/H set)
+    const HW = (typeof SCREEN_W !== "undefined" ? SCREEN_W : 1920) / 2, HH = (typeof SCREEN_H !== "undefined" ? SCREEN_H : 1080) / 2;
+    cam.style.transform = "translate(" + (HW - (c.x + HW) * c.s).toFixed(2) + "px," + (HH - (c.y + HH) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
+  };
+  paint();
+  return { to(t, q, d, ease) {   // q: {x, y, s}; x/y = world point at the screen's top-left
+    const next = { x: q.x ?? prev.x, y: q.y ?? prev.y, s: q.s ?? prev.s };
+    tl.fromTo(c, { ...prev }, { ...next, duration: d, ease: ease || "power2.inOut", immediateRender: first, onUpdate: paint }, t);
+    prev = next; first = false; return this; } };
+}
+// A money packet (+ trailing dots) moving along any path function f(u) -> [x, y], u in [0, 1]
+function packet(id, f, w, h) {   // w, h: the packet's own size (fixed, never measured per frame)
+  const el = document.getElementById(id), tr = Q("." + id + "-tr");
+  return val(0, (u) => {
+    const [x, y] = f(u); el.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px)";
+    tr.forEach((d, i) => { const [tx, ty] = f(Math.max(0, u - (i + 1) * 0.012)); d.style.transform = "translate(" + (tx - 7).toFixed(1) + "px," + (ty - 7).toFixed(1) + "px)"; d.style.opacity = (0.55 - i * 0.12).toFixed(2); });
+  });
+}
+
+
+function rig(p) {
+  const J = { aA: ["#" + p + "-aA", "120 122"], aB: ["#" + p + "-aB", "120 122"],
+              eA: ["#" + p + "-eA", "120 178"], eB: ["#" + p + "-eB", "120 178"],
+              lA: ["#" + p + "-lA", "120 228"], lB: ["#" + p + "-lB", "120 228"],
+              kA: ["#" + p + "-kA", "120 292"], kB: ["#" + p + "-kB", "120 292"],
+              lean: ["#" + p, "120 356"] };
+  const prev = { aA: 8, aB: -8, eA: 0, eB: 0, lA: 9, lB: -9, kA: 0, kB: 0, lean: 0, x: 0, y: 0 };
+  const first = {};
+  const rot = (k, v, t, d, e) => {
+    const [sel, o] = J[k];
+    tl.fromTo(sel, { rotation: prev[k], svgOrigin: o }, { rotation: v, svgOrigin: o, duration: d, ease: e,
+      immediateRender: !first[k] }, t);
+    first[k] = true; prev[k] = v;
+  };
+  // Rest pose at time 0
+  Object.keys(J).forEach((k) => rot(k, prev[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      if (q.aA) { rot("aA", q.aA[0], t, d, e); rot("eA", q.aA[1], t, d, e); }
+      if (q.aB) { rot("aB", q.aB[0], t, d, e); rot("eB", q.aB[1], t, d, e); }
+      if (q.lA) { rot("lA", q.lA[0], t, d, e); rot("kA", q.lA[1], t, d, e); }
+      if (q.lB) { rot("lB", q.lB[0], t, d, e); rot("kB", q.lB[1], t, d, e); }
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      ["x", "y"].forEach((k) => {   // x and y tween separately, so a walk's travel and its bob can overlap
+        if (q[k] === undefined) return;
+        tl.fromTo("#" + p + "-svg", { [k]: prev[k] }, { [k]: q[k], duration: d, ease: e,
+          immediateRender: !first[k] }, t);
+        first[k] = true; prev[k] = q[k];
+      });
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {   // drops slide down and fade, repeating, only between t0 and t1
+      for (let t = t0; t < t1 - 0.5; t += 0.7) {
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 0.75 }, { y: 34, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+        tl.fromTo("#" + p + "-d2", { y: 0, opacity: 0.6 }, { y: 26, opacity: 0, duration: 0.55, ease: "power1.in", immediateRender: false }, t + 0.3);
+      }
+      return api;
+    },
+    shake(t, d, deg) {  // tremble: small alternating lean, ends where it started
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+    prop(t, name) {   // swap what the right hand holds (null = empty hand)
+      if (api._prop === name) return api;
+      if (api._prop) tl.fromTo("#" + p + "-p-" + api._prop, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none", immediateRender: false }, t);
+      if (name) tl.fromTo("#" + p + "-p-" + name, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, t);
+      api._prop = name; return api;
+    },
+  };
+  return api;
+}
+
+const EDGE = "#3a3b3f", NOGLOW = "0 0 0 0 rgba(0,0,0,0)";
+const GLOWS = { [INK]: "0 0 28px 2px rgba(236,232,223,0.22)", [RED]: "0 0 28px 2px rgba(229,72,77,0.32)", [GREEN]: "0 0 28px 2px rgba(76,195,138,0.32)" };
+const hl = (sel, t, d) => tl.fromTo(sel, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: d || 0.7, ease: "power2.inOut" }, t);
+const glow = (sel, t, c) => tl.fromTo(sel, { borderColor: EDGE, boxShadow: NOGLOW }, { borderColor: c, boxShadow: GLOWS[c], duration: 0.2, ease: "none", immediateRender: false }, t);
+const unglow = (sel, t, c) => tl.fromTo(sel, { borderColor: c, boxShadow: GLOWS[c] }, { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.4, ease: "power2.inOut", immediateRender: false }, t);
+const tint = (sel, t, a, b, d) => tl.fromTo(sel, { color: a }, { color: b, duration: d || 0.3, immediateRender: false }, t);
+// Horizontal bar of full width W revealed to w px; a value label rides the edge
+function grow(barSel, W, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (w) => { b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); } });
+}
+// Vertical bar (bottom anchored, full height H) revealed to h px; label rides the top
+function growUp(barSel, H, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (h) => { b.style.clipPath = "inset(" + Math.max(0, H - h).toFixed(1) + "px 0 0 0 round 12px)";
+    if (l) { l.style.transform = "translateY(" + (-h).toFixed(1) + "px)"; if (fmt) l.textContent = fmt(h * perPx); } });
+}
+const counter = (el, fmt) => { const e = document.querySelector(el); return val(0, (v) => e.textContent = fmt(v)); };
+// A packet riding an SVG path (world coordinates), with trailing dots
+function pathPacket(pid, pathSel, w, h) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength();
+  return packet(pid, (u) => { const q = p.getPointAtLength(Math.max(0, Math.min(1, u)) * L); return [q.x, q.y]; }, w, h);
+}
+// Draw a flow path on; it (and its arrowheads) stay invisible until it starts drawing
+const draw = (sel, t, d) => {
+  tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+  tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.8, ease: "power2.inOut" }, t);
+};
+
+// hanging price tag: swings in on its hook, then settles
+const swing = (sel, t) => { inn(sel, t); tl.fromTo(sel, { rotation: -16 }, { rotation: 0, duration: 1.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, t); };
+// gentle idle sway (micro-motion) for tags already on screen
+const sway = (sel, t0, t1) => { for (let t = t0; t < t1 - 1.2; t += 2.4) tl.fromTo(sel, { rotation: 0 }, { rotation: 2.5, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, t); };
+const strike = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, t);
+const turn = (sel, t, a, b, d, ox, oy) => tl.fromTo(sel, { rotation: a, svgOrigin: ox + " " + oy }, { rotation: b, svgOrigin: ox + " " + oy, duration: d || 0.8, ease: "power2.inOut", immediateRender: false }, t);
+const drop = (sel, t, dy) => tl.fromTo(sel, { y: 0, opacity: 1 }, { y: dy || 80, opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, t);
+const pop = (sel, t) => { inn(sel, t); tl.fromTo(sel, { scale: 0.6 }, { scale: 1, duration: 0.45, ease: "back.out(2.5)", immediateRender: false }, t); };
+const cam = camera("s3", { x: -380, y: 0, s: 1 });
+cam.to(0, { x: 0 }, 0.55, "power3.out");
+cam.to(0.550, { s: 1.03 }, 19.848, "sine.inOut");
+cam.to(20.398, { x: 1920, s: 1 }, 1.0, "power2.inOut");
+cam.to(21.398, { s: 1.03 }, 6.550, "sine.inOut");
+cam.to(27.948, { x: 3840, s: 1 }, 1.0, "power2.inOut");
+cam.to(28.948, { s: 1.03 }, 14.030, "sine.inOut");
+cam.to(42.978, { x: 5760, s: 1 }, 1.0, "power2.inOut");
+cam.to(43.978, { s: 1.03 }, 13.742, "sine.inOut");
+cam.to(57.720, { x: 6180, s: 1.03 }, 0.5, "power2.in");
+
+            inn("#s3-h", T.prob);
+      glow("#s3-up", T.left, GREEN);
+      turn("#s3-pl", T.push, 0, 9, 0.9, 700, 324);
+      inn("#s3-up", T.push + 0.4); inn("#s3-dn", T.push + 0.6); inn("#s3-ill", T.push);
+      tl.fromTo("#s3-dl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, T.charge + 0.6);
+      turn("#s3-pl", T.smarter, 9, 13, 0.6, 700, 324); turn("#s3-pl", T.fewer, 13, 16, 0.6, 700, 324);
+      tl.fromTo("#s3-dl", { opacity: 1 }, { opacity: 0.25, duration: 0.5, immediateRender: false }, T.fewer);
+      // station B
+      inn(["#s3-h2", "#s3-car"], T.imagine + 0.3, 0.1);
+      swing("#s3-pay", T.imagine + 0.8);
+      pop("#s3-nb", T.never);
+      fade("#s3-pay", T.great, 0.15, 0.6);
+      say("#s3-c1 .w", T.say1);
+      rig("s3-mech").face(T.imagine + 0.6, "confident").pose(T.imagine + 0.6, { aB: [-80, 0] }, 0.4)
+        .face(T.terrible, "sweating").sweat(T.terrible, T.saw);
+      // station C
+      inn(["#s3-h3", "#s3-doc", "#s3-src"], T.may - 0.2, 0.1);
+      hl("#s3-m1", T.cons, 1.6);
+      say("#s3-c2 .w", T.say2);
+      // station D
+      inn("#s3-h4", T.founders + 0.3); inn("#s3-post", T.dead - 0.3); inn("#s3-com", T.dead);
+      inn("#s3-meter", T.isnt - 0.4);
+      turn("#s3-meter-n", T.isnt - 0.4, -40, 35, 0.8, 0, 0);
+      turn("#s3-meter-n", T.broken, 35, 110, 0.25, 0, 0);
+      tint("#s3-brk", T.broken, RED, RED); inn("#s3-brk", T.broken);
+      swing("#s3-q0", T.racing + 0.0);swing("#s3-q1", T.racing + 0.35);swing("#s3-q2", T.racing + 0.7);
+    
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

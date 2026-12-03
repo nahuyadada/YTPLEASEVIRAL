@@ -1,0 +1,320 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #ece8df; overflow: hidden; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 1700px;
+        background-image: radial-gradient(circle, rgba(236, 232, 223, 0.08) 1.4px, transparent 1.6px);
+        background-size: 40px 40px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.card { position: absolute; background: #17181b; border: 2px solid #2a2b2e; border-radius: 16px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35); }
+.persp { position: absolute; perspective: 1400px; }
+.h { position: absolute; font-size: 76px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+.lbl { position: absolute; font-size: 32px; color: #77777b; white-space: nowrap; }
+.lbl b { color: #ece8df; }
+.tag { position: absolute; font-size: 28px; color: #77777b; }
+.red { color: #e5484d; } .green { color: #4cc38a; }
+.packet { position: absolute; left: 0; top: 0; padding: 8px 14px; border-radius: 8px; background: #4cc38a;
+          color: #111214; font-weight: 900; font-size: 30px; white-space: nowrap;
+          box-shadow: 0 0 26px 4px rgba(76, 195, 138, 0.45); }
+.trail { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #4cc38a; }
+.hide { opacity: 0; }
+
+.sm { position: absolute; overflow: visible; }
+.sm-label { position: absolute; text-align: center; font-size: 32px; font-weight: 700; color: #ece8df; }
+
+.doc { position: absolute; background: #ece8df; color: #111214; border-radius: 10px; padding: 30px 38px 34px;
+       box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35); font-size: 32px; line-height: 1.45; }
+.doc .src { font-size: 28px; color: #5c5c60; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.01em; }
+.doc .src span { font-weight: 400; }
+.doc p { margin: 0 0 10px; }
+.hl { background-image: linear-gradient(rgba(250, 204, 21, 0.62), rgba(250, 204, 21, 0.62)); background-repeat: no-repeat;
+      background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; color: inherit; }
+.hl.r { background-image: linear-gradient(rgba(229, 72, 77, 0.45), rgba(229, 72, 77, 0.45)); }
+.badge { position: absolute; height: 64px; padding: 0 26px; border-radius: 32px; background: #1a1b1e; border: 3px solid #3a3b3f;
+         display: flex; align-items: center; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.badge i { width: 14px; height: 14px; border-radius: 50%; margin-right: 12px; display: inline-block; }
+.big { position: absolute; font-size: 170px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.val { position: absolute; font-size: 52px; font-weight: 900; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: absolute; height: 110px; border-radius: 14px; clip-path: inset(0 100% 0 0 round 14px); }
+.seg { position: absolute; top: 0; height: 110px; display: flex; align-items: center; padding-left: 22px; font-size: 30px;
+       font-weight: 700; color: #111214; white-space: nowrap; overflow: hidden; }
+.dash { position: absolute; width: 0; border-left: 3px dashed rgba(236, 232, 223, 0.45); }
+.node { position: absolute; display: flex; align-items: center; justify-content: center; background: #1a1b1e;
+        border: 3px solid #3a3b3f; border-radius: 10px; font-size: 32px; font-weight: 700; text-align: center; }
+.cap { position: absolute; font-size: 44px; font-weight: 800; line-height: 1.2; }
+.w { display: inline-block; }
+
+.ptag { position: absolute; padding: 12px 22px; border-radius: 10px; background: #1a1b1e; border: 3px solid #3a3b3f;
+        font-size: 34px; font-weight: 900; white-space: nowrap; transform-origin: 50% -46px; font-variant-numeric: tabular-nums; }
+.ptag::before { content: ""; position: absolute; left: 50%; top: -46px; height: 43px; border-left: 3px solid #55565b; }
+.ptag::after { content: ""; position: absolute; left: calc(50% - 8px); top: -56px; width: 13px; height: 13px; border-radius: 50%;
+        border: 3px solid #77777b; }
+.ptag small { display: block; font-size: 28px; font-weight: 600; color: #77777b; }
+.dtag { position: absolute; padding: 4px 10px; border-radius: 6px; background: #1a1b1e; border: 2px solid #3a3b3f;
+        font-size: 28px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.desk { position: absolute; height: 16px; border-radius: 4px; background: #2a2b2e; }
+.stamp { position: absolute; border: 5px solid #e5484d; color: #e5484d; font-size: 40px; font-weight: 900; padding: 6px 18px;
+         border-radius: 8px; letter-spacing: 0.04em; white-space: nowrap; transform: rotate(-8deg); }
+.strike { position: absolute; height: 5px; background: #e5484d; border-radius: 3px; transform-origin: 0 50%; }
+.post { position: absolute; background: #17181b; border: 2px solid #2a2b2e; border-radius: 14px; padding: 26px 32px;
+        box-shadow: 0 30px 60px rgba(0,0,0,0.45); }
+.post .sub { font-size: 28px; color: #77777b; font-weight: 700; }
+.post .ttl { font-size: 52px; font-weight: 900; margin-top: 10px; }
+.chip { position: absolute; padding: 10px 22px; border-radius: 30px; border: 3px solid #3a3b3f; background: #1a1b1e;
+        font-size: 30px; font-weight: 800; white-space: nowrap; }
+.rcpt { position: absolute; width: 190px; border-radius: 6px 6px 0 0;
+        background: repeating-linear-gradient(180deg, #ece8df 0 10px, #111214 10px 13px); clip-path: inset(100% 0 0 0); }
+</style>
+  <div id="root" data-composition-id="s6" data-width="1920" data-height="1080">
+    <div class="grid" id="s6-grid" data-layout-ignore></div>
+    <div class="cam" id="s6-cam" style="width:9600px" data-layout-allow-overflow>
+
+      <h1 class="h hide" id="s6-h" style="left:200px;top:120px;font-size:76px;width:1520px">This summer: Q2</h1>
+      <div class="doc hide" id="s6-q2" style="left:200px;top:290px;width:1180px"><div class="src">Salesforce 8-K Ex. 99.1 <span>· Aug 26, 2026</span></div><p>Revenue of <mark class="hl" id="s6-a1">$11.3 billion, up 11% Y/Y</mark> and in CC, including $456 million Informatica contribution</p><p><mark class="hl" id="s6-a2">Agentforce ARR exceeded $1.5 billion</mark>, up over 240% Y/Y. <mark class="hl" id="s6-a3">Effective Q2 FY27, Agentforce ARR includes our AI offerings, Slackbot and Headless 360</mark></p><p>Initiates third quarter FY27 revenue guidance of <mark class="hl" id="s6-a4">$11.42 billion to $11.5 billion</mark>…</p></div>
+      <svg class="sm" id="s6-host-svg" viewBox="0 0 240 380" style="left:1460px;top:440px;width:216.0px;height:342.0px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="360" rx="62" ry="11" fill="#000" opacity="0.45"/><g><g id="s6-host">
+    <g id="s6-host-lA"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s6-host-kA"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="s6-host-lB"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s6-host-kB"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="s6-host-torso">
+      <path d="M120 96 V228" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g id="s6-host-aA"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s6-host-eA"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g id="s6-host-aB"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s6-host-eB"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="s6-host-p-bill" opacity="0"><rect x="84" y="226" width="72" height="38" rx="5" fill="#4cc38a"/><text x="120" y="252" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111214">$1B</text></g><g id="s6-host-p-laptop" opacity="0"><rect x="88" y="218" width="64" height="40" rx="4" fill="#111214" stroke="#ece8df" stroke-width="4"/><path d="M80 262 H160" stroke="#ece8df" stroke-width="5" stroke-linecap="round"/></g><g id="s6-host-p-gpu" opacity="0"><rect x="78" y="222" width="84" height="40" rx="5" fill="#111214" stroke="#ece8df" stroke-width="4"/><circle cx="101" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/><circle cx="139" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/></g></g></g>
+      <g id="s6-host-tie"><path d="M113 98 H127 L123 109 H117 Z" fill="#ef4444"/><path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#ef4444"/></g>
+      <g id="s6-host-head"><circle cx="120" cy="52" r="44" fill="#111214" stroke="#f4f4f5" stroke-width="9.5"/><g transform="translate(120 52) scale(1.294) translate(-120 -62)"><g id="s6-host-f-neutral" opacity="1"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M108 80 H132" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="s6-host-f-confident" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M104 76 Q120 92 136 76" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M125 45 L141 42" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="s6-host-f-confused" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M126 42 L141 37" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M100 47 L114 48" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M106 81 Q113 75 120 81 T134 81" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="s6-host-f-sweating" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M99 50 L114 44" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M126 44 L141 50" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M105 84 Q112 77 120 84 T135 84" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><g id="s6-host-drops"><path id="s6-host-d1" d="M156 36 q-6 10 0 14 q6 -4 0 -14z" fill="#f4f4f5" opacity="0.75"/><path id="s6-host-d2" d="M86 50 q-5 8 0 11 q5 -3 0 -11z" fill="#f4f4f5" opacity="0.6"/></g></g><g id="s6-host-f-shocked" opacity="0"><circle cx="106" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="134" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="106" cy="57" r="2.5" fill="#f4f4f5"/><circle cx="134" cy="57" r="2.5" fill="#f4f4f5"/><ellipse cx="120" cy="84" rx="8" ry="11" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M97 40 L113 36" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M127 36 L143 40" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g></g>
+    </g>
+  </g></g>
+</svg>
+      <div class="cap" id="s6-say" style="left:1400px;top:300px;width:400px;font-size:40px"><span class="w hide">Bigger</span> <span class="w hide green">definition,</span> <span class="w hide">bigger</span> <span class="w hide green">number.</span></div>
+      <div class="tag hide" id="s6-src" style="left:200px;top:1000px;width:1520px;font-size:28px">Source: Salesforce 8-K Exhibit 99.1, Aug 26, 2026 (Q2 FY27 results)</div>
+
+      <h1 class="h hide" id="s6-h2" style="left:2120px;top:120px;font-size:76px;width:1520px">December 2: Q3 revenue</h1>
+      <div class="lbl hide" id="s6-bl" style="left:2120px;top:330px">Revenue, quarter ended Oct 31, 2026</div>
+      <div class="bar" id="s6-rb" style="left:2120px;top:380px;width:1257px;background:#4cc38a">
+        <div class="seg" style="left:1206px;width:51px;background:#8fd9b3;padding-left:0"></div></div>
+      <div class="val hide" id="s6-rv" style="left:2140px;top:408px;color:#111214">$11.6B</div>
+      <div class="dash hide" id="s6-g1" style="left:3366px;top:350px;height:180px"></div>
+      <div class="tag hide" id="s6-gl" style="left:2946px;top:540px;width:400px;text-align:right">guidance: up to $11.5B</div>
+      <div class="tag hide" id="s6-il" style="left:3286px;top:300px">Informatica $470M</div>
+      <div class="doc hide" id="s6-q3a" style="left:2120px;top:630px;width:1300px"><div class="src">Salesforce 8-K Ex. 99.1 <span>· Dec 2, 2026</span></div><p>Revenue of <mark class="hl" id="s6-b1">$11.6 billion, up 13% Y/Y</mark> and in CC, <mark class="hl" id="s6-b2">including $470 million Informatica contribution</mark></p></div>
+      <div class="tag hide" id="s6-src2" style="left:2120px;top:1000px;width:1520px;font-size:28px">Sources: Salesforce 8-K Ex. 99.1, Dec 2, 2026 (Q3 FY27); Q3 guidance from Aug 26, 2026 release</div>
+
+      <h1 class="h hide" id="s6-h3" style="left:4040px;top:120px;font-size:76px;width:1520px">Where did the AI revenue number go?</h1>
+      <div class="node hide" id="s6-c1" style="left:4040px;top:300px;width:560px;height:170px;flex-direction:column">Agentforce ARR · Q2<span class="green" style="font-size:52px;font-weight:900">&gt; $1.5B</span></div>
+      <div class="node hide" id="s6-c2" style="left:4680px;top:300px;width:560px;height:170px;border-style:dashed;color:#77777b">Agentforce ARR · Q3</div>
+      <div class="stamp hide" id="s6-stamp" style="left:4750px;top:420px">NOT REPORTED</div>
+      <div class="tag hide" id="s6-ourl" style="left:4680px;top:520px">our label: no ARR figure in the Dec 2 release</div>
+      <div class="doc hide" id="s6-q3b" style="left:4040px;top:590px;width:1500px"><div class="src">Salesforce 8-K Ex. 99.1 <span>· Dec 2, 2026</span></div><p>15.2 billion Agentic Work Units (“AWUs”) delivered to date across the Salesforce Platform, with <mark class="hl" id="s6-c3">7.2 billion in Q3, which now includes our latest Agents, Fin and Qualified</mark></p></div>
+      <div class="cap hide" id="s6-r1" style="left:5300px;top:330px;width:440px;font-size:36px">Q2 AWUs<br><span id="s6-32">3.2B</span> <span class="tag" style="position:static">Aug 26</span></div>
+      <div class="strike" id="s6-x32" style="left:5300px;top:400px;width:100px;transform:scaleX(0)"></div>
+      <div class="cap hide" id="s6-r2" style="left:5300px;top:440px;font-size:36px"><span class="green">4.0B</span> <span class="tag" style="position:static">Dec 2 recast</span></div>
+      <div class="tag hide" id="s6-src3" style="left:4040px;top:1000px;width:1520px;font-size:28px">Sources: Salesforce 8-K Ex. 99.1, Aug 26, 2026 and Dec 2, 2026</div>
+
+      <h1 class="h hide" id="s6-h4" style="left:5960px;top:120px;font-size:76px;width:1520px">Meanwhile, the seats</h1>
+      <div class="doc hide" id="s6-q3c" style="left:5960px;top:290px;width:1500px"><div class="src">Salesforce 8-K Ex. 99.1 <span>· Dec 2, 2026</span></div><p>Led by the new Max edition, <mark class="hl" id="s6-d1">premium license mix grew nearly 30% Q/Q to approximately 6% of Sales and Service Cloud licenses</mark></p></div>
+      <div class="tag hide" id="s6-xtra" style="left:5960px;top:560px;width:1500px">Also in the release: “cRPO of $33.6 billion, up 14% Y/Y” · “Raises midpoint of full year FY27 revenue guidance by $75M”</div>
+      <div class="ptag hide" id="s6-ts" style="left:6160px;top:760px;border-color:#4cc38a;"><span class="green">SEATS · $</span></div>
+      <div class="ptag hide" id="s6-ta" style="left:6760px;top:760px;border-color:#ece8df;">AI · 7.2B tasks</div>
+      <div class="tag hide" id="s6-src4" style="left:5960px;top:1000px;width:1520px;font-size:28px">Source: Salesforce 8-K Ex. 99.1, Dec 2, 2026 (Q3 FY27)</div>
+
+      <h1 class="h hide" id="s6-h5" style="left:7880px;top:120px;font-size:76px;width:1520px">How to read it</h1>
+      <svg class="hide" id="s6-ds" viewBox="-160 -160 320 230" style="position:absolute;left:7900px;top:330px;width:352px;height:253px;overflow:visible"><path d="M-140 0 A140 140 0 0 1 140 0" fill="none" stroke="#3a3b3f" stroke-width="10" stroke-linecap="round"/><line x1="-122.2" y1="-44.5" x2="-105.2" y2="-38.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-99.6" y1="-83.6" x2="-85.8" y2="-72.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-65.0" y1="-112.6" x2="-56.0" y2="-97.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-22.6" y1="-128.0" x2="-19.4" y2="-110.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="22.6" y1="-128.0" x2="19.4" y2="-110.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="65.0" y1="-112.6" x2="56.0" y2="-97.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="99.6" y1="-83.6" x2="85.8" y2="-72.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="122.2" y1="-44.5" x2="105.2" y2="-38.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line id="s6-ds-n" x1="0" y1="0" x2="0" y2="-118" stroke="#00a1e0" stroke-width="8" stroke-linecap="round"/><circle r="14" fill="#00a1e0"/><text y="58" text-anchor="middle" font-family="Inter" font-size="32" font-weight="800" fill="#ece8df">seat business</text></svg>
+      <svg class="hide" id="s6-dm" viewBox="-160 -160 320 230" style="position:absolute;left:7900px;top:640px;width:352px;height:253px;overflow:visible"><path d="M-140 0 A140 140 0 0 1 140 0" fill="none" stroke="#3a3b3f" stroke-width="10" stroke-linecap="round"/><line x1="-122.2" y1="-44.5" x2="-105.2" y2="-38.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-99.6" y1="-83.6" x2="-85.8" y2="-72.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-65.0" y1="-112.6" x2="-56.0" y2="-97.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="-22.6" y1="-128.0" x2="-19.4" y2="-110.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="22.6" y1="-128.0" x2="19.4" y2="-110.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="65.0" y1="-112.6" x2="56.0" y2="-97.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="99.6" y1="-83.6" x2="85.8" y2="-72.0" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line x1="122.2" y1="-44.5" x2="105.2" y2="-38.3" stroke="#55565b" stroke-width="4" stroke-linecap="round"/><line id="s6-dm-n" x1="0" y1="0" x2="0" y2="-118" stroke="#4cc38a" stroke-width="8" stroke-linecap="round"/><circle r="14" fill="#4cc38a"/><text y="58" text-anchor="middle" font-family="Inter" font-size="32" font-weight="800" fill="#ece8df">AI meter</text></svg>
+      <svg class="hide" id="s6-pr" viewBox="0 0 300 220" style="position:absolute;left:8340px;top:430px;width:330px;height:242px"><rect x="20" y="70" width="260" height="120" rx="16" fill="#1a1b1e" stroke="#ece8df" stroke-width="6"/><rect x="70" y="70" width="160" height="14" fill="#111214"/><circle cx="240" cy="160" r="9" fill="#4cc38a"/></svg>
+      <div class="packet hide" id="s6-rc" style="left:0;top:0;background:#ece8df;color:#111214;box-shadow:none;font-size:30px;border-radius:2px">receipt · $0.99</div>
+      <div class="tag hide" id="s6-ill" style="left:7900px;top:1000px">Illustrative</div>
+    
+    </div>
+  </div>
+  <script>
+    (function () {
+      const T = {"summer": 1.05, "july": 3.45, "r113": 5.69, "up11": 8.89, "agent": 11.213, "b15": 14.25, "foot": 17.69, "widened": 20.41, "slack": 24.57, "bigger": 25.988, "next": 31.529, "r115": 34.89, "dec": 37.185, "r116": 42.01, "above": 44.17, "m470": 46.25, "info": 48.25, "gone": 52.249, "report": 56.49, "work": 57.972, "b72": 59.913, "grew": 66.405, "fin": 68.25, "b32": 71.69, "four": 72.898, "seat": 74.242, "six": 79.45, "thirty": 82.65, "dollars": 86.01, "tasks": 88.33, "simple": 89.815, "grows": 91.773, "working": 95.295, "doesnt": 96.608, "printer": 101.45, "say": [25.988, 26.25, 27.129, 27.45]};
+      const PARALLAX = 0.35;
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a";
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false }, t);
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Camera: one state {x, y, s} drives the world wrapper and the parallax grid together
+function camera(sid, start) {
+  const cam = document.getElementById(sid + "-cam"), grid = document.getElementById(sid + "-grid");
+  const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
+  let prev = { ...c }, first = true;
+  const paint = () => {
+    // the screen centre looks at world point (x + W/2, y + H/2), zoomed by s (W x H = 1920 x 1080 unless SCREEN_W/H set)
+    const HW = (typeof SCREEN_W !== "undefined" ? SCREEN_W : 1920) / 2, HH = (typeof SCREEN_H !== "undefined" ? SCREEN_H : 1080) / 2;
+    cam.style.transform = "translate(" + (HW - (c.x + HW) * c.s).toFixed(2) + "px," + (HH - (c.y + HH) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
+  };
+  paint();
+  return { to(t, q, d, ease) {   // q: {x, y, s}; x/y = world point at the screen's top-left
+    const next = { x: q.x ?? prev.x, y: q.y ?? prev.y, s: q.s ?? prev.s };
+    tl.fromTo(c, { ...prev }, { ...next, duration: d, ease: ease || "power2.inOut", immediateRender: first, onUpdate: paint }, t);
+    prev = next; first = false; return this; } };
+}
+// A money packet (+ trailing dots) moving along any path function f(u) -> [x, y], u in [0, 1]
+function packet(id, f, w, h) {   // w, h: the packet's own size (fixed, never measured per frame)
+  const el = document.getElementById(id), tr = Q("." + id + "-tr");
+  return val(0, (u) => {
+    const [x, y] = f(u); el.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px)";
+    tr.forEach((d, i) => { const [tx, ty] = f(Math.max(0, u - (i + 1) * 0.012)); d.style.transform = "translate(" + (tx - 7).toFixed(1) + "px," + (ty - 7).toFixed(1) + "px)"; d.style.opacity = (0.55 - i * 0.12).toFixed(2); });
+  });
+}
+
+
+function rig(p) {
+  const J = { aA: ["#" + p + "-aA", "120 122"], aB: ["#" + p + "-aB", "120 122"],
+              eA: ["#" + p + "-eA", "120 178"], eB: ["#" + p + "-eB", "120 178"],
+              lA: ["#" + p + "-lA", "120 228"], lB: ["#" + p + "-lB", "120 228"],
+              kA: ["#" + p + "-kA", "120 292"], kB: ["#" + p + "-kB", "120 292"],
+              lean: ["#" + p, "120 356"] };
+  const prev = { aA: 8, aB: -8, eA: 0, eB: 0, lA: 9, lB: -9, kA: 0, kB: 0, lean: 0, x: 0, y: 0 };
+  const first = {};
+  const rot = (k, v, t, d, e) => {
+    const [sel, o] = J[k];
+    tl.fromTo(sel, { rotation: prev[k], svgOrigin: o }, { rotation: v, svgOrigin: o, duration: d, ease: e,
+      immediateRender: !first[k] }, t);
+    first[k] = true; prev[k] = v;
+  };
+  // Rest pose at time 0
+  Object.keys(J).forEach((k) => rot(k, prev[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      if (q.aA) { rot("aA", q.aA[0], t, d, e); rot("eA", q.aA[1], t, d, e); }
+      if (q.aB) { rot("aB", q.aB[0], t, d, e); rot("eB", q.aB[1], t, d, e); }
+      if (q.lA) { rot("lA", q.lA[0], t, d, e); rot("kA", q.lA[1], t, d, e); }
+      if (q.lB) { rot("lB", q.lB[0], t, d, e); rot("kB", q.lB[1], t, d, e); }
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      ["x", "y"].forEach((k) => {   // x and y tween separately, so a walk's travel and its bob can overlap
+        if (q[k] === undefined) return;
+        tl.fromTo("#" + p + "-svg", { [k]: prev[k] }, { [k]: q[k], duration: d, ease: e,
+          immediateRender: !first[k] }, t);
+        first[k] = true; prev[k] = q[k];
+      });
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {   // drops slide down and fade, repeating, only between t0 and t1
+      for (let t = t0; t < t1 - 0.5; t += 0.7) {
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 0.75 }, { y: 34, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+        tl.fromTo("#" + p + "-d2", { y: 0, opacity: 0.6 }, { y: 26, opacity: 0, duration: 0.55, ease: "power1.in", immediateRender: false }, t + 0.3);
+      }
+      return api;
+    },
+    shake(t, d, deg) {  // tremble: small alternating lean, ends where it started
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+    prop(t, name) {   // swap what the right hand holds (null = empty hand)
+      if (api._prop === name) return api;
+      if (api._prop) tl.fromTo("#" + p + "-p-" + api._prop, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none", immediateRender: false }, t);
+      if (name) tl.fromTo("#" + p + "-p-" + name, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, t);
+      api._prop = name; return api;
+    },
+  };
+  return api;
+}
+
+const EDGE = "#3a3b3f", NOGLOW = "0 0 0 0 rgba(0,0,0,0)";
+const GLOWS = { [INK]: "0 0 28px 2px rgba(236,232,223,0.22)", [RED]: "0 0 28px 2px rgba(229,72,77,0.32)", [GREEN]: "0 0 28px 2px rgba(76,195,138,0.32)" };
+const hl = (sel, t, d) => tl.fromTo(sel, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: d || 0.7, ease: "power2.inOut" }, t);
+const glow = (sel, t, c) => tl.fromTo(sel, { borderColor: EDGE, boxShadow: NOGLOW }, { borderColor: c, boxShadow: GLOWS[c], duration: 0.2, ease: "none", immediateRender: false }, t);
+const unglow = (sel, t, c) => tl.fromTo(sel, { borderColor: c, boxShadow: GLOWS[c] }, { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.4, ease: "power2.inOut", immediateRender: false }, t);
+const tint = (sel, t, a, b, d) => tl.fromTo(sel, { color: a }, { color: b, duration: d || 0.3, immediateRender: false }, t);
+// Horizontal bar of full width W revealed to w px; a value label rides the edge
+function grow(barSel, W, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (w) => { b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); } });
+}
+// Vertical bar (bottom anchored, full height H) revealed to h px; label rides the top
+function growUp(barSel, H, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (h) => { b.style.clipPath = "inset(" + Math.max(0, H - h).toFixed(1) + "px 0 0 0 round 12px)";
+    if (l) { l.style.transform = "translateY(" + (-h).toFixed(1) + "px)"; if (fmt) l.textContent = fmt(h * perPx); } });
+}
+const counter = (el, fmt) => { const e = document.querySelector(el); return val(0, (v) => e.textContent = fmt(v)); };
+// A packet riding an SVG path (world coordinates), with trailing dots
+function pathPacket(pid, pathSel, w, h) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength();
+  return packet(pid, (u) => { const q = p.getPointAtLength(Math.max(0, Math.min(1, u)) * L); return [q.x, q.y]; }, w, h);
+}
+// Draw a flow path on; it (and its arrowheads) stay invisible until it starts drawing
+const draw = (sel, t, d) => {
+  tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+  tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.8, ease: "power2.inOut" }, t);
+};
+
+// hanging price tag: swings in on its hook, then settles
+const swing = (sel, t) => { inn(sel, t); tl.fromTo(sel, { rotation: -16 }, { rotation: 0, duration: 1.4, ease: "elastic.out(1, 0.35)", immediateRender: false }, t); };
+// gentle idle sway (micro-motion) for tags already on screen
+const sway = (sel, t0, t1) => { for (let t = t0; t < t1 - 1.2; t += 2.4) tl.fromTo(sel, { rotation: 0 }, { rotation: 2.5, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 1, immediateRender: false }, t); };
+const strike = (sel, t) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power3.out" }, t);
+const turn = (sel, t, a, b, d, ox, oy) => tl.fromTo(sel, { rotation: a, svgOrigin: ox + " " + oy }, { rotation: b, svgOrigin: ox + " " + oy, duration: d || 0.8, ease: "power2.inOut", immediateRender: false }, t);
+const drop = (sel, t, dy) => tl.fromTo(sel, { y: 0, opacity: 1 }, { y: dy || 80, opacity: 0, duration: 0.45, ease: "power2.in", immediateRender: false }, t);
+const pop = (sel, t) => { inn(sel, t); tl.fromTo(sel, { scale: 0.6 }, { scale: 1, duration: 0.45, ease: "back.out(2.5)", immediateRender: false }, t); };
+const cam = camera("s6", { x: -380, y: 0, s: 1 });
+cam.to(0, { x: 0 }, 0.55, "power3.out");
+cam.to(0.550, { s: 1.03 }, 36.335, "sine.inOut");
+cam.to(36.885, { x: 1920, s: 1 }, 1.0, "power2.inOut");
+cam.to(37.885, { s: 1.03 }, 14.064, "sine.inOut");
+cam.to(51.949, { x: 3840, s: 1 }, 1.0, "power2.inOut");
+cam.to(52.949, { s: 1.03 }, 20.993, "sine.inOut");
+cam.to(73.942, { x: 5760, s: 1 }, 1.0, "power2.inOut");
+cam.to(74.942, { s: 1.03 }, 14.273, "sine.inOut");
+cam.to(89.215, { x: 7680, s: 1 }, 1.0, "power2.inOut");
+cam.to(90.215, { s: 1.03 }, 12.625, "sine.inOut");
+cam.to(102.840, { x: 8100, s: 1.03 }, 0.5, "power2.in");
+
+            inn("#s6-h", T.summer); inn(["#s6-q2", "#s6-src"], T.july, 0.1);
+      hl("#s6-a1", T.r113, 1.0); hl("#s6-a2", T.b15, 0.9); hl("#s6-a3", T.widened, 1.6); hl("#s6-a4", T.r115, 0.9);
+      const Hh = rig("s6-host"); Hh.face(T.foot, "confused").pose(T.foot, { aB: [-150, -40] }, 0.4)
+        .face(T.bigger, "confident").pose(T.bigger, { aB: [-20, 8] }, 0.4);
+      say("#s6-say .w", T.say);
+      // Q3 revenue
+      inn(["#s6-h2", "#s6-bl", "#s6-src2"], T.dec + 0.2, 0.1);
+      inn(["#s6-g1", "#s6-gl"], T.dec + 0.4);
+      grow("#s6-rb", 1257).to(T.r116, 1257, 1.1, "expo.out"); inn("#s6-rv", T.r116 + 0.2);
+      glow("#s6-rb", T.above, GREEN);
+      inn("#s6-il", T.m470); inn("#s6-q3a", T.m470 - 0.3); hl("#s6-b1", T.r116 + 0.3, 0.8); hl("#s6-b2", T.info, 1.0);
+      // ARR gone
+      inn(["#s6-h3", "#s6-c1", "#s6-c2", "#s6-src3"], T.gone + 0.3, 0.1);
+      pop("#s6-stamp", T.report + 0.3); inn("#s6-ourl", T.report + 0.5);
+      inn("#s6-q3b", T.work); hl("#s6-c3", T.b72, 1.4);
+      inn("#s6-r1", T.b32 - 0.3); strike("#s6-x32", T.four); inn("#s6-r2", T.four + 0.1);
+      // seats
+      inn(["#s6-h4", "#s6-q3c", "#s6-src4"], T.seat + 0.3, 0.1); hl("#s6-d1", T.six, 1.4); inn("#s6-xtra", T.thirty);
+      swing("#s6-ts", T.dollars); swing("#s6-ta", T.tasks);
+      // read it
+      inn(["#s6-h5", "#s6-ds", "#s6-dm", "#s6-ill"], T.simple, 0.1);
+      turn("#s6-dm-n", T.grows, -40, 55, 1.4, 0, 0); turn("#s6-ds-n", T.grows, 20, -10, 1.4, 0, 0);
+      turn("#s6-dm-n", T.doesnt, 55, -50, 1.0, 0, 0);
+      inn("#s6-pr", T.doesnt + 0.5);
+      const R = packet("s6-rc", (u) => [8505, 505 - u * 130], 250, 52);
+      inn("#s6-rc", T.printer); R.to(T.printer, 1, 0.9, "power1.out");
+    
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s6"] = tl;
+    })();
+  </script>
+</template>

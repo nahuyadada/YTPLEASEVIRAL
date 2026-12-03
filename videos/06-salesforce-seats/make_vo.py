@@ -28,8 +28,21 @@ def beats_from_script(path="SCRIPT.md"):
     return beats
 
 
+def cached(b):
+    """One Cartesia call per beat, cached by text, so a failed run never pays for finished beats twice."""
+    import hashlib
+    d = os.path.join("assets", "vo_cache"); os.makedirs(d, exist_ok=True)
+    k = hashlib.sha1(f"{NARRATOR_VOICE_ID}|{SPEED}|{b['text']}".encode()).hexdigest()[:12]
+    pa, pj = os.path.join(d, f"b{b['beat']}-{k}.pcm"), os.path.join(d, f"b{b['beat']}-{k}.json")
+    if os.path.exists(pa) and os.path.exists(pj):
+        return open(pa, "rb").read(), json.load(open(pj))
+    audio, ws = synthesize(b["text"], speed=SPEED)
+    open(pa, "wb").write(audio); json.dump(ws, open(pj, "w"))
+    return audio, ws
+
+
 def main():
-    if "\u27e6" in open("SCRIPT.md").read().split("\n## Sources")[0]:
+    if any("\u27e6" in b["text"] for b in beats_from_script()):
         sys.exit("SCRIPT.md still has \u27e6DEC 2-...\u27e7 placeholders. Fill or delete them before generating voiceover.")
     beats = beats_from_script()
     os.makedirs("assets", exist_ok=True)
@@ -42,7 +55,7 @@ def main():
 
     silence(LEAD)
     for i, b in enumerate(beats):
-        audio, ws = synthesize(b["text"], speed=SPEED)
+        audio, ws = cached(b)
         start = t
         for w in ws:
             words.append({"beat": b["beat"], "word": w["word"], "start": round(start + w["start"], 3),
