@@ -1,4 +1,4 @@
-# Stack Economics — Video #3 script (v1 APPROVED 2026-12-01, Beat 6 pending Dec 2 numbers · 1,321 spoken words + ~70–90 from the Dec 2 slots ≈ 1,400)
+# Stack Economics — Video #3 script (v1 APPROVED 2026-12-01, Beat 6 filled from Dec 2 release, awaiting approval · 1,321 spoken words + ~70–90 from the Dec 2 slots ≈ 1,400)
 
 **Title:** Salesforce Has a Strange Problem: Its Customers Need Fewer Humans
 **Narrator:** Cartesia "Daniel" (`47c38ca4-…`), speed 0.93 · **Target:** 8:30–9:30
@@ -180,10 +180,13 @@ Starting that quarter, Salesforce widened what counts as Agentforce, to include 
 Bigger definition, bigger number. It's disclosed, and it's allowed. It's just worth knowing.
 For the next quarter, Salesforce told investors to expect up to eleven and a half billion dollars.
 Now, December second.
-⟦DEC 2-a: Q3 revenue vs. the $11.42–11.5B guidance. One sentence, e.g. "In the quarter that ended in October, revenue came in at ___ billion dollars, [above / right at / below] that forecast."⟧
-⟦DEC 2-b: Agentforce ARR, and whether the definition changed again. One sentence.⟧
-⟦DEC 2-d / 2-e: Fin's first contribution, or anything Salesforce said about seats, users, Flex Credits or pricing. One or two sentences, only if explicitly in the release or 10-Q; otherwise delete.⟧
-⟦PUNCHLINE: the single Dec 2 number that best shows seats vs. meters, said once. One sentence.⟧
+In the quarter that ended in October, revenue came in at eleven point six billion dollars, above that forecast.
+About four hundred and seventy million of that came from Informatica, a data company Salesforce bought last year.
+And that Agentforce revenue number from the summer? This time, the earnings release doesn't report it at all.
+Instead, it counts work. Seven point two billion "agentic work units" in the quarter: tasks done by AI.
+And once again, the definition grew. The count now includes Fin, and last quarter's figure was restated, from three point two billion up to four.
+Meanwhile, the seat side got a headline of its own. The priciest per-user editions now make up about six percent of Sales and Service Cloud licenses, up nearly thirty percent in a single quarter.
+So the seats are still counted in dollars. The AI meter is now counted in tasks.
 Here's the simple way to read all of this.
 If the AI meter grows faster than the seat business slows, the bet is working.
 If it doesn't, Salesforce just paid three point six billion dollars for a very nice receipt printer.
@@ -193,13 +196,21 @@ If it doesn't, Salesforce just paid three point six billion dollars for a very n
 >   spoken: "Revenue $11.3B, +11% Y/Y" · "Agentforce ARR > $1.5B" · Q3 guidance
 >   "$11.42–$11.5B". Highlighter (yellow) on the footnote "Effective Q2 FY27, Agentforce
 >   ARR includes our AI offerings, Slackbot and Headless 360".
-> - Second card slides in: **Salesforce 8-K Ex. 99.1 · Dec 2, 2026** [DEC 2 source], rows:
->   - DEC 2-a: Q3 revenue (green or red vs. a dashed guidance line)
->   - DEC 2-b: Agentforce ARR
->   - DEC 2-c: cRPO growth (on screen only, not narrated)
->   - DEC 2-d: Fin contribution / acquisition line (if disclosed)
->   - DEC 2-e: seats / pricing / Flex Credits statement (if any)
->   - DEC 2-f: full-year guidance change (on screen only)
+> - Second card slides in: **Salesforce 8-K Ex. 99.1 · Dec 2, 2026** [S11], rows reveal as spoken:
+>   - "Revenue of $11.6 billion, up 13% Y/Y and in CC, including $470 million Informatica
+>     contribution" (green bar crosses the dashed $11.42–11.5B guidance line)
+>   - Agentforce ARR row: an empty grey slot stamped **NOT REPORTED** (our label; the Q2 card's
+>     ">$1.5B" row slides across to sit beside it)
+>   - "7.2 billion in Q3, which now includes our latest Agents, Fin and Qualified" (yellow
+>     highlighter on "now includes … Fin")
+>   - Recast: Q2 AWUs **3.2B → 4.0B** (3.2B from the Aug 26 release [S10], 4.0B from the
+>     Dec 2 recast [S11]); the 3.2 gets a red strike-through
+>   - "premium license mix grew nearly 30% Q/Q to approximately 6% of Sales and Service Cloud
+>     licenses" (highlighter on "approximately 6%")
+>   - On screen only, small: "cRPO of $33.6 billion, up 14% Y/Y" · "Raises midpoint of full year
+>     FY27 revenue guidance by $75M" (DEC 2-c, DEC 2-f)
+> - Punchline: two price tags on hooks. Left "SEATS · $" (green), right "AI · 7.2B tasks"
+>   (ink, no $). Hold 0.4 s after "tasks".
 > - The two meter dials from beat 5 return and move to match the punchline number.
 > - "very nice receipt printer": a receipt printer icon spits out one "$0.99" receipt. Hold 0.4 s.
 
@@ -273,7 +284,7 @@ If you want to know who's really paying for all this AI, our video on the AI mon
 | S8 | "Salesforce will acquire Fin for approximately $3.6 billion" | Salesforce press release, June 15, 2026 |
 | S9 | Completed Sept 10, 2026; "more than 30,000 companies"; "average resolution rate of 76%" | Salesforce press release, Sept 10, 2026 |
 | S10 | Q2 FY27 revenue $11.3B, +11% Y/Y; Agentforce ARR > $1.5B + definition footnote; Q3 guidance $11.42–11.5B | Salesforce 8-K Ex. 99.1, Aug 26, 2026 (SEC EDGAR) |
-| DEC 2 | Q3 FY27 results | Salesforce 8-K Ex. 99.1 + 10-Q, Dec 2, 2026 (to pull) |
+| S11 | Q3 FY27: revenue $11.6B incl. $470M Informatica; no Agentforce ARR line; 7.2B AWUs incl. Fin and Qualified; Q2 AWUs recast to 4.0B; premium license mix ~6%, up ~30% Q/Q; cRPO $33.6B +14%; FY27 guidance midpoint +$75M | Salesforce 8-K Ex. 99.1, Dec 2, 2026: https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm (10-Q not yet filed as of Dec 3) |
 | community | "Is SaaS dead because of AI?" | r/SaaS post, Nov 24, 2026 (attributed as discussion, not fact) |
 
 Full URLs for S8–S10 are in `OUTLINE.md`.
@@ -296,3 +307,8 @@ Full URLs for S8–S10 are in `OUTLINE.md`.
 - The Agentforce definition change is described neutrally ("disclosed, and allowed").
 - Nov 17 share drop, Simon-Kucher stat and HubSpot "72 hours": not used (unverified).
 - Braze: cut per approval.
+- "doesn't report it at all": checked 2026-12-03, the Dec 2 Ex. 99.1 has no ARR figure anywhere (Q2's had
+  "Agentforce ARR exceeded $1.5 billion"). Scoped to "the earnings release"; the 10-Q is not out yet.
+- "the definition grew": the Q3 AWU definition adds "AI-powered features" and acquisitions' activity; Q2 was
+  3.2B in the Aug 26 release and 4.0B in the Dec 2 recast.
+- "a data company Salesforce bought last year": Informatica; its contribution is stated in S11.
