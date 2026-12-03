@@ -1,0 +1,367 @@
+<template>
+  <style>
+#root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #ece8df; overflow: hidden; }
+.grid { position: absolute; left: -400px; top: -300px; width: 8000px; height: 1700px;
+        background-image: radial-gradient(circle, rgba(236, 232, 223, 0.08) 1.4px, transparent 1.6px);
+        background-size: 40px 40px; }
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.card { position: absolute; background: #17181b; border: 2px solid #2a2b2e; border-radius: 16px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35); }
+.persp { position: absolute; perspective: 1400px; }
+.h { position: absolute; font-size: 76px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
+.lbl { position: absolute; font-size: 32px; color: #77777b; white-space: nowrap; }
+.lbl b { color: #ece8df; }
+.tag { position: absolute; font-size: 28px; color: #77777b; }
+.red { color: #e5484d; } .green { color: #4cc38a; }
+.packet { position: absolute; left: 0; top: 0; padding: 8px 14px; border-radius: 8px; background: #4cc38a;
+          color: #111214; font-weight: 900; font-size: 30px; white-space: nowrap;
+          box-shadow: 0 0 26px 4px rgba(76, 195, 138, 0.45); }
+.trail { position: absolute; left: 0; top: 0; width: 14px; height: 14px; border-radius: 50%; background: #4cc38a; }
+.hide { opacity: 0; }
+
+.doc { position: absolute; background: #ece8df; color: #111214; border-radius: 10px; padding: 30px 38px 34px;
+       box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.35); font-size: 32px; line-height: 1.45; }
+.doc .src { font-size: 28px; color: #5c5c60; font-weight: 700; margin-bottom: 14px; letter-spacing: 0.01em; }
+.doc .src span { font-weight: 400; }
+.doc p { margin: 0 0 10px; }
+.hl { background-image: linear-gradient(rgba(250, 204, 21, 0.62), rgba(250, 204, 21, 0.62)); background-repeat: no-repeat;
+      background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; color: inherit; }
+.hl.r { background-image: linear-gradient(rgba(229, 72, 77, 0.45), rgba(229, 72, 77, 0.45)); }
+.badge { position: absolute; height: 64px; padding: 0 26px; border-radius: 32px; background: #1a1b1e; border: 3px solid #3a3b3f;
+         display: flex; align-items: center; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.badge i { width: 14px; height: 14px; border-radius: 50%; margin-right: 12px; display: inline-block; }
+.big { position: absolute; font-size: 170px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.val { position: absolute; font-size: 52px; font-weight: 900; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { position: absolute; height: 110px; border-radius: 14px; clip-path: inset(0 100% 0 0 round 14px); }
+.seg { position: absolute; top: 0; height: 110px; display: flex; align-items: center; padding-left: 22px; font-size: 30px;
+       font-weight: 700; color: #111214; white-space: nowrap; overflow: hidden; }
+.dash { position: absolute; width: 0; border-left: 3px dashed rgba(236, 232, 223, 0.45); }
+.node { position: absolute; display: flex; align-items: center; justify-content: center; background: #1a1b1e;
+        border: 3px solid #3a3b3f; border-radius: 10px; font-size: 32px; font-weight: 700; text-align: center; }
+.cap { position: absolute; font-size: 44px; font-weight: 800; line-height: 1.2; }
+.w { display: inline-block; }
+
+.sm { position: absolute; overflow: visible; }
+.sm-label { position: absolute; text-align: center; font-size: 32px; font-weight: 700; color: #ece8df; }
+
+.grid { width: 3000px; height: 6000px; }
+.cam { width: 1080px; height: 3840px; }
+.title { position: absolute; font-size: 88px; font-weight: 900; letter-spacing: -0.03em; line-height: 1; white-space: nowrap; }
+.caps { position: absolute; left: 120px; top: 1070px; width: 768px; text-align: center; z-index: 6; }
+.cc { position: absolute; left: 0; top: 0; width: 768px; font-size: 66px; font-weight: 900; line-height: 1.08;
+       letter-spacing: -0.01em; text-transform: uppercase; color: #fff; -webkit-text-stroke: 10px #111214; paint-order: stroke fill; }
+.cc .w { margin: 0 8px; }
+.endc { position: absolute; inset: 0; z-index: 8; background: rgba(17,18,20,0.93); }
+.chip { position: absolute; padding: 10px 22px; border-radius: 30px; border: 3px solid #3a3b3f; background: #1a1b1e;
+        font-size: 32px; font-weight: 800; white-space: nowrap; }
+</style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="grid" id="s1-grid" data-layout-ignore></div>
+    <div class="cam" id="s1-cam" data-layout-allow-overflow>
+
+      <div id="stA">
+      <div class="title" id="ttl" style="left:120px;top:332px">THE <span class="green">$100B</span> LOOP</div>
+      <div class="tag" id="src1" style="left:120px;top:426px;font-size:28px">Source: NVIDIA Newsroom, Sept 22, 2025</div>
+      <svg class="sm" id="nv-svg" viewBox="0 0 240 380" style="left:130px;top:520px;width:192.0px;height:304.0px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="360" rx="62" ry="11" fill="#000" opacity="0.45"/><g><g id="nv">
+    <g id="nv-lA"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="nv-kA"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="nv-lB"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="nv-kB"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="nv-torso">
+      <path d="M120 96 V228" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g id="nv-aA"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="nv-eA"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g id="nv-aB"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="nv-eB"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="nv-p-bill" opacity="0"><rect x="84" y="226" width="72" height="38" rx="5" fill="#4cc38a"/><text x="120" y="252" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111214">$1B</text></g><g id="nv-p-laptop" opacity="0"><rect x="88" y="218" width="64" height="40" rx="4" fill="#111214" stroke="#ece8df" stroke-width="4"/><path d="M80 262 H160" stroke="#ece8df" stroke-width="5" stroke-linecap="round"/></g><g id="nv-p-gpu" opacity="0"><rect x="78" y="222" width="84" height="40" rx="5" fill="#111214" stroke="#ece8df" stroke-width="4"/><circle cx="101" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/><circle cx="139" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/></g></g></g>
+      <g id="nv-tie"><path d="M113 98 H127 L123 109 H117 Z" fill="#76b900"/><path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#76b900"/></g>
+      <g id="nv-head"><circle cx="120" cy="52" r="44" fill="#111214" stroke="#f4f4f5" stroke-width="9.5"/><g transform="translate(120 52) scale(1.294) translate(-120 -62)"><g id="nv-f-neutral" opacity="1"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M108 80 H132" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="nv-f-confident" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M104 76 Q120 92 136 76" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M125 45 L141 42" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="nv-f-confused" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M126 42 L141 37" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M100 47 L114 48" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M106 81 Q113 75 120 81 T134 81" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="nv-f-sweating" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M99 50 L114 44" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M126 44 L141 50" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M105 84 Q112 77 120 84 T135 84" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><g id="nv-drops"><path id="nv-d1" d="M156 36 q-6 10 0 14 q6 -4 0 -14z" fill="#f4f4f5" opacity="0.75"/><path id="nv-d2" d="M86 50 q-5 8 0 11 q5 -3 0 -11z" fill="#f4f4f5" opacity="0.6"/></g></g><g id="nv-f-shocked" opacity="0"><circle cx="106" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="134" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="106" cy="57" r="2.5" fill="#f4f4f5"/><circle cx="134" cy="57" r="2.5" fill="#f4f4f5"/><ellipse cx="120" cy="84" rx="8" ry="11" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M97 40 L113 36" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M127 36 L143 40" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g></g>
+    </g>
+  </g></g>
+</svg><div class="sm-label" id="nv-label" style="left:130px;top:830.0px;width:192.0px">Nvidia</div>
+      <svg class="sm" id="oa-svg" viewBox="0 0 240 380" style="left:690px;top:520px;width:192.0px;height:304.0px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="360" rx="62" ry="11" fill="#000" opacity="0.45"/><g><g id="oa">
+    <g id="oa-lA"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="oa-kA"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="oa-lB"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="oa-kB"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="oa-torso">
+      <path d="M120 96 V228" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g id="oa-aA"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="oa-eA"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g id="oa-aB"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="oa-eB"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="oa-p-bill" opacity="0"><rect x="84" y="226" width="72" height="38" rx="5" fill="#4cc38a"/><text x="120" y="252" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111214">$1B</text></g><g id="oa-p-laptop" opacity="0"><rect x="88" y="218" width="64" height="40" rx="4" fill="#111214" stroke="#ece8df" stroke-width="4"/><path d="M80 262 H160" stroke="#ece8df" stroke-width="5" stroke-linecap="round"/></g><g id="oa-p-gpu" opacity="0"><rect x="78" y="222" width="84" height="40" rx="5" fill="#111214" stroke="#ece8df" stroke-width="4"/><circle cx="101" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/><circle cx="139" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/></g></g></g>
+      <g id="oa-tie"><path d="M113 98 H127 L123 109 H117 Z" fill="#f4f4f5"/><path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#f4f4f5"/></g>
+      <g id="oa-head"><circle cx="120" cy="52" r="44" fill="#111214" stroke="#f4f4f5" stroke-width="9.5"/><g transform="translate(120 52) scale(1.294) translate(-120 -62)"><g id="oa-f-neutral" opacity="1"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M108 80 H132" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="oa-f-confident" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M104 76 Q120 92 136 76" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M125 45 L141 42" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="oa-f-confused" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M126 42 L141 37" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M100 47 L114 48" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M106 81 Q113 75 120 81 T134 81" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="oa-f-sweating" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M99 50 L114 44" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M126 44 L141 50" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M105 84 Q112 77 120 84 T135 84" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><g id="oa-drops"><path id="oa-d1" d="M156 36 q-6 10 0 14 q6 -4 0 -14z" fill="#f4f4f5" opacity="0.75"/><path id="oa-d2" d="M86 50 q-5 8 0 11 q5 -3 0 -11z" fill="#f4f4f5" opacity="0.6"/></g></g><g id="oa-f-shocked" opacity="0"><circle cx="106" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="134" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="106" cy="57" r="2.5" fill="#f4f4f5"/><circle cx="134" cy="57" r="2.5" fill="#f4f4f5"/><ellipse cx="120" cy="84" rx="8" ry="11" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M97 40 L113 36" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M127 36 L143 40" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g></g>
+    </g>
+  </g></g>
+</svg><div class="sm-label" id="oa-label" style="left:690px;top:830.0px;width:192.0px">OpenAI</div>
+      <svg class="flows" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible" data-layout-allow-overflow><defs><marker id="lp-ah-4cc38a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4cc38a"/></marker><marker id="lp-ah-77777b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#77777b"/></marker></defs><path id="lt" d="M250 630 Q375 506 505 506 Q635 506 760 630" fill="none" stroke="#4cc38a" stroke-width="4" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" marker-mid="url(#lp-ah-4cc38a)" marker-end="url(#lp-ah-4cc38a)"/><path id="lb" d="M760 900 Q635 1020 505 1020 Q375 1020 250 900" fill="none" stroke="#77777b" stroke-width="4" stroke-linecap="butt" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" marker-mid="url(#lp-ah-77777b)" marker-end="url(#lp-ah-77777b)"/></svg>
+      <div class="packet" id="bill" style="font-size:40px;padding:10px 18px">$100B</div><div class="trail bill-tr"></div><div class="trail bill-tr"></div><div class="trail bill-tr"></div><div class="trail bill-tr"></div>
+      <div class="packet hide" id="gpu" style="background:#ece8df;box-shadow:none;font-size:28px">Nvidia chips</div><div class="trail gpu-tr" style="background:#ece8df"></div><div class="trail gpu-tr" style="background:#ece8df"></div><div class="trail gpu-tr" style="background:#ece8df"></div>
+      <svg class="sm" id="host-svg" viewBox="0 0 240 380" style="left:445px;top:600px;width:120.0px;height:190.0px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="360" rx="62" ry="11" fill="#000" opacity="0.45"/><g><g id="host">
+    <g id="host-lA"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host-kA"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="host-lB"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host-kB"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="host-torso">
+      <path d="M120 96 V228" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g id="host-aA"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host-eA"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g id="host-aB"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host-eB"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host-p-bill" opacity="0"><rect x="84" y="226" width="72" height="38" rx="5" fill="#4cc38a"/><text x="120" y="252" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111214">$1B</text></g><g id="host-p-laptop" opacity="0"><rect x="88" y="218" width="64" height="40" rx="4" fill="#111214" stroke="#ece8df" stroke-width="4"/><path d="M80 262 H160" stroke="#ece8df" stroke-width="5" stroke-linecap="round"/></g><g id="host-p-gpu" opacity="0"><rect x="78" y="222" width="84" height="40" rx="5" fill="#111214" stroke="#ece8df" stroke-width="4"/><circle cx="101" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/><circle cx="139" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/></g></g></g>
+      <g id="host-tie"><path d="M113 98 H127 L123 109 H117 Z" fill="#ef4444"/><path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#ef4444"/></g>
+      <g id="host-head"><circle cx="120" cy="52" r="44" fill="#111214" stroke="#f4f4f5" stroke-width="9.5"/><g transform="translate(120 52) scale(1.294) translate(-120 -62)"><g id="host-f-neutral" opacity="1"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M108 80 H132" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="host-f-confident" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M104 76 Q120 92 136 76" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M125 45 L141 42" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="host-f-confused" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M126 42 L141 37" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M100 47 L114 48" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M106 81 Q113 75 120 81 T134 81" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="host-f-sweating" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M99 50 L114 44" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M126 44 L141 50" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M105 84 Q112 77 120 84 T135 84" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><g id="host-drops"><path id="host-d1" d="M156 36 q-6 10 0 14 q6 -4 0 -14z" fill="#f4f4f5" opacity="0.75"/><path id="host-d2" d="M86 50 q-5 8 0 11 q5 -3 0 -11z" fill="#f4f4f5" opacity="0.6"/></g></g><g id="host-f-shocked" opacity="0"><circle cx="106" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="134" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="106" cy="57" r="2.5" fill="#f4f4f5"/><circle cx="134" cy="57" r="2.5" fill="#f4f4f5"/><ellipse cx="120" cy="84" rx="8" ry="11" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M97 40 L113 36" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M127 36 L143 40" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g></g>
+    </g>
+  </g></g>
+</svg>
+      <div class="chip hide" id="prog" style="left:270px;top:1000px;font-size:28px">paid as each gigawatt is deployed</div>
+      </div>
+      <div id="stB" class="hide">
+      <div class="title" id="h2" style="left:120px;top:2252px;font-size:72px">Q3 2026 capex</div>
+      <div class="tag" style="left:120px;top:2344px;font-size:28px;width:768px">Property &amp; equipment purchases · company filings</div>
+      <div class="badge hide" id="bamz" style="left:120px;top:2390px;border-color:#ff9900"><i style="background:#ff9900"></i>Amazon</div><div class="bar" id="ramz" style="left:120px;top:2458px;width:521px;height:44px;background:#ece8df"></div><div class="val hide" id="vamz" style="left:134px;top:2458px;font-size:40px">$77.3B</div><div class="badge hide" id="balp" style="left:120px;top:2506px;border-color:#4285f4"><i style="background:#4285f4"></i>Alphabet</div><div class="bar" id="ralp" style="left:120px;top:2574px;width:347px;height:44px;background:#ece8df"></div><div class="val hide" id="valp" style="left:134px;top:2574px;font-size:40px">$51.4B</div><div class="badge hide" id="bmsft" style="left:120px;top:2622px;border-color:#2f7de1"><i style="background:#2f7de1"></i>Microsoft</div><div class="bar" id="rmsft" style="left:120px;top:2690px;width:266px;height:44px;background:#ece8df"></div><div class="val hide" id="vmsft" style="left:134px;top:2690px;font-size:40px">$39.4B</div><div class="badge hide" id="bmeta" style="left:120px;top:2738px;border-color:#0866ff"><i style="background:#0866ff"></i>Meta</div><div class="bar" id="rmeta" style="left:120px;top:2806px;width:236px;height:44px;background:#ece8df"></div><div class="val hide" id="vmeta" style="left:134px;top:2806px;font-size:40px">$34.9B</div>
+      <svg class="sm" id="host2-svg" viewBox="0 0 240 380" style="left:720px;top:2600px;width:132.0px;height:209.0px" data-layout-allow-overflow>
+  <ellipse cx="120" cy="360" rx="62" ry="11" fill="#000" opacity="0.45"/><g><g id="host2">
+    <g id="host2-lA"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host2-kA"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="host2-lB"><path d="M120 228 V292" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host2-kB"><path d="M120 292 V356" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+    <g id="host2-torso">
+      <path d="M120 96 V228" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <g id="host2-aA"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host2-eA"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g></g>
+      <g id="host2-aB"><path d="M120 122 V178" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host2-eB"><path d="M120 178 V232" stroke="#f4f4f5" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g id="host2-p-bill" opacity="0"><rect x="84" y="226" width="72" height="38" rx="5" fill="#4cc38a"/><text x="120" y="252" text-anchor="middle" font-family="Inter" font-weight="900" font-size="20" fill="#111214">$1B</text></g><g id="host2-p-laptop" opacity="0"><rect x="88" y="218" width="64" height="40" rx="4" fill="#111214" stroke="#ece8df" stroke-width="4"/><path d="M80 262 H160" stroke="#ece8df" stroke-width="5" stroke-linecap="round"/></g><g id="host2-p-gpu" opacity="0"><rect x="78" y="222" width="84" height="40" rx="5" fill="#111214" stroke="#ece8df" stroke-width="4"/><circle cx="101" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/><circle cx="139" cy="242" r="11" fill="none" stroke="#ece8df" stroke-width="3"/></g></g></g>
+      <g id="host2-tie"><path d="M113 98 H127 L123 109 H117 Z" fill="#ef4444"/><path d="M117 109 H123 L129 150 L120 162 L111 150 Z" fill="#ef4444"/></g>
+      <g id="host2-head"><circle cx="120" cy="52" r="44" fill="#111214" stroke="#f4f4f5" stroke-width="9.5"/><g transform="translate(120 52) scale(1.294) translate(-120 -62)"><g id="host2-f-neutral" opacity="1"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M108 80 H132" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="host2-f-confident" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M104 76 Q120 92 136 76" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M125 45 L141 42" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="host2-f-confused" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M126 42 L141 37" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M100 47 L114 48" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M106 81 Q113 75 120 81 T134 81" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g><g id="host2-f-sweating" opacity="0"><circle cx="107" cy="58" r="4.5" fill="#f4f4f5"/><circle cx="133" cy="58" r="4.5" fill="#f4f4f5"/><path d="M99 50 L114 44" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M126 44 L141 50" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M105 84 Q112 77 120 84 T135 84" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><g id="host2-drops"><path id="host2-d1" d="M156 36 q-6 10 0 14 q6 -4 0 -14z" fill="#f4f4f5" opacity="0.75"/><path id="host2-d2" d="M86 50 q-5 8 0 11 q5 -3 0 -11z" fill="#f4f4f5" opacity="0.6"/></g></g><g id="host2-f-shocked" opacity="0"><circle cx="106" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="134" cy="56" r="8" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="106" cy="57" r="2.5" fill="#f4f4f5"/><circle cx="134" cy="57" r="2.5" fill="#f4f4f5"/><ellipse cx="120" cy="84" rx="8" ry="11" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M97 40 L113 36" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M127 36 L143 40" stroke="#f4f4f5" stroke-width="4.5" stroke-linecap="round" fill="none"/></g></g></g>
+    </g>
+  </g></g>
+</svg>
+      <div class="big red hide" id="tot" style="left:120px;top:2868px;font-size:100px">$0B</div>
+      <div class="cap hide" id="day" style="left:500px;top:2886px;font-size:54px;font-weight:900"><span class="red">$2.2B</span> / DAY</div>
+      <div class="tag hide" id="totl" style="left:500px;top:2950px;font-size:28px">4 companies · our calc.</div>
+      </div>
+    
+    </div>
+
+      <div class="caps" data-layout-allow-overlap><div class="cc" id="cc0"><span class="w hide">If</span><span class="w hide">the</span><span class="w hide">money</span><span class="w hide">keeps</span></div><div class="cc" id="cc1"><span class="w hide">going</span><span class="w hide">around</span><span class="w hide">in</span><span class="w hide">a</span></div><div class="cc" id="cc2"><span class="w hide">circle,</span><span class="w hide">who</span><span class="w hide">is</span><span class="w hide">actually</span></div><div class="cc" id="cc3"><span class="w hide">paying</span><span class="w hide">for</span><span class="w hide">all</span><span class="w hide">these</span></div><div class="cc" id="cc4"><span class="w hide">GPUs?</span></div><div class="cc" id="cc5"><span class="w hide">In</span><span class="w hide">September</span><span class="w hide">2025,</span></div><div class="cc" id="cc6"><span class="w hide">Nvidia</span><span class="w hide">announced</span><span class="w hide">it</span><span class="w hide">intended</span></div><div class="cc" id="cc7"><span class="w hide">to</span><span class="w hide">invest</span><span class="w hide">up</span><span class="w hide">to</span></div><div class="cc" id="cc8"><span class="w hide" style="color:#4cc38a">$100B</span><span class="w hide">in</span><span class="w hide">OpenAI.</span></div><div class="cc" id="cc9"><span class="w hide">That</span><span class="w hide">money</span><span class="w hide">would</span><span class="w hide">arrive</span></div><div class="cc" id="cc10"><span class="w hide">progressively,</span><span class="w hide">as</span><span class="w hide">each</span><span class="w hide">gigawatt</span></div><div class="cc" id="cc11"><span class="w hide">of</span><span class="w hide">new</span><span class="w hide">computing</span><span class="w hide">power</span></div><div class="cc" id="cc12"><span class="w hide">is</span><span class="w hide">deployed.</span></div><div class="cc" id="cc13"><span class="w hide">Deployed</span><span class="w hide">on</span><span class="w hide">what?</span></div><div class="cc" id="cc14"><span class="w hide">Nvidia</span><span class="w hide">systems.</span></div><div class="cc" id="cc15"><span class="w hide">So</span><span class="w hide">Nvidia</span><span class="w hide">gives</span><span class="w hide">OpenAI</span></div><div class="cc" id="cc16"><span class="w hide">money,</span><span class="w hide">and</span><span class="w hide">OpenAI</span><span class="w hide">uses</span></div><div class="cc" id="cc17"><span class="w hide">it</span><span class="w hide">to</span><span class="w hide">build</span><span class="w hide">data</span></div><div class="cc" id="cc18"><span class="w hide">centers</span><span class="w hide">full</span><span class="w hide">of</span><span class="w hide">Nvidia</span></div><div class="cc" id="cc19"><span class="w hide">chips.</span></div><div class="cc" id="cc20"><span class="w hide">In</span><span class="w hide">the</span><span class="w hide">third</span><span class="w hide">quarter</span></div><div class="cc" id="cc21"><span class="w hide">of</span><span class="w hide">2026,</span></div><div class="cc" id="cc22"><span class="w hide">Amazon</span><span class="w hide">spent</span><span class="w hide">$77B</span><span class="w hide">on</span></div><div class="cc" id="cc23"><span class="w hide">property</span><span class="w hide">and</span><span class="w hide">equipment.</span></div><div class="cc" id="cc24"><span class="w hide">In</span><span class="w hide">three</span><span class="w hide">months.</span></div><div class="cc" id="cc25"><span class="w hide">Alphabet</span><span class="w hide">spent</span><span class="w hide">$51B.</span></div><div class="cc" id="cc26"><span class="w hide">Microsoft,</span><span class="w hide">$39B.</span></div><div class="cc" id="cc27"><span class="w hide">Meta,</span><span class="w hide">about</span><span class="w hide">$35B.</span></div><div class="cc" id="cc28"><span class="w hide">Add</span><span class="w hide">them</span><span class="w hide">up,</span></div><div class="cc" id="cc29"><span class="w hide">and</span><span class="w hide">four</span><span class="w hide">companies</span><span class="w hide">spent</span></div><div class="cc" id="cc30"><span class="w hide">roughly</span><span class="w hide" style="color:#e5484d">$203B</span><span class="w hide">in</span><span class="w hide">a</span></div><div class="cc" id="cc31"><span class="w hide">single</span><span class="w hide">quarter.</span></div><div class="cc" id="cc32"><span class="w hide">That's</span><span class="w hide">more</span><span class="w hide">than</span><span class="w hide">double</span></div><div class="cc" id="cc33"><span class="w hide">the</span><span class="w hide">same</span><span class="w hide">quarter</span><span class="w hide">a</span></div><div class="cc" id="cc34"><span class="w hide">year</span><span class="w hide">earlier,</span></div><div class="cc" id="cc35"><span class="w hide">and</span><span class="w hide">about</span><span class="w hide" style="color:#e5484d">$2.2B,</span></div><div class="cc" id="cc36"><span class="w hide" style="color:#e5484d">every</span><span class="w hide" style="color:#e5484d">single</span><span class="w hide" style="color:#e5484d">day.</span></div><div class="cc" id="cc37"><span class="w hide">That's</span><span class="w hide">the</span><span class="w hide">money</span><span class="w hide">going</span></div><div class="cc" id="cc38"><span class="w hide">in.</span></div><div class="cc" id="cc39"><span class="w hide">Now,</span><span class="w hide">where</span><span class="w hide">does</span><span class="w hide">it</span></div><div class="cc" id="cc40"><span class="w hide">come</span><span class="w hide">out?</span></div></div>
+      <div class="endc hide" id="endc">
+        <div class="title" style="left:120px;top:520px;font-size:92px;white-space:normal;width:768px;line-height:1.05">Where does it<br>come <span class="green">out?</span></div>
+        <div class="cap" style="left:120px;top:780px;width:768px;font-size:52px;line-height:1.2">Full 9-min breakdown<br>linked below <span class="green">↓</span></div>
+        <div class="tag" style="left:120px;top:960px;font-size:30px">Stack Economics · The AI Money Loop</div>
+      </div>
+  </div>
+  <script>
+    (function () {
+      const SCREEN_W = 1080, SCREEN_H = 1920;
+      const PARALLAX = 0.35;
+
+const tl = gsap.timeline({ paused: true });
+const Q = (s) => Array.from(document.querySelectorAll(s));
+const INK = "#ece8df", GREY = "#77777b", RED = "#e5484d", GREEN = "#4cc38a";
+const inn = (sel, t, gap) => tl.fromTo(sel, { opacity: 0, filter: "blur(6px)" },
+  { opacity: 1, filter: "blur(0px)", duration: 0.15, ease: "power4.out", stagger: gap || 0 }, t);
+const out = (sel, t) => tl.fromTo(sel, { opacity: 1, filter: "blur(0px)" },
+  { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in", immediateRender: false }, t);
+function val(init, paint) {
+  const o = { v: init }; let prev = init, first = true; paint(init);
+  return { to(t, v, d, ease) {
+    tl.fromTo(o, { v: prev }, { v, duration: d, ease: ease || "power2.inOut", immediateRender: first,
+      onUpdate: () => paint(o.v) }, t);
+    prev = v; first = false; return this; } };
+}
+// Camera: one state {x, y, s} drives the world wrapper and the parallax grid together
+function camera(sid, start) {
+  const cam = document.getElementById(sid + "-cam"), grid = document.getElementById(sid + "-grid");
+  const c = { x: start.x || 0, y: start.y || 0, s: start.s || 1 };
+  let prev = { ...c }, first = true;
+  const paint = () => {
+    // the screen centre looks at world point (x + W/2, y + H/2), zoomed by s (W x H = 1920 x 1080 unless SCREEN_W/H set)
+    const HW = (typeof SCREEN_W !== "undefined" ? SCREEN_W : 1920) / 2, HH = (typeof SCREEN_H !== "undefined" ? SCREEN_H : 1080) / 2;
+    cam.style.transform = "translate(" + (HW - (c.x + HW) * c.s).toFixed(2) + "px," + (HH - (c.y + HH) * c.s).toFixed(2) + "px) scale(" + c.s.toFixed(4) + ")";
+    grid.style.transform = "translate(" + (-c.x * PARALLAX).toFixed(2) + "px," + (-c.y * PARALLAX).toFixed(2) + "px)";
+  };
+  paint();
+  return { to(t, q, d, ease) {   // q: {x, y, s}; x/y = world point at the screen's top-left
+    const next = { x: q.x ?? prev.x, y: q.y ?? prev.y, s: q.s ?? prev.s };
+    tl.fromTo(c, { ...prev }, { ...next, duration: d, ease: ease || "power2.inOut", immediateRender: first, onUpdate: paint }, t);
+    prev = next; first = false; return this; } };
+}
+// A money packet (+ trailing dots) moving along any path function f(u) -> [x, y], u in [0, 1]
+function packet(id, f, w, h) {   // w, h: the packet's own size (fixed, never measured per frame)
+  const el = document.getElementById(id), tr = Q("." + id + "-tr");
+  return val(0, (u) => {
+    const [x, y] = f(u); el.style.transform = "translate(" + (x - w / 2).toFixed(1) + "px," + (y - h / 2).toFixed(1) + "px)";
+    tr.forEach((d, i) => { const [tx, ty] = f(Math.max(0, u - (i + 1) * 0.012)); d.style.transform = "translate(" + (tx - 7).toFixed(1) + "px," + (ty - 7).toFixed(1) + "px)"; d.style.opacity = (0.55 - i * 0.12).toFixed(2); });
+  });
+}
+
+
+function rig(p) {
+  const J = { aA: ["#" + p + "-aA", "120 122"], aB: ["#" + p + "-aB", "120 122"],
+              eA: ["#" + p + "-eA", "120 178"], eB: ["#" + p + "-eB", "120 178"],
+              lA: ["#" + p + "-lA", "120 228"], lB: ["#" + p + "-lB", "120 228"],
+              kA: ["#" + p + "-kA", "120 292"], kB: ["#" + p + "-kB", "120 292"],
+              lean: ["#" + p, "120 356"] };
+  const prev = { aA: 8, aB: -8, eA: 0, eB: 0, lA: 9, lB: -9, kA: 0, kB: 0, lean: 0, x: 0, y: 0 };
+  const first = {};
+  const rot = (k, v, t, d, e) => {
+    const [sel, o] = J[k];
+    tl.fromTo(sel, { rotation: prev[k], svgOrigin: o }, { rotation: v, svgOrigin: o, duration: d, ease: e,
+      immediateRender: !first[k] }, t);
+    first[k] = true; prev[k] = v;
+  };
+  // Rest pose at time 0
+  Object.keys(J).forEach((k) => rot(k, prev[k], 0, 0.001, "none"));
+  let face = "neutral";
+  const api = {
+    pose(t, q, d, e) {
+      d = d === undefined ? 0.45 : d; e = e || "power3.out";
+      if (q.aA) { rot("aA", q.aA[0], t, d, e); rot("eA", q.aA[1], t, d, e); }
+      if (q.aB) { rot("aB", q.aB[0], t, d, e); rot("eB", q.aB[1], t, d, e); }
+      if (q.lA) { rot("lA", q.lA[0], t, d, e); rot("kA", q.lA[1], t, d, e); }
+      if (q.lB) { rot("lB", q.lB[0], t, d, e); rot("kB", q.lB[1], t, d, e); }
+      if (q.lean !== undefined) rot("lean", q.lean, t, d, e);
+      ["x", "y"].forEach((k) => {   // x and y tween separately, so a walk's travel and its bob can overlap
+        if (q[k] === undefined) return;
+        tl.fromTo("#" + p + "-svg", { [k]: prev[k] }, { [k]: q[k], duration: d, ease: e,
+          immediateRender: !first[k] }, t);
+        first[k] = true; prev[k] = q[k];
+      });
+      return api;
+    },
+    face(t, name) {
+      if (name === face) return api;
+      tl.fromTo("#" + p + "-f-" + face, { opacity: 1 }, { opacity: 0, duration: 0.08, ease: "none", immediateRender: false }, t);
+      tl.fromTo("#" + p + "-f-" + name, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t);
+      face = name; return api;
+    },
+    sweat(t0, t1) {   // drops slide down and fade, repeating, only between t0 and t1
+      for (let t = t0; t < t1 - 0.5; t += 0.7) {
+        tl.fromTo("#" + p + "-d1", { y: 0, opacity: 0.75 }, { y: 34, opacity: 0, duration: 0.6, ease: "power1.in", immediateRender: false }, t);
+        tl.fromTo("#" + p + "-d2", { y: 0, opacity: 0.6 }, { y: 26, opacity: 0, duration: 0.55, ease: "power1.in", immediateRender: false }, t + 0.3);
+      }
+      return api;
+    },
+    shake(t, d, deg) {  // tremble: small alternating lean, ends where it started
+      const n = Math.max(2, Math.round(d / 0.07)), base = prev.lean;
+      for (let i = 0; i < n; i++) rot("lean", base + (i % 2 ? -deg : deg) * (1 - i / n), t + i * (d / n), d / n, "sine.inOut");
+      rot("lean", base, t + d, 0.08, "sine.out");
+      return api;
+    },
+    prop(t, name) {   // swap what the right hand holds (null = empty hand)
+      if (api._prop === name) return api;
+      if (api._prop) tl.fromTo("#" + p + "-p-" + api._prop, { opacity: 1 }, { opacity: 0, duration: 0.12, ease: "none", immediateRender: false }, t);
+      if (name) tl.fromTo("#" + p + "-p-" + name, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none", immediateRender: false }, t);
+      api._prop = name; return api;
+    },
+  };
+  return api;
+}
+
+
+const EDGE = "#3a3b3f", NOGLOW = "0 0 0 0 rgba(0,0,0,0)";
+const GLOWS = { [INK]: "0 0 28px 2px rgba(236,232,223,0.22)", [RED]: "0 0 28px 2px rgba(229,72,77,0.32)", [GREEN]: "0 0 28px 2px rgba(76,195,138,0.32)" };
+const hl = (sel, t, d) => tl.fromTo(sel, { backgroundSize: "0% 100%" }, { backgroundSize: "100% 100%", duration: d || 0.7, ease: "power2.inOut" }, t);
+const glow = (sel, t, c) => tl.fromTo(sel, { borderColor: EDGE, boxShadow: NOGLOW }, { borderColor: c, boxShadow: GLOWS[c], duration: 0.2, ease: "none", immediateRender: false }, t);
+const unglow = (sel, t, c) => tl.fromTo(sel, { borderColor: c, boxShadow: GLOWS[c] }, { borderColor: EDGE, boxShadow: NOGLOW, duration: 0.5, ease: "power2.out", immediateRender: false }, t);
+const say = (sel, times) => Q(sel).forEach((el, i) => inn(el, times[Math.min(i, times.length - 1)]));
+const fade = (sel, t, to, d) => tl.fromTo(sel, { opacity: 1 }, { opacity: to, duration: d || 0.4, ease: "power2.inOut", immediateRender: false }, t);
+const tint = (sel, t, a, b, d) => tl.fromTo(sel, { color: a }, { color: b, duration: d || 0.3, immediateRender: false }, t);
+// Horizontal bar of full width W revealed to w px; a value label rides the edge
+function grow(barSel, W, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (w) => { b.style.clipPath = "inset(0 " + Math.max(0, W - w).toFixed(1) + "px 0 0 round 14px)";
+    if (l) { l.style.transform = "translateX(" + w.toFixed(1) + "px)"; if (fmt) l.textContent = fmt(w * perPx); } });
+}
+// Vertical bar (bottom anchored, full height H) revealed to h px; label rides the top
+function growUp(barSel, H, labSel, fmt, perPx) {
+  const b = document.querySelector(barSel), l = labSel ? document.querySelector(labSel) : null;
+  return val(0, (h) => { b.style.clipPath = "inset(" + Math.max(0, H - h).toFixed(1) + "px 0 0 0 round 12px)";
+    if (l) { l.style.transform = "translateY(" + (-h).toFixed(1) + "px)"; if (fmt) l.textContent = fmt(h * perPx); } });
+}
+const counter = (el, fmt) => { const e = document.querySelector(el); return val(0, (v) => e.textContent = fmt(v)); };
+// A packet riding an SVG path (world coordinates), with trailing dots
+function pathPacket(pid, pathSel, w, h) {
+  const p = document.querySelector(pathSel), L = p.getTotalLength();
+  return packet(pid, (u) => { const q = p.getPointAtLength(Math.max(0, Math.min(1, u)) * L); return [q.x, q.y]; }, w, h);
+}
+// Draw a flow path on; it (and its arrowheads) stay invisible until it starts drawing
+const draw = (sel, t, d) => {
+  tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.12, ease: "none" }, t);
+  tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d || 0.8, ease: "power2.inOut" }, t);
+};
+
+
+      const T = {"ann": 7.172, "hb": 9.495, "prog": 13.094, "what": 16.934, "nvs": 17.972, "gives": 19.178, "build": 23.022, "third": 25.422, "amz": 27.71, "months": 31.874, "alp": 32.852, "msft": 34.853, "meta": 37.005, "add": 39.005, "t203": 41.726, "dbl": 45.325, "t22": 48.605, "day": 50.62, "goin": 52.574, "out": 54.145, "end": 55.252, "pan": 24.922};
+      const cam = camera("s1", { x: 0, y: 0, s: 1.0 });
+      cam.to(0, { s: 1.035 }, T.pan, "sine.inOut").to(T.pan, { y: 1920, s: 1 }, 1.0, "power2.inOut")
+         .to(T.pan + 1.0, { s: 1.035 }, T.end - T.pan - 1.0, "sine.inOut");
+      // hook: everything is on screen at frame 0, the bill is already moving
+      const NV = rig("nv"), OA = rig("oa"), HO = rig("host");
+      tl.fromTo("#lt", { strokeDashoffset: 0 }, { strokeDashoffset: 0, duration: 0.01 }, 0);
+      tl.fromTo("#lb", { strokeDashoffset: 0 }, { strokeDashoffset: 0, duration: 0.01 }, 0);
+      const B = pathPacket("bill", "#lt", 170, 76), G = pathPacket("gpu", "#lb", 210, 56);
+      B.to(0, 0.35, 0.01, "none");
+      for (let t = 0; t < T.pan + 0.5; t += 2.4) B.to(t + 0.01, 1, 1.9, "power1.inOut").to(t + 2.0, 0, 0.01);
+      NV.face(0, "confident").pose(0, { aB: [-80, 0] }, 0.01);
+      OA.face(0, "confident").pose(0, { aA: [80, 0] }, 0.01);
+      HO.face(0, "sweating").sweat(0, T.ann).pose(0, { aA: [130, 61], aB: [-130, -61] }, 0.01);
+      tl.fromTo("#ttl", { scale: 1.12 }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+      // body: the loop explained
+      glow("#bill", T.hb, GREEN);
+      HO.face(T.ann, "confused").pose(T.ann, { aA: [20, -8], aB: [-20, 8] }, 0.4);
+      inn("#prog", T.prog); out("#prog", T.what);
+      OA.face(T.what, "confused");
+      inn("#gpu", T.nvs);
+      for (let t = T.nvs; t < T.pan + 0.5; t += 2.4) G.to(t, 1, 1.9, "power1.inOut").to(t + 2.0, 0, 0.01);
+      NV.face(T.gives, "confident").pose(T.gives, { aB: [-150, -30] }, 0.4);
+      OA.face(T.build, "confident").pose(T.build, { aA: [150, 30] }, 0.4);
+      HO.face(T.build, "shocked");
+      // capex
+      inn(["#bamz", "#vamz"], T.amz - 0.15); grow("#ramz", 521, "#vamz").to(T.amz, 521, 0.7, "expo.out");inn(["#balp", "#valp"], T.alp - 0.15); grow("#ralp", 347, "#valp").to(T.alp, 347, 0.7, "expo.out");inn(["#bmsft", "#vmsft"], T.msft - 0.15); grow("#rmsft", 266, "#vmsft").to(T.msft, 266, 0.7, "expo.out");inn(["#bmeta", "#vmeta"], T.meta - 0.15); grow("#rmeta", 236, "#vmeta").to(T.meta, 236, 0.7, "expo.out");
+      const H2 = rig("host2");
+      H2.face(T.amz, "neutral").face(T.months, "confused");
+      inn(["#tot", "#totl"], T.add);
+      counter("#tot", (v) => "$" + Math.round(v) + "B").to(T.add, 203, Math.max(1.0, T.t203 - T.add + 0.6), "power2.out");
+      H2.face(T.t203, "shocked").pose(T.t203, { aA: [140, -30], aB: [-140, 30] }, 0.25, "back.out(2)")
+        .face(T.t22, "sweating").sweat(T.t22, T.end).pose(T.t22 + 0.3, { aA: [130, 61], aB: [-130, -61] }, 0.35);
+      inn("#day", T.t22); tl.fromTo("#day", { scale: 1.25 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, T.t22);
+      glow("#tot", T.goin, GREEN);
+      // captions
+            say("#cc0 .w", [0.02, 0.115, 0.275, 0.435]); tl.fromTo("#cc0", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 0.655);
+      say("#cc1 .w", [0.675, 0.995, 1.315, 1.475]); tl.fromTo("#cc1", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 1.455);
+      say("#cc2 .w", [1.475, 2.363, 2.595, 2.755]); tl.fromTo("#cc2", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 3.135);
+      say("#cc3 .w", [3.155, 3.555, 3.715, 3.875]); tl.fromTo("#cc3", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 4.015);
+      say("#cc4 .w", [4.035]); tl.fromTo("#cc4", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 5.235);
+      say("#cc5 .w", [5.255, 5.415, 5.815]); tl.fromTo("#cc5", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 7.152);
+      say("#cc6 .w", [7.172, 7.655, 8.215, 8.215]); tl.fromTo("#cc6", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 8.755);
+      say("#cc7 .w", [8.775, 8.775, 9.255, 9.495]); tl.fromTo("#cc7", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 9.475);
+      say("#cc8 .w", [9.495, 11.015, 11.095]); tl.fromTo("#cc8", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 12.035);
+      say("#cc9 .w", [12.055, 12.294, 12.534, 12.694]); tl.fromTo("#cc9", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 13.074);
+      say("#cc10 .w", [13.094, 14.054, 14.214, 14.454]); tl.fromTo("#cc10", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 15.074);
+      say("#cc11 .w", [15.094, 15.254, 15.334, 15.814]); tl.fromTo("#cc11", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 16.114);
+      say("#cc12 .w", [16.134, 16.214]); tl.fromTo("#cc12", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 16.914);
+      say("#cc13 .w", [16.934, 17.332, 17.492]); tl.fromTo("#cc13", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 17.952);
+      say("#cc14 .w", [17.972, 18.458]); tl.fromTo("#cc14", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 19.158);
+      say("#cc15 .w", [19.178, 19.582, 20.062, 20.302]); tl.fromTo("#cc15", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 20.842);
+      say("#cc16 .w", [20.862, 21.573, 21.742, 22.382]); tl.fromTo("#cc16", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 22.762);
+      say("#cc17 .w", [22.782, 22.862, 23.022, 23.262]); tl.fromTo("#cc17", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 23.482);
+      say("#cc18 .w", [23.502, 23.982, 24.222, 24.302]); tl.fromTo("#cc18", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 24.762);
+      say("#cc19 .w", [24.782]); tl.fromTo("#cc19", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 25.402);
+      say("#cc20 .w", [25.422, 25.554, 25.634, 25.954]); tl.fromTo("#cc20", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 26.414);
+      say("#cc21 .w", [26.434, 26.434]); tl.fromTo("#cc21", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 27.69);
+      say("#cc22 .w", [27.71, 28.274, 28.674, 30.674]); tl.fromTo("#cc22", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 30.734);
+      say("#cc23 .w", [30.754, 31.234, 31.314]); tl.fromTo("#cc23", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 31.854);
+      say("#cc24 .w", [31.874, 32.052, 32.212]); tl.fromTo("#cc24", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 32.832);
+      say("#cc25 .w", [32.852, 33.413, 33.733]); tl.fromTo("#cc25", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 34.833);
+      say("#cc26 .w", [34.853, 35.806]); tl.fromTo("#cc26", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 36.985);
+      say("#cc27 .w", [37.005, 37.645, 37.885]); tl.fromTo("#cc27", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 38.985);
+      say("#cc28 .w", [39.005, 39.246, 39.406]); tl.fromTo("#cc28", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 40.009);
+      say("#cc29 .w", [40.029, 40.206, 40.526, 41.086]); tl.fromTo("#cc29", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 41.386);
+      say("#cc30 .w", [41.406, 41.726, 44.046, 44.046]); tl.fromTo("#cc30", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 44.106);
+      say("#cc31 .w", [44.126, 44.526]); tl.fromTo("#cc31", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 45.066);
+      say("#cc32 .w", [45.086, 45.325, 45.485, 45.645]); tl.fromTo("#cc32", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 46.025);
+      say("#cc33 .w", [46.045, 46.205, 46.525, 47.005]); tl.fromTo("#cc33", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 47.065);
+      say("#cc34 .w", [47.085, 47.325]); tl.fromTo("#cc34", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 48.187);
+      say("#cc35 .w", [48.207, 48.365, 48.605]); tl.fromTo("#cc35", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 50.6);
+      say("#cc36 .w", [50.62, 51.165, 51.645]); tl.fromTo("#cc36", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 52.185);
+      say("#cc37 .w", [52.205, 52.574, 52.574, 52.734]); tl.fromTo("#cc37", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 52.954);
+      say("#cc38 .w", [52.974]); tl.fromTo("#cc38", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 53.434);
+      say("#cc39 .w", [53.454, 54.145, 54.432, 54.512]); tl.fromTo("#cc39", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 54.572);
+      say("#cc40 .w", [54.592, 54.832]); tl.fromTo("#cc40", { opacity: 1 }, { opacity: 0, duration: 0.05, immediateRender: false }, 55.282);
+      // end card: clean 2 s hold
+      inn("#endc", T.end); out("#s1-cam", T.end + 0.15);
+      inn("#stB", T.pan); out("#stA", T.pan + 1.0);
+    
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>
